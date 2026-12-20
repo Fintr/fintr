@@ -4,6 +4,7 @@ import MobileStickyHeader from "@/components/dashboard/mobile-sticky-header";
 import BottomNavigation from "@/components/dashboard/bottom-navigation";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useDashboardData } from "@/hooks/async/useDashboardData";
 import { useGetSpaceCode } from "@/hooks/useGetSpaceCode";
 import { useAuthApi } from "@/hooks/useAuthApi";
@@ -72,6 +73,7 @@ export default function Layout({
   children: React.ReactNode;
 }) {
   const mainScrollContainerRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   const {
     isAndroidNative,
@@ -155,7 +157,7 @@ export default function Layout({
         event,
       });
       if (exitHref) {
-        window.location.assign(exitHref);
+        router.push(exitHref);
       }
     };
 
@@ -163,7 +165,7 @@ export default function Layout({
     return () => {
       document.removeEventListener("click", onClick, true);
     };
-  }, [setPendingTab]);
+  }, [router, setPendingTab]);
   const {
     visibleTab,
     usesEmbeddedHeroHeader,

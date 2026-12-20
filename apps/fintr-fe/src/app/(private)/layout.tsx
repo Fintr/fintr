@@ -85,6 +85,7 @@ const PrivateLayout = ({ children }: { children: React.ReactNode }) => {
   // Hide navigation completely during onboarding
   const isOnOnboardingPage = pathname.startsWith('/onboarding');
   const isOnAdminPage = pathname.startsWith('/admin');
+  const isOnCrmPage = pathname.startsWith('/crm');
 
   const isOnboardingIncomplete =
     onboardingStep !== null && onboardingStep !== 'completed';
@@ -135,6 +136,7 @@ const PrivateLayout = ({ children }: { children: React.ReactNode }) => {
     isAuthLoading,
     isOnOnboardingPage,
     isOnAdminPage,
+    isOnCrmPage,
     onboardingStep,
   });
 
@@ -196,6 +198,7 @@ const PrivateLayout = ({ children }: { children: React.ReactNode }) => {
       appShellReady,
       isOnOnboardingPage,
       isOnAdminPage,
+      isOnCrmPage,
       isResolvingWorkspaceContext: shouldBlockOnContextLoading,
       hasPersistedSpaceCode: Boolean(persistedSpaceCode || spaceCode),
     })

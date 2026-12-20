@@ -22,6 +22,7 @@
 		C1D2E3F41F2A405968574051 /* FintrServerReachability.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D2E3F41F2A405968574050 /* FintrServerReachability.swift */; };
 		C1D2E3F41F2A405968574053 /* FintrConnectionGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D2E3F41F2A405968574052 /* FintrConnectionGate.swift */; };
 		C1D2E3F41F2A405968574055 /* FintrLaunchColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D2E3F41F2A405968574054 /* FintrLaunchColors.swift */; };
+		C1D2E3F41F2A405968574057 /* FintrHtmlRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D2E3F41F2A405968574056 /* FintrHtmlRouter.swift */; };
 		F8E7D6C51B2A394857463021 /* FileSharePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E7D6C51B2A394857463020 /* FileSharePlugin.swift */; };
 /* End PBXBuildFile section */
 
@@ -46,6 +47,7 @@
 		C1D2E3F41F2A405968574050 /* FintrServerReachability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FintrServerReachability.swift; sourceTree = "<group>"; };
 		C1D2E3F41F2A405968574052 /* FintrConnectionGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FintrConnectionGate.swift; sourceTree = "<group>"; };
 		C1D2E3F41F2A405968574054 /* FintrLaunchColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FintrLaunchColors.swift; sourceTree = "<group>"; };
+		C1D2E3F41F2A405968574056 /* FintrHtmlRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FintrHtmlRouter.swift; sourceTree = "<group>"; };
 		F8E7D6C51B2A394857463020 /* FileSharePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileSharePlugin.swift; sourceTree = "<group>"; };
 		FC68EB0AF532CFC21C3344DD /* Pods-App.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-App.debug.xcconfig"; path = "Pods/Target Support Files/Pods-App/Pods-App.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -104,6 +106,7 @@
 				C1D2E3F41F2A405968574050 /* FintrServerReachability.swift */,
 				C1D2E3F41F2A405968574052 /* FintrConnectionGate.swift */,
 				C1D2E3F41F2A405968574054 /* FintrLaunchColors.swift */,
+				C1D2E3F41F2A405968574056 /* FintrHtmlRouter.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -266,6 +269,7 @@
 				C1D2E3F41F2A405968574051 /* FintrServerReachability.swift in Sources */,
 				C1D2E3F41F2A405968574053 /* FintrConnectionGate.swift in Sources */,
 				C1D2E3F41F2A405968574055 /* FintrLaunchColors.swift in Sources */,
+				C1D2E3F41F2A405968574057 /* FintrHtmlRouter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

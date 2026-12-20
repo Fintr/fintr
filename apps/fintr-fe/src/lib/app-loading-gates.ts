@@ -29,6 +29,7 @@ export function shouldShowPrivateContextLoadingScreen(params: {
   appShellReady: boolean;
   isOnOnboardingPage: boolean;
   isOnAdminPage: boolean;
+  isOnCrmPage?: boolean;
   isResolvingWorkspaceContext: boolean;
   hasPersistedSpaceCode: boolean;
 }): boolean {
@@ -36,7 +37,7 @@ export function shouldShowPrivateContextLoadingScreen(params: {
     return false;
   }
 
-  if (params.isOnOnboardingPage || params.isOnAdminPage) {
+  if (params.isOnOnboardingPage || params.isOnAdminPage || params.isOnCrmPage) {
     return false;
   }
 
@@ -80,13 +81,14 @@ export function shouldRunOfflineSync(params: {
   isAuthLoading: boolean;
   isOnOnboardingPage: boolean;
   isOnAdminPage: boolean;
+  isOnCrmPage?: boolean;
   onboardingStep: string | null;
 }): boolean {
   if (!params.isAuthenticated || params.isAuthLoading) {
     return false;
   }
 
-  if (params.isOnOnboardingPage || params.isOnAdminPage) {
+  if (params.isOnOnboardingPage || params.isOnAdminPage || params.isOnCrmPage) {
     return false;
   }
 

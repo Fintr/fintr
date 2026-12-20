@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ImageIcon } from 'lucide-react';
 import ImageLightbox from '@/components/ui/ImageLightbox';
+import { useAuthApi } from '@/hooks/useAuthApi';
+import { fetchAttachmentBlob } from '@/services/attachments/download-remote';
 
 interface ImageData {
   url: string;
+  fileUrl?: string;
   filename?: string;
   contentType?: string;
   byteSize?: number;
@@ -24,8 +27,55 @@ export default function ImageGallery({
   variant = 'default',
   className = ''
 }: ImageGalleryProps) {
+  const { api } = useAuthApi({
+    scope: "openid profile email read:current_user",
+  });
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [resolvedImages, setResolvedImages] = useState<ImageData[]>(images);
+
+  useEffect(() => {
+    let cancelled = false;
+    const objectUrls: string[] = [];
+
+    setResolvedImages(images);
+
+    void (async () => {
+      const next = await Promise.all(
+        images.map(async (image) => {
+          if (!image.url || image.url.startsWith("blob:")) {
+            return image;
+          }
+
+          const blob = await fetchAttachmentBlob(image.url, api);
+          if (!blob) {
+            return image;
+          }
+
+          const objectUrl = URL.createObjectURL(blob);
+          objectUrls.push(objectUrl);
+          return {
+            ...image,
+            url: objectUrl,
+            fileUrl: image.fileUrl || image.url,
+          };
+        }),
+      );
+
+      if (!cancelled) {
+        setResolvedImages(next);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      for (const objectUrl of objectUrls) {
+        if (typeof URL.revokeObjectURL === "function") {
+          URL.revokeObjectURL(objectUrl);
+        }
+      }
+    };
+  }, [api, images]);
 
   if (!images || images.length === 0) {
     return null;
@@ -54,7 +104,7 @@ export default function ImageGallery({
           </h3>
         )}
         <div className={gridClasses}>
-          {images.map((image, index) => (
+          {resolvedImages.map((image, index) => (
             <div 
               key={index} 
               className="relative group cursor-pointer"
@@ -76,7 +126,7 @@ export default function ImageGallery({
       </div>
 
       <ImageLightbox
-        images={images}
+        images={resolvedImages}
         isOpen={lightboxOpen}
         initialIndex={lightboxIndex}
         onClose={() => setLightboxOpen(false)}

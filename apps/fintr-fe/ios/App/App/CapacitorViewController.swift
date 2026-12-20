@@ -18,6 +18,10 @@ class CapacitorViewController: CAPBridgeViewController {
 
     private static let layoutEpsilon: CGFloat = 0.5
 
+    override func router() -> Router {
+        return FintrHtmlRouter()
+    }
+
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
         bridge?.registerPluginInstance(FileSharePlugin())

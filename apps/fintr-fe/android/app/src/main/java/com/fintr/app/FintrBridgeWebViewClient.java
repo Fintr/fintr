@@ -33,6 +33,11 @@ public class FintrBridgeWebViewClient extends BridgeWebViewClient {
     WebView view,
     WebResourceRequest request
   ) {
+    WebResourceResponse bundledHtml = serveBundledHtmlRoute(view, request);
+    if (bundledHtml != null) {
+      return bundledHtml;
+    }
+
     WebResourceResponse bundledAsset = serveBundledPublicAsset(view, request);
     if (bundledAsset != null) {
       return bundledAsset;
@@ -180,6 +185,61 @@ public class FintrBridgeWebViewClient extends BridgeWebViewClient {
 
     String serverBase = serverUrl.split("\\?")[0];
     return failingUrl.startsWith(serverBase);
+  }
+
+  /**
+   * Capacitor html5mode serves index.html for every extensionless path. Native
+   * builds copy auth.html over index.html, so /admin would boot login. Serve the
+   * matching Next export HTML when the app is using the bundled public/ files.
+   */
+  private WebResourceResponse serveBundledHtmlRoute(
+    WebView view,
+    WebResourceRequest request
+  ) {
+    String serverUrl = fintrBridge.getServerUrl();
+    if (serverUrl != null && !serverUrl.trim().isEmpty()) {
+      return null;
+    }
+
+    if (!request.isForMainFrame()) {
+      return null;
+    }
+
+    Uri url = request.getUrl();
+    String host = url.getHost();
+    if (host == null || !host.equalsIgnoreCase(fintrBridge.getHost())) {
+      return null;
+    }
+
+    String path = url.getPath();
+    if (path == null || path.isEmpty() || "/".equals(path)) {
+      return null;
+    }
+
+    String lastSegment = url.getLastPathSegment();
+    if (lastSegment != null && lastSegment.contains(".")) {
+      return null;
+    }
+
+    String normalized = path.endsWith("/") && path.length() > 1
+      ? path.substring(0, path.length() - 1)
+      : path;
+    String htmlAsset = "public" + normalized + ".html";
+    WebResourceResponse htmlResponse = openPublicHtml(view, htmlAsset);
+    if (htmlResponse != null) {
+      return htmlResponse;
+    }
+
+    return openPublicHtml(view, "public" + normalized + "/index.html");
+  }
+
+  private WebResourceResponse openPublicHtml(WebView view, String assetPath) {
+    try {
+      InputStream stream = view.getContext().getAssets().open(assetPath);
+      return new WebResourceResponse("text/html", "UTF-8", stream);
+    } catch (IOException e) {
+      return null;
+    }
   }
 
   /**

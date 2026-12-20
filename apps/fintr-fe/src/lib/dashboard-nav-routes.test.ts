@@ -227,7 +227,7 @@ describe("resolveInternalDashboardHref", () => {
 describe("resolveDashboardShellExitHref", () => {
   const origin = "http://localhost:5173";
 
-  it("takes Admin and Support out of the dashboard shell", () => {
+  it("takes Admin and Support out of the dashboard shell without a full reload", () => {
     const adminEvent = {
       button: 0,
       preventDefault: vi.fn(),
@@ -256,6 +256,7 @@ describe("resolveDashboardShellExitHref", () => {
     expect(adminEvent.preventDefault).toHaveBeenCalled();
     expect(supportEvent.preventDefault).toHaveBeenCalled();
   });
+
 
   it("leaves dashboard links to the client navigator", () => {
     const event = {
