@@ -93,15 +93,14 @@ module Transactions
             conversion_data = prepared[:conversion_data]
             params              = step transform_params(params:, from_account:, to_account:)
             changed_transfer    = step initialize_update_transfer(transfer:, params:)
+            _                   = step sync_currency_conversion_for_save(
+                                    transfer: changed_transfer,
+                                    conversion_data:,
+                                  )
             _                   = step adjust_balances(transfer: changed_transfer)
             changed_transfer    = step update_schedule(transfer: changed_transfer, params:)
             new_transfer        = step update_repeat_transfers(transfer: changed_transfer, params:)
             _                   = step update_transfer_fee_transaction(transfer: new_transfer, params:)
-            # Account balances first; then attach conversion so model validation can pass on save.
-            _                   = step sync_currency_conversion_for_save(
-                                    transfer: new_transfer,
-                                    conversion_data:,
-                                  )
             saved_transfer      = step save_transfer(transfer: new_transfer)
             _                   = step persist_currency_conversion(
                                     transfer: saved_transfer,

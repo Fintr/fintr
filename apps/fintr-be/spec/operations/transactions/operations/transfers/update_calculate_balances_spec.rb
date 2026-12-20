@@ -159,6 +159,75 @@ RSpec.describe Transactions::Operations::Transfers::UpdateCalculateBalances do
         expect(result.failure).to include(:transfer)
       end
     end
+
+    context "when a USD to PHP transfer amount is updated" do
+      let(:usd_from) do
+        create(
+          :account,
+          name: "Gotrade",
+          space:,
+          balance: Money.from_amount(500, "USD"),
+          balance_currency: "USD"
+        )
+      end
+      let(:php_to) do
+        create(
+          :account,
+          name: "EastWest",
+          space:,
+          balance: Money.from_amount(42_000, "PHP"),
+          balance_currency: "PHP"
+        )
+      end
+      let(:fx_transfer) do
+        transfer = Transactions::Transfer.new(
+          user:,
+          space:,
+          from_account: usd_from,
+          to_account: php_to,
+          amount: Money.from_amount(32_000, "PHP"),
+          transaction_cost: Money.from_amount(0, "PHP"),
+          date: Time.zone.today,
+          schedule_type: "one_time",
+          schedule: {},
+          balance_state: "calculated"
+        )
+        transfer.build_currency_conversion(
+          space_id: space.id,
+          original_amount_cents: 50_000,
+          original_currency: "USD",
+          converted_amount_cents: 3_200_000,
+          converted_currency: "PHP",
+          exchange_rate: 64,
+          source: "manual",
+          rate_timestamp: Time.current
+        )
+        transfer.save!
+        transfer
+      end
+      let(:fx_transfer_with_changes) do
+        fx_transfer.amount = Money.from_amount(25_600, "PHP")
+        fx_transfer.currency_conversion.assign_attributes(
+          original_amount_cents: 40_000,
+          converted_amount_cents: 2_560_000,
+          exchange_rate: 64
+        )
+        fx_transfer
+      end
+
+      it "reverts and applies the USD from-account leg" do
+        result = operation.call(transfer: fx_transfer_with_changes)
+
+        expect(result).to be_success
+        expect(usd_from.reload.balance.amount.to_d).to eq(BigDecimal("600"))
+      end
+
+      it "reverts and applies the PHP to-account leg" do
+        operation.call(transfer: fx_transfer_with_changes)
+
+        expect(php_to.reload.balance.amount.to_d).to eq(BigDecimal("35_600"))
+      end
+    end
   end
 
   describe '#dig_transfer' do
@@ -366,36 +435,30 @@ RSpec.describe Transactions::Operations::Transfers::UpdateCalculateBalances do
     end
   end
 
-  describe '#transfer_amount' do
+  describe "#snapshot_transfer" do
     let(:transfer_with_changes) do
       transfer.amount = Money.from_amount(200, "PHP")
       transfer
     end
 
-    context 'when getting previous amount' do
-      it 'returns the previous amount in cents' do
-        allow(transfer_with_changes).to receive(:amount_cents_was).and_return(10000) # 100 PHP
+    it "uses the previous amount for a revert snapshot" do
+      snapshot = operation.send(
+        :snapshot_transfer,
+        transfer: transfer_with_changes,
+        from: :previous
+      )
 
-        result = operation.send(:transfer_amount, transfer: transfer_with_changes, from: :previous)
-        expect(result).to be_success
-        expect(result.value!).to eq(10000)
-      end
-
-      it 'returns 0 when amount_cents_was is nil' do
-        allow(transfer_with_changes).to receive(:amount_cents_was).and_return(nil)
-
-        result = operation.send(:transfer_amount, transfer: transfer_with_changes, from: :previous)
-        expect(result).to be_success
-        expect(result.value!).to eq(0)
-      end
+      expect(snapshot.amount.amount.to_d).to eq(BigDecimal("100"))
     end
 
-    context 'when getting current amount' do
-      it 'returns the current amount in cents' do
-        result = operation.send(:transfer_amount, transfer: transfer_with_changes, from: :current)
-        expect(result).to be_success
-        expect(result.value!).to eq(20000) # 200 PHP in cents
-      end
+    it "uses the current amount for an apply snapshot" do
+      snapshot = operation.send(
+        :snapshot_transfer,
+        transfer: transfer_with_changes,
+        from: :current
+      )
+
+      expect(snapshot.amount.amount.to_d).to eq(BigDecimal("200"))
     end
   end
 
