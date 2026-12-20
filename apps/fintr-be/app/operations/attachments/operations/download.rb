@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "cgi"
-require "uri"
 
 module Attachments
   module Operations
@@ -17,6 +16,7 @@ module Attachments
         params do
           required(:url).filled(:string)
           required(:space_id).filled(:string)
+          optional(:user_id).maybe(:string)
         end
       end
 
@@ -40,9 +40,13 @@ module Attachments
 
         key = object_key_from_url(params[:url])
         return Failure(url: "invalid") if key.blank?
-        return Failure(space_id: "forbidden") unless key.start_with?("spaces/#{params[:space_id]}/")
+        return Success(key) if key.start_with?("spaces/#{params[:space_id]}/")
+        return Success(key) if ticket_attachment_allowed?(
+          key:,
+          user_id: params[:user_id]
+        )
 
-        Success(key)
+        Failure(space_id: "forbidden")
       end
 
       def read_file(key:)
@@ -65,12 +69,45 @@ module Attachments
       end
 
       def object_key_from_url(url)
-        uri = URI.parse(url)
-        path = CGI.unescape(uri.path.to_s).delete_prefix("/")
-        _bucket, key = path.split("/", 2)
-        key.presence
-      rescue URI::InvalidURIError
-        nil
+        prefix = ALLOWED_STORAGE_PREFIXES.find { |candidate| url.start_with?(candidate) }
+        return nil unless prefix
+
+        raw_key = url.delete_prefix(prefix).split(/[?#]/, 2).first.to_s
+        return nil if raw_key.blank?
+
+        decode_object_key(raw_key).presence
+      end
+
+      def decode_object_key(raw_key)
+        CGI.unescapeURIComponent(raw_key)
+      rescue ArgumentError
+        raw_key
+      end
+
+      def ticket_attachment_allowed?(key:, user_id:)
+        return false if user_id.blank?
+
+        user = Auth::User.find_by(id: user_id)
+        return false unless user
+
+        blob = ActiveStorage::Blob.find_by(key:)
+        return false unless blob
+
+        blob.attachments.any? do |attachment|
+          ticket = ticket_for_attachment(attachment.record)
+          next false unless ticket
+
+          user.has_role?(:admin) || ticket.user_id == user.id
+        end
+      end
+
+      def ticket_for_attachment(record)
+        case record
+        when Crm::Ticket
+          record
+        when Crm::TicketResponse
+          record.ticket
+        end
       end
 
       def filename_from_key(key)

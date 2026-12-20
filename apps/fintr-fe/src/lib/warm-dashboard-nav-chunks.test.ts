@@ -55,15 +55,18 @@ describe("dashboard layout tab switching", () => {
   it("intercepts tab clicks so the browser cannot full-reload the app", () => {
     expect(dashboardLayoutSource).toContain("interceptDashboardTabClick");
     expect(dashboardLayoutSource).toContain("commitDashboardClientNavigation");
-    expect(dashboardLayoutSource).not.toContain("router.push");
   });
 
   it("captures every in-app dashboard link click, not only the tab bar", () => {
     expect(dashboardLayoutSource).toContain("resolveDashboardClientNavigation");
     expect(dashboardLayoutSource).toContain("resolveDashboardShellExitHref");
-    expect(dashboardLayoutSource).toContain("window.location.assign");
     expect(dashboardLayoutSource).toContain('addEventListener("click"');
     expect(dashboardLayoutSource).toContain("DashboardClientRoute");
+  });
+
+  it("opens Support or Admin with client navigation so native does not boot the auth shell", () => {
+    expect(dashboardLayoutSource).toContain("router.push");
+    expect(dashboardLayoutSource).not.toContain("window.location.assign");
   });
 
   it("switches cached Recurring, Budgets, and Loans on pointer down", () => {

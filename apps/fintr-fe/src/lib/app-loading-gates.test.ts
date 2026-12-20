@@ -75,6 +75,19 @@ describe("shouldShowPrivateContextLoadingScreen", () => {
       }),
     ).toBe(true);
   });
+
+  it("does not block support pages while workspace context is resolving", () => {
+    expect(
+      shouldShowPrivateContextLoadingScreen({
+        appShellReady: false,
+        isOnOnboardingPage: false,
+        isOnAdminPage: false,
+        isOnCrmPage: true,
+        isResolvingWorkspaceContext: true,
+        hasPersistedSpaceCode: false,
+      }),
+    ).toBe(false);
+  });
 });
 
 describe("shouldShowDashboardShellLoadingScreen", () => {
@@ -146,6 +159,7 @@ describe("shouldRunOfflineSync", () => {
     isAuthLoading: false,
     isOnOnboardingPage: false,
     isOnAdminPage: false,
+    isOnCrmPage: false,
     onboardingStep: "completed" as const,
   };
 
@@ -188,6 +202,15 @@ describe("shouldRunOfflineSync", () => {
       shouldRunOfflineSync({
         ...ready,
         isOnAdminPage: true,
+      }),
+    ).toBe(false);
+  });
+
+  it("stays off on support routes so tickets stay reachable during reimport", () => {
+    expect(
+      shouldRunOfflineSync({
+        ...ready,
+        isOnCrmPage: true,
       }),
     ).toBe(false);
   });

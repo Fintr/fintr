@@ -570,9 +570,9 @@
     "semantic_hash": "4477e55642e31bb84eb45eb75efca580"
   },
   "apps/fintr-be/app/controllers/api/v1/attachments_controller.rb": {
-    "mtime": 1790738385.939174,
-    "seen": 1791527268.695185,
-    "ast_hash": "16f6f358543ec2afe1d04dda406ee45e",
+    "mtime": 1797797565.2960517,
+    "seen": 1797797586.595166,
+    "ast_hash": "3d59cb8b1e401cafd87843c5c80f2d31",
     "semantic_hash": ""
   },
   "apps/fintr-be/app/controllers/api/v1/auth/google_controller.rb": {
@@ -744,8 +744,8 @@
     "semantic_hash": "7e11aa5f9d824f53ed6e7b3960df0486"
   },
   "apps/fintr-be/app/controllers/api/v1/transactions/accounts_controller.rb": {
-    "mtime": 1790246815.2278101,
-    "seen": 1791527268.695204,
+    "mtime": 1797797571.160088,
+    "seen": 1797797586.595191,
     "ast_hash": "31d9c38f6378c6ed1cdc6b4410a6230b",
     "semantic_hash": "31d9c38f6378c6ed1cdc6b4410a6230b"
   },
@@ -768,20 +768,20 @@
     "semantic_hash": "4b8a4b6c26f3126b1cc66a21fed832c0"
   },
   "apps/fintr-be/app/controllers/api/v1/transactions/loans_controller.rb": {
-    "mtime": 1790246815.2283332,
-    "seen": 1791527268.6952069,
+    "mtime": 1797797571.1603026,
+    "seen": 1797797586.5951931,
     "ast_hash": "735c4ea9d0197d003d3488551ba38078",
     "semantic_hash": "735c4ea9d0197d003d3488551ba38078"
   },
   "apps/fintr-be/app/controllers/api/v1/transactions/transfers_controller.rb": {
-    "mtime": 1790246815.228666,
-    "seen": 1791527268.6952078,
+    "mtime": 1797797571.1605911,
+    "seen": 1797797586.595194,
     "ast_hash": "54b2e9f8cf24ab01c3fe1481d773d5e4",
     "semantic_hash": "54b2e9f8cf24ab01c3fe1481d773d5e4"
   },
   "apps/fintr-be/app/controllers/api/v1/transactions_controller.rb": {
-    "mtime": 1790246815.2288096,
-    "seen": 1791527268.6952078,
+    "mtime": 1797797571.1608021,
+    "seen": 1797797586.5951948,
     "ast_hash": "a857baaa91f07cb354914448668d09ff",
     "semantic_hash": "a857baaa91f07cb354914448668d09ff"
   },
@@ -1398,8 +1398,8 @@
     "semantic_hash": "57fb7165f8cfa46e72f5f663417f74d2"
   },
   "apps/fintr-be/app/models/transactions/account.rb": {
-    "mtime": 1782142646.1662955,
-    "seen": 1791527268.695276,
+    "mtime": 1797797571.1612604,
+    "seen": 1797797586.595274,
     "ast_hash": "021bcec9841fb75ca5c26a5f7fa8c76e",
     "semantic_hash": "021bcec9841fb75ca5c26a5f7fa8c76e"
   },
@@ -1446,8 +1446,8 @@
     "semantic_hash": "35b94178760ee83e77418da54f5c546b"
   },
   "apps/fintr-be/app/models/transactions/loan.rb": {
-    "mtime": 1790246815.233327,
-    "seen": 1791527268.6952808,
+    "mtime": 1797797571.1613896,
+    "seen": 1797797586.5952792,
     "ast_hash": "189a538c2c90ae31c120381e658c33f9",
     "semantic_hash": "189a538c2c90ae31c120381e658c33f9"
   },
@@ -1470,8 +1470,8 @@
     "semantic_hash": "4d442cae7739b36c2676f12c2e2b86ff"
   },
   "apps/fintr-be/app/models/transactions/transaction.rb": {
-    "mtime": 1790828031.1711366,
-    "seen": 1791527268.695284,
+    "mtime": 1797797571.1615386,
+    "seen": 1797797586.595283,
     "ast_hash": "b06021be4a9caea91d1e5d8bdf206219",
     "semantic_hash": ""
   },
@@ -1482,8 +1482,8 @@
     "semantic_hash": "edd3689a9a836fe6f6f166fd1af7b79e"
   },
   "apps/fintr-be/app/models/transactions/transfer.rb": {
-    "mtime": 1790246815.2340708,
-    "seen": 1791527268.695286,
+    "mtime": 1797797571.1616786,
+    "seen": 1797797586.595285,
     "ast_hash": "6cd228cb66e66d341033d12829400fee",
     "semantic_hash": "6cd228cb66e66d341033d12829400fee"
   },
@@ -2100,8 +2100,8 @@
     "semantic_hash": ""
   },
   "apps/fintr-be/app/operations/loans/operations/update_loan.rb": {
-    "mtime": 1793479272.4588628,
-    "seen": 1793480480.8053498,
+    "mtime": 1797797571.162129,
+    "seen": 1797797586.595372,
     "ast_hash": "e776b673301ac9e847e35372888e63fc",
     "semantic_hash": "e776b673301ac9e847e35372888e63fc"
   },
@@ -2256,8 +2256,8 @@
     "semantic_hash": "f969008e6a23778ec8e72228bce7fb21"
   },
   "apps/fintr-be/app/operations/transactions/operations/accounts/create_account.rb": {
-    "mtime": 1790246815.244166,
-    "seen": 1791527268.6953778,
+    "mtime": 1797797571.1624637,
+    "seen": 1797797586.5953941,
     "ast_hash": "f834ed43f9092b2f5c11472d5e18c763",
     "semantic_hash": "f834ed43f9092b2f5c11472d5e18c763"
   },
@@ -2298,14 +2298,14 @@
     "semantic_hash": "1abee6180e5fc61caf14f0c75dc5a8c5"
   },
   "apps/fintr-be/app/operations/transactions/operations/accounts/update_account.rb": {
-    "mtime": 1782142646.1716897,
-    "seen": 1791527268.695382,
+    "mtime": 1797797571.162639,
+    "seen": 1797797586.595399,
     "ast_hash": "86e8c23eb23541d2fa317af3a88c9a2b",
     "semantic_hash": "86e8c23eb23541d2fa317af3a88c9a2b"
   },
   "apps/fintr-be/app/operations/transactions/operations/accounts/update_calculate_balance.rb": {
-    "mtime": 1782142646.171834,
-    "seen": 1791527268.695383,
+    "mtime": 1797797565.0698445,
+    "seen": 1797797586.595399,
     "ast_hash": "8f99b1f1ad2cd58c97d476fc4359ead4",
     "semantic_hash": "8f99b1f1ad2cd58c97d476fc4359ead4"
   },
@@ -2370,8 +2370,8 @@
     "semantic_hash": "99d48d81dcb46e20fc6a787d772d6fbb"
   },
   "apps/fintr-be/app/operations/transactions/operations/create_transaction.rb": {
-    "mtime": 1790246815.245722,
-    "seen": 1791527268.69539,
+    "mtime": 1797797571.162876,
+    "seen": 1797797586.595407,
     "ast_hash": "18cb60430af782b12c001f561149ac38",
     "semantic_hash": "18cb60430af782b12c001f561149ac38"
   },
@@ -2406,8 +2406,8 @@
     "semantic_hash": "67a427eb7be0355e087951783466d6ad"
   },
   "apps/fintr-be/app/operations/transactions/operations/loans/create_loan.rb": {
-    "mtime": 1793479272.4790769,
-    "seen": 1793480480.805391,
+    "mtime": 1797797571.1630685,
+    "seen": 1797797586.595411,
     "ast_hash": "99b2faced697a5f4b20c2585cb203e79",
     "semantic_hash": "99b2faced697a5f4b20c2585cb203e79"
   },
@@ -2514,8 +2514,8 @@
     "semantic_hash": "4000225249a0f340ab47cc228eb13e17"
   },
   "apps/fintr-be/app/operations/transactions/operations/transfers/create_transfer.rb": {
-    "mtime": 1790246815.249556,
-    "seen": 1791527268.6954129,
+    "mtime": 1797797571.1632473,
+    "seen": 1797797586.59543,
     "ast_hash": "02a9c4c58ab9c72dae427e8c8eeac161",
     "semantic_hash": "02a9c4c58ab9c72dae427e8c8eeac161"
   },
@@ -2574,8 +2574,8 @@
     "semantic_hash": "eb2e32a5e4b9aa6cd1184865e30b69cb"
   },
   "apps/fintr-be/app/operations/transactions/operations/transfers/update_calculate_balances.rb": {
-    "mtime": 1782142646.1749332,
-    "seen": 1791527268.6954198,
+    "mtime": 1797797565.070141,
+    "seen": 1797797586.595437,
     "ast_hash": "17ad6c03e13c4679dc3add0be76ec072",
     "semantic_hash": "17ad6c03e13c4679dc3add0be76ec072"
   },
@@ -2592,8 +2592,8 @@
     "semantic_hash": "0b348705000093b68f2e56ece574fd74"
   },
   "apps/fintr-be/app/operations/transactions/operations/transfers/update_transfer.rb": {
-    "mtime": 1790246815.2512116,
-    "seen": 1791527268.695422,
+    "mtime": 1797797571.163561,
+    "seen": 1797797586.5954392,
     "ast_hash": "b20e501e8ad2572f9f06078f89e0c70b",
     "semantic_hash": "b20e501e8ad2572f9f06078f89e0c70b"
   },
@@ -2892,20 +2892,20 @@
     "semantic_hash": "7a15457a27ee11f7f7e7568ba1247185"
   },
   "apps/fintr-be/app/queries/transactions/queries/filtered_account_activities.rb": {
-    "mtime": 1782515895.4206254,
-    "seen": 1791527268.695449,
+    "mtime": 1797797571.1639984,
+    "seen": 1797797586.5954719,
     "ast_hash": "192b20b54ec0b6786917813e868d53f3",
     "semantic_hash": "192b20b54ec0b6786917813e868d53f3"
   },
   "apps/fintr-be/app/queries/transactions/queries/filtered_combined.rb": {
-    "mtime": 1793479272.6101031,
-    "seen": 1793480480.805469,
+    "mtime": 1797797571.1641095,
+    "seen": 1797797586.5954719,
     "ast_hash": "4bee01099f5a56ff9d891bbf4792fcda",
     "semantic_hash": "4bee01099f5a56ff9d891bbf4792fcda"
   },
   "apps/fintr-be/app/queries/transactions/queries/filtered_transactions.rb": {
-    "mtime": 1793479272.4583516,
-    "seen": 1793480480.805469,
+    "mtime": 1797797571.1642904,
+    "seen": 1797797586.5954728,
     "ast_hash": "d9f635f15de6982f134b427d06846651",
     "semantic_hash": "d9f635f15de6982f134b427d06846651"
   },
@@ -2934,8 +2934,8 @@
     "semantic_hash": "b54f8a861f993825b792105e3f9083df"
   },
   "apps/fintr-be/app/queries/transactions/queries/totals_by_type.rb": {
-    "mtime": 1790828031.1711466,
-    "seen": 1791527268.695452,
+    "mtime": 1797797571.1644456,
+    "seen": 1797797586.595477,
     "ast_hash": "b1132b0d972567e591eeff68f20c5513",
     "semantic_hash": ""
   },
@@ -3066,8 +3066,8 @@
     "semantic_hash": "dc3ed6255211f9ff21ee121f12660e7e"
   },
   "apps/fintr-be/app/serializers/loans/serializers/loan_serializer.rb": {
-    "mtime": 1790246815.2564318,
-    "seen": 1791527268.695466,
+    "mtime": 1797797571.1646302,
+    "seen": 1797797586.595496,
     "ast_hash": "dc3d912739232f835a0cabda4372b97b",
     "semantic_hash": "dc3d912739232f835a0cabda4372b97b"
   },
@@ -3096,8 +3096,8 @@
     "semantic_hash": "4802b87de520b12d8ff8a4d897f6c9e7"
   },
   "apps/fintr-be/app/serializers/transactions/serializers/accounts/dashboard_account_serializer.rb": {
-    "mtime": 1782142646.1770136,
-    "seen": 1791527268.6954691,
+    "mtime": 1797797571.1648617,
+    "seen": 1797797586.5955,
     "ast_hash": "e88ac4f5abaa63b73e06607bfae4d0ef",
     "semantic_hash": "e88ac4f5abaa63b73e06607bfae4d0ef"
   },
@@ -3108,32 +3108,32 @@
     "semantic_hash": "577f3588f3a2ac5264a9f7f94fdb7a43"
   },
   "apps/fintr-be/app/serializers/transactions/serializers/filtered_account_activity_serializer.rb": {
-    "mtime": 1790246815.2570944,
-    "seen": 1791527268.69547,
+    "mtime": 1797797571.1650207,
+    "seen": 1797797586.595501,
     "ast_hash": "88e5de1a4d6cfaf4ab9ed30df8900740",
     "semantic_hash": "88e5de1a4d6cfaf4ab9ed30df8900740"
   },
   "apps/fintr-be/app/serializers/transactions/serializers/filtered_combined_serializer.rb": {
-    "mtime": 1791112723.949796,
-    "seen": 1791527268.69547,
+    "mtime": 1797797571.1651917,
+    "seen": 1797797586.595501,
     "ast_hash": "878df90fd89746971566f72d56276ec9",
     "semantic_hash": ""
   },
   "apps/fintr-be/app/serializers/transactions/serializers/filtered_transactions_serializer.rb": {
-    "mtime": 1782142646.1773748,
-    "seen": 1791527268.695471,
+    "mtime": 1797797571.1653032,
+    "seen": 1797797586.5955021,
     "ast_hash": "8d3bcda95df29fa911c2d43d05d2d893",
     "semantic_hash": "8d3bcda95df29fa911c2d43d05d2d893"
   },
   "apps/fintr-be/app/serializers/transactions/serializers/transaction_serializer.rb": {
-    "mtime": 1790246815.2574859,
-    "seen": 1791527268.695471,
+    "mtime": 1797797571.1654022,
+    "seen": 1797797586.595503,
     "ast_hash": "c1f1d1777995f596fa95984b430f1c27",
     "semantic_hash": "c1f1d1777995f596fa95984b430f1c27"
   },
   "apps/fintr-be/app/serializers/transactions/serializers/transfer_serializer.rb": {
-    "mtime": 1790246815.2575982,
-    "seen": 1791527268.6954722,
+    "mtime": 1797797571.165495,
+    "seen": 1797797586.595504,
     "ast_hash": "f4c956dc6aa5396ace63d1c4cc9c6bd0",
     "semantic_hash": "f4c956dc6aa5396ace63d1c4cc9c6bd0"
   },
@@ -3270,8 +3270,8 @@
     "semantic_hash": "d992a460ebd3123736537f87cc1a9138"
   },
   "apps/fintr-be/db/cable_schema.rb": {
-    "mtime": 1790267396.1048112,
-    "seen": 1791527268.695486,
+    "mtime": 1797797571.1658258,
+    "seen": 1797797586.595519,
     "ast_hash": "fc23528c6849f48a22faf5500a43082c",
     "semantic_hash": "fc23528c6849f48a22faf5500a43082c"
   },
@@ -3282,8 +3282,8 @@
     "semantic_hash": "d45cd3107848e4dd03330c0ba2bcbe20"
   },
   "apps/fintr-be/db/cache_schema.rb": {
-    "mtime": 1790267395.9934967,
-    "seen": 1791527268.695487,
+    "mtime": 1797797571.1659293,
+    "seen": 1797797586.59552,
     "ast_hash": "fc2957b3af7f71bdf69b08f0f39f1c6a",
     "semantic_hash": "fc2957b3af7f71bdf69b08f0f39f1c6a"
   },
@@ -3720,14 +3720,14 @@
     "semantic_hash": "be4296c99e39290da2cc61bd1337eac0"
   },
   "apps/fintr-be/db/queue_schema.rb": {
-    "mtime": 1790267396.0700953,
-    "seen": 1791527268.6955469,
+    "mtime": 1797797571.1662226,
+    "seen": 1797797586.595587,
     "ast_hash": "37437682c3dc1ac602df2e5fb8af7685",
     "semantic_hash": "37437682c3dc1ac602df2e5fb8af7685"
   },
   "apps/fintr-be/db/schema.rb": {
-    "mtime": 1790272924.917771,
-    "seen": 1791527268.6955469,
+    "mtime": 1797797571.1664393,
+    "seen": 1797797586.5955882,
     "ast_hash": "27d388c85c1e09a66cdcd24eaf5c197b",
     "semantic_hash": ""
   },
@@ -4020,8 +4020,8 @@
     "semantic_hash": ""
   },
   "apps/fintr-fe/android/app/capacitor.build.gradle": {
-    "mtime": 1793480723.4733028,
-    "seen": 1793481564.129149,
+    "mtime": 1793482143.0872295,
+    "seen": 1797797586.595638,
     "ast_hash": "831d901008ff731a81fb0dccf23a0531",
     "semantic_hash": "831d901008ff731a81fb0dccf23a0531"
   },
@@ -4056,9 +4056,9 @@
     "semantic_hash": "6a268501a8abb6dd0740380a25bef514"
   },
   "apps/fintr-fe/android/app/src/main/java/com/fintr/app/FintrBridgeWebViewClient.java": {
-    "mtime": 1793479233.711673,
-    "seen": 1793480480.805639,
-    "ast_hash": "a4c8fe598073df13f7c63626b50a1814",
+    "mtime": 1797797565.3069878,
+    "seen": 1797797586.595642,
+    "ast_hash": "c32283e51a5be108f1662ed46f6ea1e4",
     "semantic_hash": ""
   },
   "apps/fintr-fe/android/app/src/main/java/com/fintr/app/FintrConnectionGate.java": {
@@ -4098,8 +4098,8 @@
     "semantic_hash": "e09009f426117a6529cb28bef144353f"
   },
   "apps/fintr-fe/android/capacitor.settings.gradle": {
-    "mtime": 1793480723.4732199,
-    "seen": 1793481564.129157,
+    "mtime": 1793482143.0871556,
+    "seen": 1797797586.595646,
     "ast_hash": "af12d550c331a19ffa2aa38e585cbdeb",
     "semantic_hash": "af12d550c331a19ffa2aa38e585cbdeb"
   },
@@ -4362,10 +4362,10 @@
     "semantic_hash": "a439dcef60fe6ec63e759095b078be42"
   },
   "apps/fintr-fe/ios/App/App/CapacitorViewController.swift": {
-    "mtime": 1782142646.19872,
-    "seen": 1791527268.695631,
-    "ast_hash": "f1335605bb4073ec0c46fe82360b7167",
-    "semantic_hash": "f1335605bb4073ec0c46fe82360b7167"
+    "mtime": 1797797565.307446,
+    "seen": 1797797586.5956821,
+    "ast_hash": "e4267a463e1a90803c8471fff4da32a1",
+    "semantic_hash": ""
   },
   "apps/fintr-fe/ios/App/App/FileSharePlugin.swift": {
     "mtime": 1778070742.1215832,
@@ -4398,8 +4398,8 @@
     "semantic_hash": "ed66807e751dca6d2bf07949d701381b"
   },
   "apps/fintr-fe/next.config.ts": {
-    "mtime": 1793480711.8676,
-    "seen": 1793481564.1291919,
+    "mtime": 1793482130.9902909,
+    "seen": 1797797586.595686,
     "ast_hash": "bfd53f9579908c7056518ee62ee7d920",
     "semantic_hash": ""
   },
@@ -4656,9 +4656,9 @@
     "semantic_hash": "c6233c52df8cc0556c22ab3d09e6a213"
   },
   "apps/fintr-fe/src/app/(private)/dashboard/layout.tsx": {
-    "mtime": 1790316739.0825362,
-    "seen": 1791527268.6956632,
-    "ast_hash": "4c0804640030ef1327cef9afc321d380",
+    "mtime": 1797797565.307642,
+    "seen": 1797797586.5957272,
+    "ast_hash": "01ba05a32b55b43004f2c004ecad1c11",
     "semantic_hash": ""
   },
   "apps/fintr-fe/src/app/(private)/dashboard/loans/detail/page.tsx": {
@@ -4758,10 +4758,10 @@
     "semantic_hash": "6887593fcc19f458104df0a39caf55d3"
   },
   "apps/fintr-fe/src/app/(private)/layout.tsx": {
-    "mtime": 1790246815.3817463,
-    "seen": 1791527268.695679,
-    "ast_hash": "b33feb4f4f045039ff4e08909668ba49",
-    "semantic_hash": "b33feb4f4f045039ff4e08909668ba49"
+    "mtime": 1797797565.3078067,
+    "seen": 1797797586.595747,
+    "ast_hash": "662c26a894f4ffd998c819e36a65e74e",
+    "semantic_hash": ""
   },
   "apps/fintr-fe/src/app/(private)/onboarding/choice/page.tsx": {
     "mtime": 1790246815.382049,
@@ -5142,10 +5142,10 @@
     "semantic_hash": "9a783958e4a52ce4a3027d0865c60484"
   },
   "apps/fintr-fe/src/components/crm/ImageGallery.tsx": {
-    "mtime": 1782142971.4838376,
-    "seen": 1791527268.695722,
-    "ast_hash": "3f53090a622d8c8c12da3c850a49e3e1",
-    "semantic_hash": "3f53090a622d8c8c12da3c850a49e3e1"
+    "mtime": 1797797565.3079848,
+    "seen": 1797797586.595804,
+    "ast_hash": "9a55919c6069d939c8d1302e13f64b32",
+    "semantic_hash": ""
   },
   "apps/fintr-fe/src/components/crm/ImageUploadInput.tsx": {
     "mtime": 1782142971.4834642,
@@ -5166,26 +5166,26 @@
     "semantic_hash": "b98e0a4ed5ffafbe36c32c6ba80cee98"
   },
   "apps/fintr-fe/src/components/dashboard/account-detail-content.tsx": {
-    "mtime": 1790246815.3904922,
-    "seen": 1791527268.695725,
+    "mtime": 1797797571.170398,
+    "seen": 1797797586.595807,
     "ast_hash": "6aed8c60fd5291251335204f61bdaf91",
     "semantic_hash": "6aed8c60fd5291251335204f61bdaf91"
   },
   "apps/fintr-fe/src/components/dashboard/account-edit-sheet.tsx": {
-    "mtime": 1786100599.3358414,
-    "seen": 1791527268.695725,
+    "mtime": 1797797571.1705403,
+    "seen": 1797797586.595808,
     "ast_hash": "a9bc1cb204b079d150b0e29c97944b5e",
     "semantic_hash": "a9bc1cb204b079d150b0e29c97944b5e"
   },
   "apps/fintr-fe/src/components/dashboard/account-list.tsx": {
-    "mtime": 1793479272.4577184,
-    "seen": 1793480480.80581,
+    "mtime": 1797797571.170846,
+    "seen": 1797797586.59581,
     "ast_hash": "8e41c716d1ca1e25b270be71fe94c276",
     "semantic_hash": "8e41c716d1ca1e25b270be71fe94c276"
   },
   "apps/fintr-fe/src/components/dashboard/add-account-form.tsx": {
-    "mtime": 1782142971.513888,
-    "seen": 1791527268.695727,
+    "mtime": 1797797571.1711164,
+    "seen": 1797797586.59581,
     "ast_hash": "3a2046d649936e811539faa174a9c3d4",
     "semantic_hash": "3a2046d649936e811539faa174a9c3d4"
   },
@@ -5238,14 +5238,14 @@
     "semantic_hash": "77f997cb8c248e829970a32956d9be01"
   },
   "apps/fintr-fe/src/components/dashboard/category-detail-content.test.tsx": {
-    "mtime": 1790246815.3940604,
-    "seen": 1791527268.695735,
+    "mtime": 1797797571.1713545,
+    "seen": 1797797586.59582,
     "ast_hash": "79351634de9bc76b86f348847d8fe35a",
     "semantic_hash": "79351634de9bc76b86f348847d8fe35a"
   },
   "apps/fintr-fe/src/components/dashboard/category-detail-content.tsx": {
-    "mtime": 1790246815.3942218,
-    "seen": 1791527268.6957362,
+    "mtime": 1797797571.1714714,
+    "seen": 1797797586.5958211,
     "ast_hash": "d672dc1f5ea748dca29afc96cfb3747b",
     "semantic_hash": "d672dc1f5ea748dca29afc96cfb3747b"
   },
@@ -5328,8 +5328,8 @@
     "semantic_hash": "ba52736882f3e39d5c4ea2583e907383"
   },
   "apps/fintr-fe/src/components/dashboard/forms/AccountCreationForm.tsx": {
-    "mtime": 1790246815.3987951,
-    "seen": 1791527268.695754,
+    "mtime": 1797797571.1716604,
+    "seen": 1797797586.5958421,
     "ast_hash": "73ad10d10e7cc703e20ce2eea3bb5ce3",
     "semantic_hash": "73ad10d10e7cc703e20ce2eea3bb5ce3"
   },
@@ -5346,8 +5346,8 @@
     "semantic_hash": "9184d892dbe4e1f4b562b5b9a32a22b9"
   },
   "apps/fintr-fe/src/components/dashboard/forms/CategoryCreationForm.tsx": {
-    "mtime": 1790246815.399342,
-    "seen": 1791527268.695755,
+    "mtime": 1797797571.1717997,
+    "seen": 1797797586.5958452,
     "ast_hash": "c0129ef32e030c1b768c9a3ec509aba6",
     "semantic_hash": "c0129ef32e030c1b768c9a3ec509aba6"
   },
@@ -5370,8 +5370,8 @@
     "semantic_hash": "0ae1560e8dfb01a9857a3ae6574e188d"
   },
   "apps/fintr-fe/src/components/dashboard/forms/EditLoanModal.tsx": {
-    "mtime": 1790246815.3998625,
-    "seen": 1791527268.695758,
+    "mtime": 1797797571.1719766,
+    "seen": 1797797586.5958478,
     "ast_hash": "95ca20984afaa55caa4c4763e8015cb2",
     "semantic_hash": "95ca20984afaa55caa4c4763e8015cb2"
   },
@@ -5388,8 +5388,8 @@
     "semantic_hash": "1df8ddb7dd4048f0498caec48d5eb837"
   },
   "apps/fintr-fe/src/components/dashboard/forms/ExpenseForm.tsx": {
-    "mtime": 1790827732.1447697,
-    "seen": 1791527268.695762,
+    "mtime": 1797797571.1725743,
+    "seen": 1797797586.595853,
     "ast_hash": "8a2aeb3c6d356ae0baf22588f8a0131a",
     "semantic_hash": ""
   },
@@ -5406,8 +5406,8 @@
     "semantic_hash": "f970a620e8204c2c4df51fcc73760e4c"
   },
   "apps/fintr-fe/src/components/dashboard/forms/GridPicker.tsx": {
-    "mtime": 1790246815.4030447,
-    "seen": 1791527268.695765,
+    "mtime": 1797797571.1729102,
+    "seen": 1797797586.595856,
     "ast_hash": "b36e8ed2485259f0a5fbb98ab7db8d1e",
     "semantic_hash": "b36e8ed2485259f0a5fbb98ab7db8d1e"
   },
@@ -5418,8 +5418,8 @@
     "semantic_hash": ""
   },
   "apps/fintr-fe/src/components/dashboard/forms/IncomeForm.tsx": {
-    "mtime": 1790827741.1445127,
-    "seen": 1791527268.695772,
+    "mtime": 1797797571.1731331,
+    "seen": 1797797586.5958579,
     "ast_hash": "9fd3f2f72fc76556e91227cb92843c1b",
     "semantic_hash": ""
   },
@@ -5430,8 +5430,8 @@
     "semantic_hash": "2ff1138f66abe1eec3b6051d97700ae7"
   },
   "apps/fintr-fe/src/components/dashboard/forms/LoanForm.tsx": {
-    "mtime": 1793479272.4799504,
-    "seen": 1793480480.805863,
+    "mtime": 1797797571.1732812,
+    "seen": 1797797586.595862,
     "ast_hash": "ac1146eeb8c07374c3860cab60e12cc1",
     "semantic_hash": "ac1146eeb8c07374c3860cab60e12cc1"
   },
@@ -5448,8 +5448,8 @@
     "semantic_hash": "8cb30f9a6afebb58feefc579b83e6a54"
   },
   "apps/fintr-fe/src/components/dashboard/forms/TransferForm.tsx": {
-    "mtime": 1793479272.4791172,
-    "seen": 1793480480.80587,
+    "mtime": 1797797571.173454,
+    "seen": 1797797586.5958688,
     "ast_hash": "258b68cda4930e7411d800b32e584a44",
     "semantic_hash": "258b68cda4930e7411d800b32e584a44"
   },
@@ -5520,8 +5520,8 @@
     "semantic_hash": "c9354d1e39624bc67f8fa81bde02d023"
   },
   "apps/fintr-fe/src/components/dashboard/insights/insight-metric-calculations.ts": {
-    "mtime": 1793479272.4581447,
-    "seen": 1793480480.8058848,
+    "mtime": 1797797571.173621,
+    "seen": 1797797586.595881,
     "ast_hash": "cbf2148ea994e147bb2bb4b5a2e3c953",
     "semantic_hash": "cbf2148ea994e147bb2bb4b5a2e3c953"
   },
@@ -5556,8 +5556,8 @@
     "semantic_hash": "df3056a16b21ceedc422cc7042993bf9"
   },
   "apps/fintr-fe/src/components/dashboard/loan-detail-content.tsx": {
-    "mtime": 1793479272.4585216,
-    "seen": 1793480480.805892,
+    "mtime": 1797797571.17395,
+    "seen": 1797797586.5958881,
     "ast_hash": "ae41ad88ec5231621fa3183ef8e9317f",
     "semantic_hash": "ae41ad88ec5231621fa3183ef8e9317f"
   },
@@ -5694,8 +5694,8 @@
     "semantic_hash": "79ff8c24de4b32e6a61b267dcc761934"
   },
   "apps/fintr-fe/src/components/dashboard/tabs/space-settings-tab.tsx": {
-    "mtime": 1790246815.4228513,
-    "seen": 1791527268.695831,
+    "mtime": 1797797571.1745632,
+    "seen": 1797797586.595923,
     "ast_hash": "42bb588915ecffc80e33e8fb00bead6e",
     "semantic_hash": "42bb588915ecffc80e33e8fb00bead6e"
   },
@@ -6534,8 +6534,8 @@
     "semantic_hash": "e1952d82dae9e441750a9d2582ea07a6"
   },
   "apps/fintr-fe/src/hooks/async/useAccounts.ts": {
-    "mtime": 1790246815.4441395,
-    "seen": 1791527268.695956,
+    "mtime": 1797797571.1755445,
+    "seen": 1797797586.596063,
     "ast_hash": "112d232568ee258b7100f153c3c8ebf4",
     "semantic_hash": "112d232568ee258b7100f153c3c8ebf4"
   },
@@ -7374,8 +7374,8 @@
     "semantic_hash": "9cc5ba1652752c50b43bddf695a35800"
   },
   "apps/fintr-fe/src/services/loans/mutation.tsx": {
-    "mtime": 1790246815.4806657,
-    "seen": 1791527268.696185,
+    "mtime": 1797797571.1816337,
+    "seen": 1797797586.596323,
     "ast_hash": "7015e4d262f618857fd15f79c9093aba",
     "semantic_hash": "7015e4d262f618857fd15f79c9093aba"
   },
@@ -7386,8 +7386,8 @@
     "semantic_hash": "7bcbd35fc03b58ffbce5981b934b69a3"
   },
   "apps/fintr-fe/src/services/loans/queries.tsx": {
-    "mtime": 1793479272.4586856,
-    "seen": 1793480480.806321,
+    "mtime": 1797797571.181821,
+    "seen": 1797797586.5963259,
     "ast_hash": "fbc1f6d0e17d0f25805b675d3bd38c34",
     "semantic_hash": "fbc1f6d0e17d0f25805b675d3bd38c34"
   },
@@ -7446,8 +7446,8 @@
     "semantic_hash": "8f1e9b70f3b65bb59f62342a8993228f"
   },
   "apps/fintr-fe/src/services/transactions/accounts/mutation.tsx": {
-    "mtime": 1790246815.4991696,
-    "seen": 1791527268.6962419,
+    "mtime": 1797797571.1836302,
+    "seen": 1797797586.596382,
     "ast_hash": "c860d7ac354596d1a6460ba1d29b22dd",
     "semantic_hash": "c860d7ac354596d1a6460ba1d29b22dd"
   },
@@ -7470,8 +7470,8 @@
     "semantic_hash": "3392f8677045343953b2fbd1a034ceeb"
   },
   "apps/fintr-fe/src/services/transactions/mutation.tsx": {
-    "mtime": 1790246815.5166564,
-    "seen": 1791527268.696325,
+    "mtime": 1797797571.1853452,
+    "seen": 1797797586.596469,
     "ast_hash": "c9978f9cf4bbaa0949291269d6e24efb",
     "semantic_hash": "c9978f9cf4bbaa0949291269d6e24efb"
   },
@@ -7488,8 +7488,8 @@
     "semantic_hash": "447f3b00dbac6566abf8424c93ba76cc"
   },
   "apps/fintr-fe/src/services/transactions/transfers/mutation.tsx": {
-    "mtime": 1790246815.527922,
-    "seen": 1791527268.6963499,
+    "mtime": 1797797571.1875792,
+    "seen": 1797797586.5964959,
     "ast_hash": "0875373ad9a6d3114de1fc9a5de54c9b",
     "semantic_hash": "0875373ad9a6d3114de1fc9a5de54c9b"
   },
@@ -7536,8 +7536,8 @@
     "semantic_hash": "7c9a96ba82c8600a1082bb7327638ec7"
   },
   "apps/fintr-fe/src/types/accountTypes.ts": {
-    "mtime": 1782142971.4227862,
-    "seen": 1791527268.6963599,
+    "mtime": 1797797571.1879947,
+    "seen": 1797797586.5965068,
     "ast_hash": "a01c56883ccf7874a66bf0c7cb075ca4",
     "semantic_hash": "a01c56883ccf7874a66bf0c7cb075ca4"
   },
@@ -7614,14 +7614,14 @@
     "semantic_hash": "cb206a6d9c88ea716455f96c290a71c8"
   },
   "apps/fintr-fe/src/types/transactionTypes.ts": {
-    "mtime": 1791112723.9530017,
-    "seen": 1791527268.696369,
+    "mtime": 1797797571.1882894,
+    "seen": 1797797586.59652,
     "ast_hash": "7fe3865855bb3bbe82dcd16b807269b5",
     "semantic_hash": ""
   },
   "apps/fintr-fe/src/utils/accountCategoryIcon.ts": {
-    "mtime": 1782142971.4532547,
-    "seen": 1791527268.69637,
+    "mtime": 1797797571.1884985,
+    "seen": 1797797586.596523,
     "ast_hash": "77efd8f1af5f8b8269e227d92cf5942f",
     "semantic_hash": "77efd8f1af5f8b8269e227d92cf5942f"
   },
@@ -8226,8 +8226,8 @@
     "semantic_hash": "e7bc64cdc92653b0b2681b625c2bddb7"
   },
   "apps/fintr-be/app/operations/transactions/broadcasts/transaction_change.rb": {
-    "mtime": 1791112723.948771,
-    "seen": 1791527268.6953752,
+    "mtime": 1797797571.16235,
+    "seen": 1797797586.595391,
     "ast_hash": "92fc2e6b19e1163f447f98177c13c2de",
     "semantic_hash": ""
   },
@@ -8244,14 +8244,14 @@
     "semantic_hash": "1abcb7bc89483b33d83a6c5c1eb298f2"
   },
   "apps/fintr-fe/src/services/transactions/create-local-first.ts": {
-    "mtime": 1790827685.8796344,
-    "seen": 1791527268.696255,
+    "mtime": 1797797571.1839015,
+    "seen": 1797797586.596458,
     "ast_hash": "2c1af820e3a7431386ae1e08c9f68c74",
     "semantic_hash": ""
   },
   "apps/fintr-fe/src/services/transactions/transfers/create-local-first.ts": {
-    "mtime": 1793479272.4848862,
-    "seen": 1793480480.806465,
+    "mtime": 1797797571.187361,
+    "seen": 1797797586.596492,
     "ast_hash": "294cd62c50f87ccc621d71498144ae55",
     "semantic_hash": "294cd62c50f87ccc621d71498144ae55"
   },
@@ -9288,8 +9288,8 @@
     "semantic_hash": "fbdde3b8ee19202d9ab4e7abfa707b2c"
   },
   "apps/fintr-be/app/serializers/loans/serializers/loan_summary_serializer.rb": {
-    "mtime": 1790246815.2565138,
-    "seen": 1791527268.695466,
+    "mtime": 1797797571.1647346,
+    "seen": 1797797586.595496,
     "ast_hash": "f84d47f19f098133dfd311049cb319c2",
     "semantic_hash": "f84d47f19f098133dfd311049cb319c2"
   },
@@ -9516,8 +9516,8 @@
     "semantic_hash": ""
   },
   "packages/fintr-domain/src/schemas/create-transaction.ts": {
-    "mtime": 1790827684.5630867,
-    "seen": 1791527268.696446,
+    "mtime": 1797797571.1911142,
+    "seen": 1797797586.596621,
     "ast_hash": "03717c6444ed50d611df80d1097d08a3",
     "semantic_hash": ""
   },
@@ -9528,8 +9528,8 @@
     "semantic_hash": "171360fcb5d054b42b158b14b67e5dbe"
   },
   "packages/fintr-domain/src/schemas/create-transfer.ts": {
-    "mtime": 1790246815.6422343,
-    "seen": 1791527268.696447,
+    "mtime": 1797797571.1917353,
+    "seen": 1797797586.596622,
     "ast_hash": "f254bc95da760b7506d83683c176505d",
     "semantic_hash": "f254bc95da760b7506d83683c176505d"
   },
@@ -10080,8 +10080,8 @@
     "semantic_hash": "c5d85cc3dcc016a4d4cc691a1a5e1467"
   },
   "apps/fintr-fe/src/hooks/useTransactionsRealtime.ts": {
-    "mtime": 1791112723.9516315,
-    "seen": 1791527268.696011,
+    "mtime": 1797797571.1766703,
+    "seen": 1797797586.596131,
     "ast_hash": "8601361277869948ba3bd75056f0b15d",
     "semantic_hash": ""
   },
@@ -10116,14 +10116,14 @@
     "semantic_hash": "330629a6023e3f5f744e2ce741bdd9e2"
   },
   "apps/fintr-fe/src/lib/local-db/accounts.test.ts": {
-    "mtime": 1790246815.458538,
-    "seen": 1791527268.696046,
+    "mtime": 1797797571.1781788,
+    "seen": 1797797586.59617,
     "ast_hash": "13a5eb1cc19c0d3c5b6f567ec151da42",
     "semantic_hash": "13a5eb1cc19c0d3c5b6f567ec151da42"
   },
   "apps/fintr-fe/src/lib/local-db/accounts.ts": {
-    "mtime": 1790246815.458602,
-    "seen": 1791527268.696046,
+    "mtime": 1797797571.1785443,
+    "seen": 1797797586.59617,
     "ast_hash": "f4e76873f32bd5a219ad8ce63641656a",
     "semantic_hash": "f4e76873f32bd5a219ad8ce63641656a"
   },
@@ -10170,8 +10170,8 @@
     "semantic_hash": "3ea95a437c7e8fae25986f261173125f"
   },
   "apps/fintr-fe/src/lib/local-db/sync-state.ts": {
-    "mtime": 1790254156.2333002,
-    "seen": 1791527268.696051,
+    "mtime": 1797797571.1790142,
+    "seen": 1797797586.596176,
     "ast_hash": "daa1a4b2f621469632c77911893b17eb",
     "semantic_hash": "daa1a4b2f621469632c77911893b17eb"
   },
@@ -10188,8 +10188,8 @@
     "semantic_hash": "6a54fc43b0fe289792bdeba27be94667"
   },
   "apps/fintr-fe/src/lib/local-db/types.ts": {
-    "mtime": 1790246815.4595535,
-    "seen": 1791527268.696054,
+    "mtime": 1797797571.1795208,
+    "seen": 1797797586.596179,
     "ast_hash": "a4cf3158fedd96a865f85ecc33b244be",
     "semantic_hash": "a4cf3158fedd96a865f85ecc33b244be"
   },
@@ -10386,8 +10386,8 @@
     "semantic_hash": "3194a09afb47a0c902e920c3b6148d18"
   },
   "apps/fintr-fe/src/services/loans/create-local-first.ts": {
-    "mtime": 1790246815.4781508,
-    "seen": 1791527268.696178,
+    "mtime": 1797797571.1813512,
+    "seen": 1797797586.596315,
     "ast_hash": "30ca87e47ae7057e39773d5e64da31c9",
     "semantic_hash": "30ca87e47ae7057e39773d5e64da31c9"
   },
@@ -10464,8 +10464,8 @@
     "semantic_hash": "e7b76b5e99c335fe4c623b8b4195769d"
   },
   "apps/fintr-fe/src/services/local-sync/apply-loan-change.ts": {
-    "mtime": 1793479272.4793127,
-    "seen": 1793480480.806326,
+    "mtime": 1797797571.1829808,
+    "seen": 1797797586.5963311,
     "ast_hash": "8d65dc8e623dcb2c94de210d5a329713",
     "semantic_hash": "8d65dc8e623dcb2c94de210d5a329713"
   },
@@ -10506,14 +10506,14 @@
     "semantic_hash": "d1da1e427d6fb79349dc18f9ca2d12ba"
   },
   "apps/fintr-fe/src/services/local-sync/bootstrap-v2.test.ts": {
-    "mtime": 1790246815.4849513,
-    "seen": 1791527268.6962,
+    "mtime": 1796265364.461065,
+    "seen": 1797797586.596338,
     "ast_hash": "7cc4f8a20a64ec76857666056428b028",
     "semantic_hash": "7cc4f8a20a64ec76857666056428b028"
   },
   "apps/fintr-fe/src/services/local-sync/bootstrap-v2.ts": {
-    "mtime": 1790822957.8405175,
-    "seen": 1791527268.6962008,
+    "mtime": 1796265364.4629862,
+    "seen": 1797797586.596338,
     "ast_hash": "14e71216b2b32691697a88c8141a2767",
     "semantic_hash": ""
   },
@@ -10692,8 +10692,8 @@
     "semantic_hash": "2981b3bd05d5f38c8577323b8eece744"
   },
   "apps/fintr-fe/src/services/transactions/detail-local.ts": {
-    "mtime": 1790827745.2220025,
-    "seen": 1791527268.696257,
+    "mtime": 1797797571.1841466,
+    "seen": 1797797586.596461,
     "ast_hash": "9b9dac414d590677eb7558adebab56a3",
     "semantic_hash": ""
   },
@@ -10998,8 +10998,8 @@
     "semantic_hash": "895c44e8b20e8c85a1ff8b15e6a124f5"
   },
   "apps/fintr-fe/src/utils/transactionListFilter.ts": {
-    "mtime": 1790246815.5544584,
-    "seen": 1791527268.696418,
+    "mtime": 1797797571.189486,
+    "seen": 1797797586.596586,
     "ast_hash": "91956a5a15918193a203ecd4aeae21b4",
     "semantic_hash": "91956a5a15918193a203ecd4aeae21b4"
   },
@@ -11130,8 +11130,8 @@
     "semantic_hash": "29fc7208b8e656be06e88eb1da17a391"
   },
   "apps/fintr-fe/src/lib/dashboard-nav-routes.ts": {
-    "mtime": 1790316739.0850503,
-    "seen": 1791527268.696036,
+    "mtime": 1797793238.121924,
+    "seen": 1797797586.5961568,
     "ast_hash": "fb746147b33976f021853ead5013c3ff",
     "semantic_hash": ""
   },
@@ -11328,8 +11328,8 @@
     "semantic_hash": "d00d0a401d8d49ef37f43a4e60dc14f0"
   },
   "apps/fintr-fe/src/services/loans/update-local-first.ts": {
-    "mtime": 1790246815.4823735,
-    "seen": 1791527268.6961899,
+    "mtime": 1797797571.1821861,
+    "seen": 1797797586.5963268,
     "ast_hash": "5e5202b4a538e0aa86f0d69ed1c2d423",
     "semantic_hash": "5e5202b4a538e0aa86f0d69ed1c2d423"
   },
@@ -11472,8 +11472,8 @@
     "semantic_hash": "c7b62e0e8f350a7d6bb93fdea8a2f6e6"
   },
   "apps/fintr-fe/src/services/transactions/update-local-first.ts": {
-    "mtime": 1790847705.65893,
-    "seen": 1791527268.696355,
+    "mtime": 1797797571.1877952,
+    "seen": 1797797586.5965,
     "ast_hash": "31ec3b624a383ef081058f7801e86df0",
     "semantic_hash": ""
   },
@@ -11868,8 +11868,8 @@
     "semantic_hash": "c1af671909d267ea07f373e9eda21799"
   },
   "apps/fintr-fe/src/components/dashboard/forms/ExpenseForm.test.tsx": {
-    "mtime": 1791527649.4767468,
-    "seen": 1791529578.12886,
+    "mtime": 1797797571.1721702,
+    "seen": 1797797586.595853,
     "ast_hash": "27350211912aeae93b15a0ea3bb7be89",
     "semantic_hash": "27350211912aeae93b15a0ea3bb7be89"
   },
@@ -11892,8 +11892,8 @@
     "semantic_hash": "c479ebd5a8f8711bcb58705e4507852e"
   },
   "apps/fintr-fe/src/components/dashboard/transactions/transaction-detail-content.tsx": {
-    "mtime": 1790737363.1207244,
-    "seen": 1791527268.6958458,
+    "mtime": 1797797571.1749587,
+    "seen": 1797797586.595943,
     "ast_hash": "2f4dc97d5b47665a8b71c90c62511934",
     "semantic_hash": ""
   },
@@ -11982,16 +11982,16 @@
     "semantic_hash": "d150815427e77d23f00fc9717b821551"
   },
   "apps/fintr-fe/src/lib/app-loading-gates.test.ts": {
-    "mtime": 1790246815.4542792,
-    "seen": 1791527268.6960158,
-    "ast_hash": "6cbb57bfce0954f229a359f33b51711d",
-    "semantic_hash": "6cbb57bfce0954f229a359f33b51711d"
+    "mtime": 1797797565.315818,
+    "seen": 1797797586.5961359,
+    "ast_hash": "b6aa7b9ff4acfb4291cfe76ea83ccb70",
+    "semantic_hash": ""
   },
   "apps/fintr-fe/src/lib/app-loading-gates.ts": {
-    "mtime": 1790246815.4544168,
-    "seen": 1791527268.6960158,
-    "ast_hash": "ebc351301bd3b0c216f4ee1d097d8a4f",
-    "semantic_hash": "ebc351301bd3b0c216f4ee1d097d8a4f"
+    "mtime": 1797797565.3161192,
+    "seen": 1797797586.596137,
+    "ast_hash": "7633f73d43b240c18a8cc15ac7a83fbb",
+    "semantic_hash": ""
   },
   "apps/fintr-fe/src/lib/app-shell-state.test.ts": {
     "mtime": 1790246815.4544833,
@@ -12042,9 +12042,9 @@
     "semantic_hash": ""
   },
   "apps/fintr-fe/src/lib/dashboard-nav-routes.test.ts": {
-    "mtime": 1790316739.0841627,
-    "seen": 1791527268.6960351,
-    "ast_hash": "a095d63ea72af597221dcaea54095a3b",
+    "mtime": 1797797565.316595,
+    "seen": 1797797586.5961568,
+    "ast_hash": "ddab70ac79f472c5053a7d3c3273f57b",
     "semantic_hash": ""
   },
   "apps/fintr-fe/src/lib/pwa-manifest.test.ts": {
@@ -12078,9 +12078,9 @@
     "semantic_hash": "38db16d397b882cfd7a79b16bef3d58e"
   },
   "apps/fintr-fe/src/lib/warm-dashboard-nav-chunks.test.ts": {
-    "mtime": 1790316739.0858917,
-    "seen": 1791527268.6961012,
-    "ast_hash": "853a1ce7086ae3bb2580d3d8a42c76bc",
+    "mtime": 1797797565.3179257,
+    "seen": 1797797586.596229,
+    "ast_hash": "9aca5634838dd71eaed66df7ca86e781",
     "semantic_hash": ""
   },
   "apps/fintr-fe/src/services/achievements/local-cache.test.ts": {
@@ -12408,8 +12408,8 @@
     "semantic_hash": "2cb14ccacf98cf6d4cc24cffb63fca9c"
   },
   "apps/fintr-fe/src/services/transactions/accounts/create-local-first.ts": {
-    "mtime": 1790246815.4923086,
-    "seen": 1791527268.696239,
+    "mtime": 1797797571.1834157,
+    "seen": 1797797586.596378,
     "ast_hash": "28159ab92ad72383a2b51d951c541956",
     "semantic_hash": "28159ab92ad72383a2b51d951c541956"
   },
@@ -13194,8 +13194,8 @@
     "semantic_hash": "6575844d60b152ab86e96ebd67f33037"
   },
   "apps/fintr-fe/src/components/dashboard/forms/GridPicker.test.tsx": {
-    "mtime": 1791968646.1383228,
-    "seen": 1791971573.541334,
+    "mtime": 1797797571.1727705,
+    "seen": 1797797586.595856,
     "ast_hash": "bc5d6aed97acb6be47ca7c9352e93ca2",
     "semantic_hash": ""
   },
@@ -14274,9 +14274,9 @@
     "semantic_hash": ""
   },
   "apps/fintr-be/app/operations/attachments/operations/download.rb": {
-    "mtime": 1790737363.1007652,
-    "seen": 1791527268.6952991,
-    "ast_hash": "bfbb9e820922014e28a87bad196dfdba",
+    "mtime": 1797797565.2992315,
+    "seen": 1797797586.5953019,
+    "ast_hash": "6059e4e8106c4930fc063c7ec0daf610",
     "semantic_hash": ""
   },
   "apps/fintr-fe/src/lib/api-auth-header.test.ts": {
@@ -14562,15 +14562,147 @@
     "semantic_hash": ""
   },
   "apps/fintr-fe/src/utils/transactionPeriodSummary.test.ts": {
-    "mtime": 1793481518.3454235,
-    "seen": 1793481564.130052,
+    "mtime": 1793481574.1904216,
+    "seen": 1797797586.596586,
     "ast_hash": "41bfb9b920f317b648a758e733c1676b",
     "semantic_hash": ""
   },
   "apps/fintr-fe/src/utils/transactionPeriodSummary.ts": {
-    "mtime": 1793481518.345443,
-    "seen": 1793481564.130052,
+    "mtime": 1793481574.190597,
+    "seen": 1797797586.596587,
     "ast_hash": "9b29f017e8a6a43726f8d02eff7b7c3d",
+    "semantic_hash": ""
+  },
+  "apps/fintr-be/app/models/concerns/has_payment_references.rb": {
+    "mtime": 1797797565.3580272,
+    "seen": 1797797586.5952508,
+    "ast_hash": "fa35cc69e568f03e97aabe218c8fdcd3",
+    "semantic_hash": ""
+  },
+  "apps/fintr-be/app/queries/transactions/queries/payment_reference_search.rb": {
+    "mtime": 1797797565.3582797,
+    "seen": 1797797586.595475,
+    "ast_hash": "aa2d0228c5d1fba9053afa56492a3d4c",
+    "semantic_hash": ""
+  },
+  "apps/fintr-be/db/migrate/20261221100000_add_checking_to_account_category.rb": {
+    "mtime": 1797797565.3584378,
+    "seen": 1797797586.595584,
+    "ast_hash": "107b87d79adfd7aed6823e5c4876d7bd",
+    "semantic_hash": ""
+  },
+  "apps/fintr-be/db/migrate/20261221100100_add_bank_details_to_accounts.rb": {
+    "mtime": 1797797565.358575,
+    "seen": 1797797586.595585,
+    "ast_hash": "a2ca5549931e6b8822976003a6715258",
+    "semantic_hash": ""
+  },
+  "apps/fintr-be/db/migrate/20261221100200_add_payment_references_to_transactions_and_transfers.rb": {
+    "mtime": 1797797565.3587024,
+    "seen": 1797797586.595585,
+    "ast_hash": "8803fc33ffd03645e241e5099e3a4b76",
+    "semantic_hash": ""
+  },
+  "apps/fintr-be/db/migrate/20261221100300_add_loan_category_to_loans.rb": {
+    "mtime": 1797797565.3588321,
+    "seen": 1797797586.595586,
+    "ast_hash": "a7bc13af7b845742b61ab30550f9f39e",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/ios/App/App/FintrHtmlRouter.swift": {
+    "mtime": 1797797565.3589606,
+    "seen": 1797797586.595684,
+    "ast_hash": "0ec299b22c877387a163c7aa71edc4fe",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/components/crm/ImageGallery.test.tsx": {
+    "mtime": 1797797565.3590896,
+    "seen": 1797797586.5958028,
+    "ast_hash": "e897f01ecbe495924b7d64dbe6332df3",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/components/dashboard/forms/AccountBankDetailsFields.tsx": {
+    "mtime": 1797797565.3592894,
+    "seen": 1797797586.5958421,
+    "ast_hash": "39d69e3ec33da5d21bd771d374af974e",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/components/dashboard/forms/CategoryCreationForm.test.tsx": {
+    "mtime": 1797797565.3595607,
+    "seen": 1797797586.595844,
+    "ast_hash": "8ca058800c33be0459a3a04f96e9586a",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/components/dashboard/forms/PaymentReferenceFields.tsx": {
+    "mtime": 1797797565.359772,
+    "seen": 1797797586.595863,
+    "ast_hash": "d4f148a4b15477cfcfab50eee089b255",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/constants/loanCategories.test.ts": {
+    "mtime": 1797797565.359965,
+    "seen": 1797797586.596054,
+    "ast_hash": "b0d633db49399c7b5e53a6caa74c481c",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/constants/loanCategories.ts": {
+    "mtime": 1797797565.360087,
+    "seen": 1797797586.596055,
+    "ast_hash": "b40f0941b25f10bea4d51dbb9d980304",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/lib/native-export-route.test.ts": {
+    "mtime": 1797797565.3602273,
+    "seen": 1797797586.5961862,
+    "ast_hash": "0edb3341a07cc53326b8b929bba8a2e7",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/lib/native-export-route.ts": {
+    "mtime": 1797797565.3604348,
+    "seen": 1797797586.5961869,
+    "ast_hash": "255dba1713c1eaa28f59f350d3fa5301",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/types/accountTypes.test.ts": {
+    "mtime": 1797797565.3606095,
+    "seen": 1797797586.5965068,
+    "ast_hash": "9d81ce82190d08a2f97a5919211da229",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/types/paymentReferenceTypes.test.ts": {
+    "mtime": 1797797565.3608158,
+    "seen": 1797797586.5965152,
+    "ast_hash": "c9593d63a14c830e94c88bd1bf08aebc",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/types/paymentReferenceTypes.ts": {
+    "mtime": 1797797565.3609753,
+    "seen": 1797797586.5965161,
+    "ast_hash": "b81910b6222c8680a4ab9a810852c06f",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/utils/accountBankDetails.test.ts": {
+    "mtime": 1797797565.3611312,
+    "seen": 1797797586.596522,
+    "ast_hash": "65dee54ae68c67d4689a45b10ceb6a3a",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/utils/accountBankDetails.ts": {
+    "mtime": 1797797565.3613236,
+    "seen": 1797797586.596523,
+    "ast_hash": "c999f3d3044fa49d3b5048c11001a35e",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/src/utils/transactionListFilter.search.test.ts": {
+    "mtime": 1797797565.361533,
+    "seen": 1797797586.596585,
+    "ast_hash": "a6fdef6cd6665c40d92895d37a4dba8e",
+    "semantic_hash": ""
+  },
+  "ticket-console-errors.txt": {
+    "mtime": 1797797565.3618712,
+    "seen": 1797797586.5966961,
+    "ast_hash": "d0b030af3583176f64202c2927268aa8",
     "semantic_hash": ""
   }
 }

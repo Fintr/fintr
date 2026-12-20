@@ -8,7 +8,8 @@ module Api
       def download
         result = ::Attachments::Operations::Download.new.call(
           url: params[:url].to_s,
-          space_id: current_space.id.to_s
+          space_id: current_space.id.to_s,
+          user_id: current_user.id.to_s
         )
         return render_download_failure(result.failure) unless result.success?
 

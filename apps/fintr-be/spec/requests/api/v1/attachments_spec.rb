@@ -98,5 +98,107 @@ RSpec.describe "Api::V1::Attachments", type: :request do
         expect(response).to have_http_status(:unauthorized)
       end
     end
+
+    context "when the filename contains spaces" do
+      let(:object_key) do
+        "spaces/#{space.id}/Screenshot 2026-12-18 at 1.14.31 AM.png"
+      end
+      let(:download_url) do
+        "https://storage.googleapis.com/fintr-dev/#{object_key}"
+      end
+
+      before do
+        ActiveStorage::Blob.create_and_upload!(
+          io: StringIO.new("screenshot-bytes"),
+          filename: "Screenshot 2026-12-18 at 1.14.31 AM.png",
+          content_type: "image/png",
+          key: object_key
+        )
+
+        get "/api/v1/attachments/download",
+            params: { url: download_url },
+            headers:
+      end
+
+      it "returns success" do
+        expect(response).to have_http_status(:ok)
+      end
+
+      it "returns the stored file bytes" do
+        expect(response.body).to eq("screenshot-bytes")
+      end
+    end
+
+    context "when the filename contains a plus sign" do
+      let(:object_key) { "spaces/#{space.id}/receipt+scan.jpg" }
+      let(:download_url) do
+        "https://storage.googleapis.com/fintr-dev/#{object_key}"
+      end
+
+      before do
+        ActiveStorage::Blob.create_and_upload!(
+          io: StringIO.new("plus-bytes"),
+          filename: "receipt+scan.jpg",
+          content_type: "image/jpeg",
+          key: object_key
+        )
+
+        get "/api/v1/attachments/download",
+            params: { url: download_url },
+            headers:
+      end
+
+      it "returns success" do
+        expect(response).to have_http_status(:ok)
+      end
+
+      it "returns the stored file bytes" do
+        expect(response.body).to eq("plus-bytes")
+      end
+    end
+
+    context "when a platform admin downloads another space ticket image" do
+      let!(:admin) { create(:user) }
+      let!(:admin_space) { create(:personal_space, users: [admin]) }
+      let!(:ticket_owner) { create(:user) }
+      let!(:ticket_space) { create(:personal_space, users: [ticket_owner]) }
+      let!(:ticket) do
+        create(
+          :crm_ticket,
+          user: ticket_owner,
+          space: ticket_space
+        )
+      end
+      let(:object_key) do
+        "spaces/#{ticket_space.id}/Screenshot 2026-12-18 at 1.14.31 AM.png"
+      end
+      let(:download_url) do
+        "https://storage.googleapis.com/fintr-dev/#{object_key}"
+      end
+      let!(:auth) { setup_authentication(user: admin, space: admin_space) }
+
+      before do
+        admin.add_role(:admin)
+
+        ticket.images.attach(
+          io: StringIO.new("admin-ticket-bytes"),
+          filename: "Screenshot 2026-12-18 at 1.14.31 AM.png",
+          content_type: "image/png",
+          key: object_key
+        )
+
+        get "/api/v1/attachments/download",
+            params: { url: download_url },
+            headers:
+      end
+
+      it "returns success" do
+        expect(response).to have_http_status(:ok)
+      end
+
+      it "returns the stored file bytes" do
+        expect(response.body).to eq("admin-ticket-bytes")
+      end
+    end
   end
 end
