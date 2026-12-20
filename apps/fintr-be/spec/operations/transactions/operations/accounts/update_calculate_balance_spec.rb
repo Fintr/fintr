@@ -373,7 +373,7 @@ RSpec.describe Transactions::Operations::Accounts::UpdateCalculateBalance do
     end
 
     describe '#skip_previous_revert?' do
-      it 'skips revert when a calculated row never received a running balance snapshot' do
+      it 'does not skip revert for a calculated row whose running balance snapshot is zero' do
         transaction = create(
           :expense_transaction,
           account: account_one,
@@ -382,9 +382,30 @@ RSpec.describe Transactions::Operations::Accounts::UpdateCalculateBalance do
           balance: Money.from_amount(0, "PHP"),
           balance_state: "calculated"
         )
-        transaction.account = account_two
+        transaction.amount = 250.00
 
-        expect(operation.send(:skip_previous_revert?, transaction:)).to be(true)
+        expect(operation.send(:skip_previous_revert?, transaction:)).to be(false)
+      end
+    end
+
+    context "when a calculated expense is updated after its running balance snapshot was cleared" do
+      let!(:account_one) { create(:account, space: space, balance: 300.00) }
+      let!(:transaction) do
+        create(
+          :expense_transaction,
+          account: account_one,
+          space: space,
+          amount: 700.00,
+          balance: Money.from_amount(0, "PHP"),
+          balance_state: "calculated"
+        )
+      end
+
+      it "reverts the previous amount before applying the new amount" do
+        transaction.amount = 800.00
+        operation.call(transaction:)
+
+        expect(account_one.reload.balance.amount.to_d).to eq(BigDecimal("200"))
       end
     end
   end
