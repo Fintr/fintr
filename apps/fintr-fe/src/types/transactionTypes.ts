@@ -66,6 +66,10 @@ export interface IndexTransaction {
   amountInSpaceCurrency?: { amount: number; currency: string };
   tags?: TransactionTag[];
   currencyConversion?: CurrencyConversionType;
+  checkNumber?: string | null;
+  checkBank?: string | null;
+  checkDate?: string | null;
+  referenceNumber?: string | null;
 }
 
 export interface IndexActivity {
@@ -100,6 +104,10 @@ export interface IndexActivity {
   fromAccountId?: string | null;
   toAccountId?: string | null;
   tags?: TransactionTag[];
+  checkNumber?: string | null;
+  checkBank?: string | null;
+  checkDate?: string | null;
+  referenceNumber?: string | null;
 }
 
 export interface TransactionIndexInputType {
@@ -150,6 +158,10 @@ export interface UpdateTransactionType {
   updateScope?: UpdateScopeEnum;
   hasCurrencyConversion?: boolean;
   currencyConversion?: CurrencyConversionType;
+  checkNumber?: string | null;
+  checkBank?: string | null;
+  checkDate?: string | null;
+  referenceNumber?: string | null;
 }
 
 export interface TransferUpdateTransactionType extends UpdateTransactionType {

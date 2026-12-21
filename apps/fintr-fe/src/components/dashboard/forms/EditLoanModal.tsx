@@ -18,6 +18,18 @@ import { extractFieldErrors } from "@/utils/errorUtils";
 import { FormError } from "@/components/ui/form-error";
 import { handleMultilineNotesKeyDown } from "@/lib/multiline-notes-keydown";
 import { StickyFormActions, pinnedFormScrollAreaClassName } from "./StickyFormActions";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  LOAN_CATEGORIES,
+  loanCategoryLabels,
+  type LoanCategory,
+} from "@/constants/loanCategories";
 
 interface EditLoanModalProps {
   loan: Loan;
@@ -37,6 +49,7 @@ const EditLoanModal: React.FC<EditLoanModalProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [entityName, setEntityName] = useState(loan.entityName);
   const [description, setDescription] = useState(loan.description || "");
+  const [loanCategory, setLoanCategory] = useState(loan.loanCategory || "");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [validationErrors, setValidationErrors] = useState<Record<string, string | string[]>>({});
@@ -50,10 +63,11 @@ const EditLoanModal: React.FC<EditLoanModalProps> = ({
     if (!isOpen) return;
     setEntityName(loan.entityName);
     setDescription(loan.description || "");
+    setLoanCategory(loan.loanCategory || "");
     setFormSubmitted(false);
     setValidationErrors({});
     setShowEntityCreation(false);
-  }, [isOpen, loan.entityName, loan.description]);
+  }, [isOpen, loan.entityName, loan.description, loan.loanCategory]);
 
   const fetchEntityOptions = useCallback(
     async (query: string): Promise<Array<{ label: string; value: string }>> => {
@@ -135,8 +149,9 @@ const EditLoanModal: React.FC<EditLoanModalProps> = ({
     const trimmedDescription = description.trim();
     const entityChanged = trimmedEntity !== loan.entityName;
     const descriptionChanged = trimmedDescription !== (loan.description || "");
+    const categoryChanged = loanCategory !== (loan.loanCategory || "");
 
-    if (!entityChanged && !descriptionChanged) {
+    if (!entityChanged && !descriptionChanged && !categoryChanged) {
       setIsOpen(false);
       return;
     }
@@ -154,6 +169,7 @@ const EditLoanModal: React.FC<EditLoanModalProps> = ({
             id: loan.id,
             entityName: entityChanged ? trimmedEntity : undefined,
             description: descriptionChanged ? trimmedDescription : undefined,
+            loanCategory: categoryChanged ? loanCategory : undefined,
           },
         },
         {
@@ -302,6 +318,27 @@ const EditLoanModal: React.FC<EditLoanModalProps> = ({
                   }
                 />
               )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="edit-loan-category" className="text-sm">
+                Loan Category
+              </Label>
+              <Select
+                value={loanCategory || undefined}
+                onValueChange={(value) => setLoanCategory(value as LoanCategory)}
+              >
+                <SelectTrigger id="edit-loan-category" className="text-sm w-full">
+                  <SelectValue placeholder="Auto, personal, housing..." />
+                </SelectTrigger>
+                <SelectContent>
+                  {LOAN_CATEGORIES.map((category) => (
+                    <SelectItem key={category} value={category} className="text-sm">
+                      {loanCategoryLabels[category]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="space-y-2">

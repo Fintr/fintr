@@ -82,6 +82,7 @@ export const buildOptimisticLoan = (params: {
     date: data.date,
     description: data.description?.trim() ? data.description : null,
     loanType: data.loanType,
+    loanCategory: data.loanCategory ?? null,
     loanTermMonths: data.loanTermMonths,
     maturityDate: addMonthsToIsoDate(data.date, data.loanTermMonths),
     status: "active",

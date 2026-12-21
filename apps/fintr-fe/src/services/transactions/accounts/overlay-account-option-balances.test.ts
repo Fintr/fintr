@@ -98,4 +98,32 @@ describe("overlayAccountOptionBalances", () => {
 
     expect(overlayAccountOptionBalances(options, [])).toBe(options);
   });
+
+  it("copies account numbers onto picker options even when balances already match", () => {
+    const overlaid = overlayAccountOptionBalances(
+      [
+        {
+          label: "PNB Checking",
+          value: "PNB Checking",
+          currency: "PHP",
+          accountCategory: "checking",
+          balance: "5000",
+        },
+      ],
+      [
+        {
+          id: "acc-pnb",
+          name: "PNB Checking",
+          balance: "5000",
+          balanceCurrency: "PHP",
+          accountCategory: "checking",
+          accountNumber: "1234-5678-9012",
+        },
+      ],
+    );
+
+    expect(
+      overlaid.find((option) => option.value === "PNB Checking")?.accountNumber,
+    ).toBe("1234-5678-9012");
+  });
 });

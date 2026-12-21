@@ -11,6 +11,10 @@ export interface CreateTransferType {
   fromAccountId?: string;
   toAccountId?: string;
   description?: string;
+  checkNumber?: string;
+  checkBank?: string;
+  checkDate?: string;
+  referenceNumber?: string;
   date: string;
   scheduleType: ScheduleTypeEnum;
   repeatInterval?: string;

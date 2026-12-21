@@ -233,13 +233,15 @@ export const summaryFromTransactionsForSpace = (
   let totalExpenses = 0;
 
   for (const transaction of transactions) {
+    // Space list amounts are already signed for refunds. FX `bookedAmount`
+    // is ledger-signed (expenses negative) and must not flip spending.
     const amount = signedTransactionAmount(
       amountNumericForSpaceTotal(
         transaction,
         spaceCurrency,
         rateLookup,
       ),
-      transaction.bookedAmount ?? transaction.amount,
+      transaction.amount,
     );
 
     if (isIncome(transaction)) {

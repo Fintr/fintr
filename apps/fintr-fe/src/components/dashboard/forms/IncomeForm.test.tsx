@@ -90,7 +90,7 @@ vi.mock("./GridPicker", () => ({
 }));
 
 vi.mock("./FileUploadField", () => ({
-  default: () => null,
+  default: () => <div>Attach File (Optional)</div>,
 }));
 
 vi.mock("./TransactionScheduleFields", () => ({
@@ -298,5 +298,41 @@ describe("IncomeForm category options", () => {
     expect(
       screen.getByTestId("Income Category-options"),
     ).not.toHaveTextContent("Salary");
+  });
+
+  it("places check and reference details below the attach file field", () => {
+    const queryClient = new QueryClient({
+      defaultOptions: {
+        queries: { retry: false },
+      },
+    });
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <JotaiProvider
+          initialValues={[
+            [accountOptionsAtom, phpOnlyAccounts],
+          ]}
+        >
+          <IncomeForm
+            id={gbpConvertedIncome.id}
+            initialData={gbpConvertedIncome}
+            date={new Date("2026-08-12T00:00:00")}
+            setDate={vi.fn()}
+            spaceCurrency="PHP"
+            isEditMode
+            onSubmitSuccess={vi.fn()}
+            onCancel={vi.fn()}
+          />
+        </JotaiProvider>
+      </QueryClientProvider>,
+    );
+
+    const attachFile = screen.getByText("Attach File (Optional)");
+    const checkNumber = screen.getByLabelText("Check Number");
+    expect(
+      attachFile.compareDocumentPosition(checkNumber)
+        & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 });

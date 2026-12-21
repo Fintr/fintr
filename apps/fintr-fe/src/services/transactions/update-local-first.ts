@@ -235,6 +235,10 @@ export const buildUpdatedIndexTransaction = (params: {
     ...money,
     id: previous.id,
     description: data.description ?? previous.description,
+    checkNumber: data.checkNumber ?? previous.checkNumber,
+    checkBank: data.checkBank ?? previous.checkBank,
+    checkDate: data.checkDate ?? previous.checkDate,
+    referenceNumber: data.referenceNumber ?? previous.referenceNumber,
     date: data.date || previous.date,
     categoryName: data.categoryName || previous.categoryName,
     categoryId: data.categoryId ?? previous.categoryId,
@@ -376,10 +380,7 @@ const applySummaryDelta = async (params: {
   let nextSummaries = await applyLocalTransactionToMonthlySummaries({
     spaceCode: params.spaceId,
     date: params.previous.date,
-    amount: signedTransactionAmount(
-      params.previous.amount,
-      params.previous.bookedAmount,
-    ),
+    amount: signedTransactionAmount(params.previous.amount),
     type: previousType,
     mode: "remove",
     currency: params.amountCurrency,
@@ -388,10 +389,7 @@ const applySummaryDelta = async (params: {
   nextSummaries = await applyLocalTransactionToMonthlySummaries({
     spaceCode: params.spaceId,
     date: params.next.date,
-    amount: signedTransactionAmount(
-      params.next.amount,
-      params.next.bookedAmount,
-    ),
+    amount: signedTransactionAmount(params.next.amount),
     type: nextType,
     mode: "add",
     currency: params.amountCurrency,

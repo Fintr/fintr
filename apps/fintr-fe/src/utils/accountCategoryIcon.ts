@@ -13,6 +13,7 @@ export function getAccountCategoryIcon(category: string): LucideIcon {
   switch (category.toLowerCase()) {
     case "cash":
       return Wallet;
+    case "checking":
     case "bank":
       return Building2;
     case "debit":

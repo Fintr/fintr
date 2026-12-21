@@ -5,7 +5,7 @@ import {
 import type { MonthlyFinancialSummary } from "@/services/monthly-financial-summaries/types";
 import { isSpaceTransactionIndexComplete } from "./transactions";
 
-export const OFFLINE_SYNC_VERSION = 12;
+export const OFFLINE_SYNC_VERSION = 13;
 
 const OFFLINE_SYNC_META_KEY = "offlineSyncMeta";
 const OFFLINE_SYNC_READY_HINT_KEY = "fintr:offlineSyncReadyVersion";

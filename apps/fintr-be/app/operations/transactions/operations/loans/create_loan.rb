@@ -21,6 +21,7 @@ module Transactions
             required(:loan_term_months).value(:integer, gt?: 0)
             optional(:id).maybe(:string)
             optional(:description).value(:string)
+            optional(:loan_category).maybe(:string)
             optional(:adjusts_account_balance).maybe(:bool)
             optional(:file)
             optional(:file_id).maybe(:string)
@@ -31,6 +32,14 @@ module Transactions
           rule(:loan_type) do
             valid_types = %w[borrowed lent]
             key.failure("must be one of: #{valid_types.join(", ")}") unless valid_types.include?(value)
+          end
+
+          rule(:loan_category) do
+            next if value.blank?
+
+            unless Transactions::Loan::LOAN_CATEGORIES.include?(value)
+              key.failure("must be one of: #{Transactions::Loan::LOAN_CATEGORIES.join(", ")}")
+            end
           end
 
           rule(:interest_rate) do

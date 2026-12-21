@@ -21,6 +21,10 @@ module Transactions
             required(:from_account_name).value(:string)
             required(:to_account_name).value(:string)
             optional(:description).value(:string)
+            optional(:check_number).maybe(:string)
+            optional(:check_bank).maybe(:string)
+            optional(:check_date).maybe(:date)
+            optional(:reference_number).maybe(:string)
             optional(:file)
 
             # Schedule type and related fields

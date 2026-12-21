@@ -59,9 +59,12 @@ export const resolveDetailSearchParam = (
   return readStored(pathname, param) ?? "";
 };
 
-export const navigateDashboardClient = (href: string): void => {
+export const navigateDashboardClient = (
+  href: string,
+  options?: { replace?: boolean },
+): void => {
   rememberDetailHref(href);
-  commitDashboardClientNavigation(href);
+  commitDashboardClientNavigation(href, options);
 };
 
 export const pushDashboardDetail = (

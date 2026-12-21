@@ -7,6 +7,7 @@ export interface CreateLoanType {
   interestRate: number;
   date: string;
   loanType: 'borrowed' | 'lent';
+  loanCategory?: string;
   entityName: string;
   accountName: string;
   loanTermMonths: number;
@@ -24,6 +25,7 @@ export interface UpdateLoanType {
   id: string;
   entityName?: string;
   description?: string;
+  loanCategory?: string;
   status?: 'active' | 'defaulted';
 }
 
@@ -47,6 +49,7 @@ export const createLoan = async (
       interest_rate: loanData.interestRate,
       date: loanData.date,
       loan_type: loanData.loanType,
+      ...(loanData.loanCategory ? { loan_category: loanData.loanCategory } : {}),
       entity_name: loanData.entityName,
       account_name: loanData.accountName,
       loan_term_months: loanData.loanTermMonths,
@@ -109,6 +112,10 @@ export const updateLoan = async (
 
     if (loanData.description !== undefined) {
       backendData.description = loanData.description;
+    }
+
+    if (loanData.loanCategory !== undefined) {
+      backendData.loan_category = loanData.loanCategory;
     }
 
     if (loanData.status !== undefined) {

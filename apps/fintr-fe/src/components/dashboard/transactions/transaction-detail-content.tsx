@@ -617,6 +617,30 @@ export function TransactionDetailContent({
               value={repeatIntervalLabel(repeatInterval)}
             />
           ) : null}
+          {transaction.checkNumber ? (
+            <ViewRow
+              label="Check Number"
+              value={transaction.checkNumber}
+            />
+          ) : null}
+          {transaction.checkBank ? (
+            <ViewRow
+              label="Bank"
+              value={transaction.checkBank}
+            />
+          ) : null}
+          {transaction.checkDate ? (
+            <ViewRow
+              label="Check Date"
+              value={transaction.checkDate}
+            />
+          ) : null}
+          {transaction.referenceNumber ? (
+            <ViewRow
+              label="Reference Number"
+              value={transaction.referenceNumber}
+            />
+          ) : null}
         </dl>
 
         {attachmentsQuery.isPending && (transaction.hasImage || attachmentFiles.length > 0) ? (

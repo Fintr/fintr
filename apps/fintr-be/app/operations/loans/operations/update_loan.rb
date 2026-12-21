@@ -10,19 +10,29 @@ module Loans
           required(:id).value(:string)
           optional(:entity_name).maybe(:string)
           optional(:description).maybe(:string)
+          optional(:loan_category).maybe(:string)
           optional(:status).maybe(:string)
         end
 
-        rule(:entity_name, :description, :status) do
+        rule(:entity_name, :description, :status, :loan_category) do
           entity_present = values[:entity_name].present?
           description_present = values.key?(:description)
           status_present = values[:status].present?
+          category_present = values.key?(:loan_category)
 
-          next if entity_present || description_present || status_present
+          next if entity_present || description_present || status_present || category_present
 
           key(:base).failure(
-            "at least one of entity_name, description, or status must be provided"
+            "at least one of entity_name, description, loan_category, or status must be provided"
           )
+        end
+
+        rule(:loan_category) do
+          next if value.blank?
+
+          unless Transactions::Loan::LOAN_CATEGORIES.include?(value)
+            key.failure("must be one of: #{Transactions::Loan::LOAN_CATEGORIES.join(", ")}")
+          end
         end
 
         rule(:status) do
@@ -115,6 +125,7 @@ module Loans
       def persist_loan(loan:, params:, entity:)
         loan.entity = entity if entity.present?
         loan.description = params[:description] if params.key?(:description)
+        loan.loan_category = params[:loan_category] if params.key?(:loan_category)
         loan.status = params[:status] if params[:status].present?
 
         loan.save!

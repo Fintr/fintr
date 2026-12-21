@@ -52,9 +52,6 @@ import { getColor, shouldShowV2Features, formatCurrency } from "@/lib/utils";
 import { shouldShowSimulatePaymentButton } from "@/lib/capacitor";
 import { TransactionCategory } from "@/types/transactionCategoryTypes";
 import { toast } from "sonner";
-import { commitDashboardClientNavigation } from "@/lib/dashboard-nav-routes";
-import { navigateDashboardClient } from "@/utils/detailSearchParam";
-import { openCreatedRootCategoryPage } from "@/utils/categoryManagement";
 import {
   Dialog,
   DialogContent,
@@ -476,21 +473,12 @@ const   SpaceSettingsTab = ({ initialTab = "categories", hideTabs = false }: Spa
     },
   ) => {
     try {
-      const result = await createCategoryMutation.mutateAsync({
+      await createCategoryMutation.mutateAsync({
         name,
         categoryType,
         parentId: parentId ?? null,
         icon: appearance?.icon,
         color: appearance?.color,
-      });
-      openCreatedRootCategoryPage({
-        parentId,
-        categoryType,
-        categoryId: result.data.id,
-        syncPromise: result.syncPromise,
-        push: (href) => navigateDashboardClient(href),
-        replace: (href) =>
-          commitDashboardClientNavigation(href, { replace: true }),
       });
     } catch (error) {
       console.error("Failed to create category:", error);

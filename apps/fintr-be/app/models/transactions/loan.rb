@@ -29,10 +29,23 @@ module Transactions
     validates :date, presence: true
     validates :maturity_date, presence: true
 
+    LOAN_CATEGORIES = %w[
+      auto
+      personal
+      housing
+      business
+      student
+      other
+    ].freeze
+
     enum :loan_type, {
       borrowed: "borrowed",
       lent: "lent"
     }
+
+    validates :loan_category,
+              inclusion: { in: LOAN_CATEGORIES },
+              allow_blank: true
 
     enum :status, {
       active: "active",
@@ -42,6 +55,7 @@ module Transactions
 
     # Set default currency before validation
     before_validation :set_default_currency
+    before_validation :normalize_loan_category
 
     # Calculate interest based on actual days and current balance
     # Uses daily simple interest accrual, which is the industry standard for loans
@@ -253,6 +267,10 @@ module Transactions
 
     def set_default_currency
       self.currency ||= space.currency.presence || "PHP"
+    end
+
+    def normalize_loan_category
+      self.loan_category = loan_category.to_s.strip.presence
     end
   end
 end

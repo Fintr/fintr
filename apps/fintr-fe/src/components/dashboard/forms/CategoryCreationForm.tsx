@@ -91,6 +91,7 @@ const CategoryCreationForm: React.FC<CategoryCreationFormProps> = ({
                 : undefined
             }
             disabled={isLoading}
+            autoFocus
           />
           {localErrors.name && <FormError>{localErrors.name}</FormError>}
           {!localErrors.name && categoryValidationErrors.name && (

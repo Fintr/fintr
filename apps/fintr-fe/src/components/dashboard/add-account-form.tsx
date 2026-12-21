@@ -17,12 +17,16 @@ import { Plus } from "lucide-react";
 import { useAccounts } from "@/hooks/async/useAccounts";
 import { useAuthApi } from "@/hooks/useAuthApi";
 import { useSpaceContext } from "@/hooks/useSpaceContext";
+import AccountBankDetailsFields from "@/components/dashboard/forms/AccountBankDetailsFields";
 
 export interface NewAccountData {
   name: string;
   balance: number;
   accountCategory: string;
   balanceCurrency?: string;
+  accountNumber?: string;
+  accountHolderName?: string;
+  accountBranch?: string;
 }
 
 interface AddAccountFormProps {
@@ -43,6 +47,9 @@ const AddAccountForm: React.FC<AddAccountFormProps> = ({
   const spaceCurrency = currentSpace?.currency ?? "PHP";
   const [name, setName] = useState("");
   const [accountCategory, setAccountCategory] = useState("");
+  const [accountNumber, setAccountNumber] = useState("");
+  const [accountHolderName, setAccountHolderName] = useState("");
+  const [accountBranch, setAccountBranch] = useState("");
   const [balanceCurrency, setBalanceCurrency] = useState(spaceCurrency);
   const balanceInput = useNumberInput();
   const { createAccount, isCreating, accountCategoryOptions } = useAccounts();
@@ -60,6 +67,9 @@ const AddAccountForm: React.FC<AddAccountFormProps> = ({
       balance: numberFormatting.cleanForBackend(balanceInput.displayValue),
       accountCategory: accountCategory,
       balanceCurrency: balanceCurrency,
+      accountNumber: accountNumber.trim() || undefined,
+      accountHolderName: accountHolderName.trim() || undefined,
+      accountBranch: accountBranch.trim() || undefined,
     };
 
     try {
@@ -69,6 +79,9 @@ const AddAccountForm: React.FC<AddAccountFormProps> = ({
     setName("");
     balanceInput.reset();
     setAccountCategory("");
+    setAccountNumber("");
+    setAccountHolderName("");
+    setAccountBranch("");
     setBalanceCurrency(spaceCurrency);
       
       // Call the optional callback if provided
@@ -115,6 +128,21 @@ const AddAccountForm: React.FC<AddAccountFormProps> = ({
             </SelectContent>
           </Select>
         </div>
+
+        <AccountBankDetailsFields
+          idPrefix="add-account"
+          values={{
+            accountNumber,
+            accountHolderName,
+            accountBranch,
+          }}
+          onChange={(field, value) => {
+            if (field === "accountNumber") setAccountNumber(value);
+            if (field === "accountHolderName") setAccountHolderName(value);
+            if (field === "accountBranch") setAccountBranch(value);
+          }}
+          disabled={isCreating}
+        />
 
         <div className="space-y-2">
           <CurrencyPicker

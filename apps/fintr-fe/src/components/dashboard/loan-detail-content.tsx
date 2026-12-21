@@ -37,6 +37,7 @@ import {
 } from "@/utils/loan-upcoming-deadlines";
 import type { LoanPaymentPrefill } from "@/types/loanPaymentTypes";
 import { formatLoanStatusLabel } from "@/utils/loan-status";
+import { formatLoanCategoryLabel } from "@/constants/loanCategories";
 
 type LoanDetailContentProps = {
   loanId: string;
@@ -233,6 +234,11 @@ export default function LoanDetailContent({ loanId }: LoanDetailContentProps) {
                 >
                   {isBorrowed ? "Borrowed" : "Lent"}
                 </span>
+                {formatLoanCategoryLabel(loan.loanCategory) ? (
+                  <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                    {formatLoanCategoryLabel(loan.loanCategory)}
+                  </span>
+                ) : null}
                 {loan.adjustsAccountBalance === false ? (
                   <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
                     Ledger only

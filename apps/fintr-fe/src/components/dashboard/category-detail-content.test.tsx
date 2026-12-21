@@ -83,6 +83,9 @@ describe("CategoryDetailContent", () => {
     render(<CategoryDetailContent categoryId="p1" kind="expense" />);
 
     expect(screen.getByRole("heading", { name: "Food" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Edit category" }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "All" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Groceries" })).toBeInTheDocument();
     expect(

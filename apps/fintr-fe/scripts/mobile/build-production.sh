@@ -20,7 +20,11 @@ echo "  5. Open the iOS project in Xcode"
 echo ""
 
 echo "🧹 Step 1: Cleaning previous builds..."
-rm -rf .next out
+# shellcheck source=scripts/mobile/clean-build-dirs.sh
+source "${SCRIPT_DIR}/clean-build-dirs.sh"
+stop_next_dev_in "$PWD"
+remove_build_dir .next
+remove_build_dir out
 rm -rf ios/App/App/capacitor.config.json
 rm -rf android/app/src/main/assets/capacitor.config.json
 echo "✅ Clean complete"

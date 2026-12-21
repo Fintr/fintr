@@ -6,6 +6,7 @@ module Transactions
     include HasCurrencyConversion
     include Versionable
     include CategoryAssignable
+    include HasPaymentReferences
 
     belongs_to :user, class_name: "Auth::User"
     belongs_to :space, class_name: "Spaces::Space"

@@ -39,6 +39,7 @@ const optionFromAccount = (account: Account): AccountOptionWithCurrency => ({
   currency: account.balanceCurrency,
   accountCategory: account.accountCategory,
   balance: account.balance,
+  accountNumber: account.accountNumber,
 });
 
 export const overlayAccountOptionBalances = (
@@ -60,7 +61,16 @@ export const overlayAccountOptionBalances = (
 
   const next = options.map((option) => {
     const account = accountsByName.get(option.value);
-    if (!account || optionBalanceMatchesAccount(option, account)) {
+    if (!account) {
+      return option;
+    }
+
+    const accountNumber = account.accountNumber ?? option.accountNumber;
+    const balancesMatch = optionBalanceMatchesAccount(option, account);
+    const numberMatches =
+      (option.accountNumber ?? null) === (accountNumber ?? null);
+
+    if (balancesMatch && numberMatches) {
       return option;
     }
 
@@ -70,6 +80,7 @@ export const overlayAccountOptionBalances = (
       balance: account.balance,
       currency: account.balanceCurrency ?? option.currency,
       accountCategory: account.accountCategory ?? option.accountCategory,
+      accountNumber,
     };
   });
 

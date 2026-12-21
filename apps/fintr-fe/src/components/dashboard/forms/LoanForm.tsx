@@ -37,6 +37,11 @@ import {
   loanTermToMonths,
   type LoanTermUnit,
 } from "@/utils/formatLoanTerm";
+import {
+  LOAN_CATEGORIES,
+  loanCategoryLabels,
+  type LoanCategory,
+} from "@/constants/loanCategories";
 
 interface LoanFormProps {
   date?: Date | undefined;
@@ -65,6 +70,7 @@ const LoanForm: React.FC<LoanFormProps> = ({
     amount: prefillAmount || "",
     description: "",
     type: "borrowed" as "borrowed" | "lent",
+    loanCategory: "" as LoanCategory | "",
     entityName: "",
     accountName: "",
     interestRate: "",
@@ -178,6 +184,7 @@ const LoanForm: React.FC<LoanFormProps> = ({
                 interestRate: parseFloat(loanForm.interestRate),
                 date: format(date, "yyyy-MM-dd"),
                 loanType: loanForm.type,
+                loanCategory: loanForm.loanCategory || undefined,
                 entityName: loanForm.entityName.trim(),
                 accountName: loanForm.accountName.trim(),
                 loanTermMonths,
@@ -218,6 +225,7 @@ const LoanForm: React.FC<LoanFormProps> = ({
                 amount: "",
                 description: "",
                 type: "borrowed",
+                loanCategory: "",
                 entityName: "",
                 accountName: "",
                 interestRate: "",
@@ -401,6 +409,30 @@ const LoanForm: React.FC<LoanFormProps> = ({
           <SelectContent>
             <SelectItem value="borrowed" className="text-sm">Money Borrowed</SelectItem>
             <SelectItem value="lent" className="text-sm">Money Lent</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="loan-category" className="text-sm">Loan Category (Optional)</Label>
+        <Select
+          value={loanForm.loanCategory || undefined}
+          onValueChange={(value) => {
+            setLoanForm((prev) => ({
+              ...prev,
+              loanCategory: value as LoanCategory,
+            }));
+          }}
+        >
+          <SelectTrigger id="loan-category" className="text-sm w-full">
+            <SelectValue placeholder="Auto, personal, housing..." />
+          </SelectTrigger>
+          <SelectContent>
+            {LOAN_CATEGORIES.map((category) => (
+              <SelectItem key={category} value={category} className="text-sm">
+                {loanCategoryLabels[category]}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </div>

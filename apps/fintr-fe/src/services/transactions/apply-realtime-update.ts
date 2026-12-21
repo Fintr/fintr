@@ -79,10 +79,7 @@ export const applyRealtimeTransactionUpdated = async (params: {
         nextSummaries = await applyLocalTransactionToMonthlySummaries({
           spaceCode: spaceId,
           date: previous.date,
-          amount: signedTransactionAmount(
-            previous.amount,
-            previous.bookedAmount,
-          ),
+          amount: signedTransactionAmount(previous.amount),
           type: previousKind,
           mode: "remove",
           currency: previous.amountCurrency,
@@ -94,7 +91,7 @@ export const applyRealtimeTransactionUpdated = async (params: {
         nextSummaries = await applyLocalTransactionToMonthlySummaries({
           spaceCode: spaceId,
           date: row.date,
-          amount: signedTransactionAmount(row.amount, row.bookedAmount),
+          amount: signedTransactionAmount(row.amount),
           type: nextKind,
           mode: "add",
           currency: row.amountCurrency,

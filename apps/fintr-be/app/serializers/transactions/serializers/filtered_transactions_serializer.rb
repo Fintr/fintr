@@ -7,6 +7,10 @@ module Transactions
 
       fields :date,
              :description,
+             :check_number,
+             :check_bank,
+             :check_date,
+             :reference_number,
              :account_name,
              :category_name
 

@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { navigateDashboardClient } from "@/utils/detailSearchParam";
+import { findAccountForDetail } from "@/services/transactions/accounts/account-id-remap";
 import {
   SquarePen,
   Trash2,
@@ -50,6 +51,7 @@ import {
 } from "@/utils/transactionDescription";
 import { useDashboardData } from "@/hooks/async/useDashboardData";
 import AccountEditSheet from "@/components/dashboard/account-edit-sheet";
+import { formatAccountBankDetailsLine } from "@/utils/accountBankDetails";
 import AccountDeleteDialog from "@/components/dashboard/account-delete-dialog";
 import {
   FilterTypes,
@@ -393,7 +395,7 @@ const AccountDetailContent: React.FC<AccountDetailContentProps> = ({
   useDashboardData();
 
   const account = useMemo(
-    () => accounts.find((a) => a.id === accountId) ?? null,
+    () => findAccountForDetail({ accounts, accountId }),
     [accounts, accountId],
   );
 
@@ -918,6 +920,11 @@ const AccountDetailContent: React.FC<AccountDetailContentProps> = ({
         {account?.accountCategory ? (
           <p className="mt-0.5 text-sm font-medium text-muted-foreground capitalize">
             {account.accountCategory.replace(/_/g, " ")}
+          </p>
+        ) : null}
+        {account && formatAccountBankDetailsLine(account) ? (
+          <p className="mt-0.5 text-sm text-muted-foreground">
+            {formatAccountBankDetailsLine(account)}
           </p>
         ) : null}
       </header>

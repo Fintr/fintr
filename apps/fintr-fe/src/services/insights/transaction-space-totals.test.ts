@@ -46,6 +46,34 @@ describe("transaction-space-totals", () => {
     });
   });
 
+  it("counts FX expenses as spending when booked amounts are ledger-signed", () => {
+    const summary = summaryFromTransactionsForSpace(
+      [
+        tx({
+          id: "php-out",
+          amount: 16_663.79,
+          amountCurrency: "PHP",
+          bookedAmount: 16_663.79,
+          bookedAmountCurrency: "PHP",
+        }),
+        tx({
+          id: "chf-out",
+          amount: 383_495.76,
+          amountCurrency: "PHP",
+          bookedAmount: -4_980.12,
+          bookedAmountCurrency: "CHF",
+        }),
+      ],
+      "PHP",
+    );
+
+    expect(summary).toEqual({
+      totalIncome: 0,
+      totalExpenses: 400_159.55,
+      netSavings: -400_159.55,
+    });
+  });
+
   it("lets a negative expense reduce spending and a negative income reduce income", () => {
     const summary = summaryFromTransactionsForSpace(
       [

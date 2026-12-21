@@ -66,6 +66,7 @@ module Api
             :interest_rate,
             :date,
             :loan_type,
+            :loan_category,
             :entity_name,
             :account_name,
             :loan_term_months,
@@ -82,6 +83,7 @@ module Api
             :id,
             :entity_name,
             :description,
+            :loan_category,
             :status
           )
         end

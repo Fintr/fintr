@@ -38,6 +38,10 @@ export interface CreateTransactionType {
   tagIds?: string[];
   /** Resolved tag objects for optimistic list rows (client-only). */
   tags?: import("@/types/transactionTagTypes").TransactionTag[];
+  checkNumber?: string;
+  checkBank?: string;
+  checkDate?: string;
+  referenceNumber?: string;
 }
 
 // Type for updating a transaction

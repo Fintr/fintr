@@ -127,7 +127,16 @@ export const transactionMatchesListFilter = (
 
   const search = filter.searchQuery.trim().toLowerCase();
   if (search) {
-    const haystack = `${transaction.description ?? ""} ${transaction.entityName ?? ""}`.toLowerCase();
+    const haystack = [
+      transaction.description,
+      transaction.entityName,
+      transaction.checkNumber,
+      transaction.checkBank,
+      transaction.referenceNumber,
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
     if (!haystack.includes(search)) {
       return false;
     }

@@ -79,6 +79,10 @@ export const buildUpdatedLoan = (params: {
       data.description !== undefined
         ? data.description
         : previous.description,
+    loanCategory:
+      data.loanCategory !== undefined
+        ? data.loanCategory
+        : previous.loanCategory,
     status: data.status !== undefined ? data.status : previous.status,
   };
 };

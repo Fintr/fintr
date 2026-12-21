@@ -170,4 +170,55 @@ describe("createAccountLocalFirst", () => {
     expect(totals.currency).toBe("PHP");
     expect(totals.total).toBe(3750);
   });
+
+  it("keeps checking bank details when create returns only the server id", async () => {
+    await cacheAccountsResponse("space-a", {
+      data: {
+        accounts: [
+          {
+            id: "acc-cash",
+            name: "Cash",
+            balance: "1000",
+            balanceCurrency: "PHP",
+            accountCategory: "cash",
+          },
+        ],
+      },
+    });
+
+    vi.mocked(createAccount).mockResolvedValue({
+      data: { id: "acc-checking" },
+    });
+    vi.mocked(fetchAccounts).mockImplementation(() => new Promise(() => {}));
+
+    const result = await createAccountLocalFirst(
+      {} as never,
+      {
+        spaceId: "space-a",
+        data: {
+          name: "QA Checking",
+          balance: 100,
+          accountCategory: "checking",
+          accountNumber: "1234-5678-9012",
+          accountHolderName: "Janelle Lim",
+          accountBranch: "Makati",
+        },
+      },
+      { waitForSync: false, balanceCurrency: "PHP" },
+    );
+
+    await vi.waitFor(async () => {
+      const accounts = await listSpaceAccounts("space-a");
+      expect(accounts.find((row) => row.id === "acc-checking")).toMatchObject({
+        name: "QA Checking",
+        accountCategory: "checking",
+        accountNumber: "1234-5678-9012",
+        accountHolderName: "Janelle Lim",
+        accountBranch: "Makati",
+        balance: "100",
+      });
+    });
+
+    expect(result.localAccount.name).toBe("QA Checking");
+  });
 });

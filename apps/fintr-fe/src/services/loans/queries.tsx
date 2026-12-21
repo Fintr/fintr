@@ -25,6 +25,7 @@ export interface Loan {
   date: string;
   description: string | null;
   loanType: 'borrowed' | 'lent';
+  loanCategory?: string | null;
   loanTermMonths: number;
   maturityDate: string;
   status: 'active' | 'paid_off' | 'defaulted';

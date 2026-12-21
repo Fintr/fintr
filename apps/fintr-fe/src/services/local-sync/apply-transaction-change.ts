@@ -400,7 +400,7 @@ export const applyTransactionDeleted = async (params: {
       nextSummaries = await applyLocalTransactionToMonthlySummaries({
         spaceCode: spaceId,
         date: row.date,
-        amount: signedTransactionAmount(row.amount, row.bookedAmount),
+        amount: signedTransactionAmount(row.amount),
         type:
           row.type === CombinedTransactionTypeEnum.INCOME ? "income" : "expense",
         mode: "remove",

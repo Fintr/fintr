@@ -15,6 +15,22 @@ module Transactions
              :entity_name,
              :loan_type
 
+      field :check_number do |record|
+        record.activitable.try(:check_number)
+      end
+
+      field :check_bank do |record|
+        record.activitable.try(:check_bank)
+      end
+
+      field :check_date do |record|
+        record.activitable.try(:check_date)
+      end
+
+      field :reference_number do |record|
+        record.activitable.try(:reference_number)
+      end
+
       field :entity_id do |record|
         transactable = record.activitable
         next transactable.entity_id if transactable.respond_to?(:entity_id)

@@ -83,7 +83,7 @@ vi.mock("./GridPicker", () => ({
 }));
 
 vi.mock("./FileUploadField", () => ({
-  default: () => null,
+  default: () => <div>Attach File (Optional)</div>,
 }));
 
 vi.mock("./TransactionScheduleFields", () => ({
@@ -288,5 +288,16 @@ describe("TransferForm edit mode", () => {
         }),
       );
     });
+  });
+
+  it("places check and reference details below the attach file field", () => {
+    renderTransferForm(baseInitialData);
+
+    const attachFile = screen.getByText("Attach File (Optional)");
+    const checkNumber = screen.getByLabelText("Check Number");
+    expect(
+      attachFile.compareDocumentPosition(checkNumber)
+        & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 });

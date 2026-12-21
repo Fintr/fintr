@@ -233,6 +233,10 @@ RSpec.describe Transactions::Serializers::FilteredCombinedSerializer do
       :installment_total,
       :parent_id,
       :root_parent_id,
+      :check_number,
+      :check_bank,
+      :check_date,
+      :reference_number,
     ]
     # Re-initialize record for this specific test to ensure all fields are present
     # This is because the :type field tests redefine 'record' with only transactable_type

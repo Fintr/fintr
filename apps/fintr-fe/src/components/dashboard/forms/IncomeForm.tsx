@@ -49,6 +49,12 @@ import { UpdateTransactionType } from "@/types/transactionTypes";
 import FileUploadField from "./FileUploadField";
 import TransactionEntityField from "./TransactionEntityField";
 import TransactionDescriptionField from "./TransactionDescriptionField";
+import PaymentReferenceFields from "./PaymentReferenceFields";
+import {
+  emptyPaymentReferenceFields,
+  paymentReferenceFieldsFrom,
+  paymentReferencePayload,
+} from "@/types/paymentReferenceTypes";
 import { DeleteButton } from "../tabs/transactions/buttons/DeleteButton";
 import { StickyFormActions, pinnedFormScrollAreaClassName } from "./StickyFormActions";
 import {
@@ -87,6 +93,10 @@ import {
 const incomeFormSchema = z.object({
   amount: z.string().min(1, "Amount is required").refine(val => !isNaN(parseFloat(val)) && parseFloat(val) !== 0, { message: "Amount cannot be zero" }),
   description: z.string().optional(),
+  checkNumber: z.string().optional(),
+  checkBank: z.string().optional(),
+  checkDate: z.string().optional(),
+  referenceNumber: z.string().optional(),
   categoryName: z.string().min(1, "Category is required"),
   accountName: z.string().min(1, "Account is required"),
   scheduleType: z.enum([
@@ -273,6 +283,7 @@ const IncomeForm: React.FC<IncomeFormProps> = ({
         )
         : ""),
     description: initialData?.description || "",
+    ...paymentReferenceFieldsFrom(initialData),
     categoryName: initialData
       ? categoryPickerValueFromReceiptOrTransaction(
           {
@@ -556,6 +567,7 @@ const IncomeForm: React.FC<IncomeFormProps> = ({
       setFormState({
         amount: initialAmount,
         description: initialData.description || "",
+        ...paymentReferenceFieldsFrom(initialData),
         categoryName: categoryPickerValueFromReceiptOrTransaction(
           {
             categoryId: initialData.categoryId,
@@ -630,6 +642,7 @@ const IncomeForm: React.FC<IncomeFormProps> = ({
       setFormState({
         amount: "",
         description: "",
+        ...emptyPaymentReferenceFields(),
         categoryName: "",
         accountName: "",
         scheduleType: ScheduleTypeEnum.ONE_TIME,
@@ -782,6 +795,7 @@ const IncomeForm: React.FC<IncomeFormProps> = ({
       const transactionData = {
         amount: Number(amountToUse),
         description: formState.description?.trim() ?? "",
+        ...paymentReferencePayload(formState),
         transactionType: "income" as const,
         ...categoryFields,
         accountName: formState.accountName,
@@ -857,6 +871,7 @@ const IncomeForm: React.FC<IncomeFormProps> = ({
         setFormState({
           amount: "",
           description: "",
+          ...emptyPaymentReferenceFields(),
           categoryName: "",
           accountName: "",
           scheduleType: ScheduleTypeEnum.ONE_TIME,
@@ -933,6 +948,10 @@ const IncomeForm: React.FC<IncomeFormProps> = ({
       amount: amountDirtySignature(amountInput.displayValue),
       amountCurrency,
       description: formState.description || "",
+      checkNumber: formState.checkNumber || "",
+      checkBank: formState.checkBank || "",
+      checkDate: formState.checkDate || "",
+      referenceNumber: formState.referenceNumber || "",
       categoryName: formState.categoryName || "",
       accountName: formState.accountName || "",
       scheduleType: formState.scheduleType,
@@ -968,6 +987,10 @@ const IncomeForm: React.FC<IncomeFormProps> = ({
           ?? amountCurrency,
         ),
       description: initialData?.description || "",
+      checkNumber: initialData?.checkNumber || "",
+      checkBank: initialData?.checkBank || "",
+      checkDate: initialData?.checkDate || "",
+      referenceNumber: initialData?.referenceNumber || "",
       categoryName:
         categoryPickerValueFromReceiptOrTransaction(
           {
@@ -1213,6 +1236,12 @@ const IncomeForm: React.FC<IncomeFormProps> = ({
           file={formState.file}
           onFileChange={handleFileChange}
           onRemoveFile={handleRemoveFile}
+        />
+
+        <PaymentReferenceFields
+          idPrefix="income"
+          values={formState}
+          onChange={(field, value) => handleFieldChange(field, value)}
         />
 
       </fieldset>

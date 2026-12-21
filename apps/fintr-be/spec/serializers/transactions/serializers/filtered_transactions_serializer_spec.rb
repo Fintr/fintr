@@ -109,7 +109,11 @@ RSpec.describe Transactions::Serializers::FilteredTransactionsSerializer do
       :amount,
       :balance,
       :type,
-      :has_loan_payment
+      :has_loan_payment,
+      :check_number,
+      :check_bank,
+      :check_date,
+      :reference_number
     ]
     # Re-initialize record for this specific test to ensure all fields are present
     local_record = OpenStruct.new(

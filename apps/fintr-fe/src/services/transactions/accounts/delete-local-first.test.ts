@@ -13,6 +13,7 @@ import { CombinedTransactionTypeEnum } from "@/types/transactionTypes";
 import type { IndexTransaction } from "@/types/transactionTypes";
 
 import { cacheAccountsResponse } from "./local-cache";
+import { rememberAccountIdRemap } from "./account-id-remap";
 
 vi.mock("./mutation", () => ({
   deleteAccount: vi.fn(),
@@ -48,6 +49,7 @@ describe("deleteAccountLocalFirst", () => {
 
   afterEach(async () => {
     await resetLocalDbForTests();
+    sessionStorage.clear();
   });
 
   const seedAccounts = async () => {
@@ -173,6 +175,45 @@ describe("deleteAccountLocalFirst", () => {
     expect(deleteAccount).toHaveBeenCalledWith(
       expect.anything(),
       "acc-cash",
+      { removeTransactions: true },
+    );
+  });
+
+  it("deletes the remapped server account when the caller still has the local id", async () => {
+    sessionStorage.clear();
+    await cacheAccountsResponse("space-a", {
+      data: {
+        accounts: [
+          {
+            id: "acc-server-checking",
+            name: "QA Checking",
+            balance: "100",
+            balanceCurrency: "PHP",
+            accountCategory: "checking",
+          },
+        ],
+      },
+    });
+    rememberAccountIdRemap({
+      localId: "local:cid-1",
+      serverId: "acc-server-checking",
+    });
+
+    await deleteAccountLocalFirst(
+      {} as never,
+      {
+        spaceId: "space-a",
+        accountId: "local:cid-1",
+        removeTransactions: true,
+      },
+      { waitForSync: false },
+    );
+
+    const accounts = await listSpaceAccounts("space-a");
+    expect(accounts.find((row) => row.id === "acc-server-checking")).toBeUndefined();
+    expect(deleteAccount).toHaveBeenCalledWith(
+      expect.anything(),
+      "acc-server-checking",
       { removeTransactions: true },
     );
   });

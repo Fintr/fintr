@@ -123,6 +123,12 @@ import {
 import { installmentRemainingOccurrenceDates } from "@fintr/domain";
 import InstallmentUpdateScopeSelector from "./InstallmentUpdateScopeSelector";
 import type { UpdateScope } from "./ScopeModal";
+import PaymentReferenceFields from "./PaymentReferenceFields";
+import {
+  emptyPaymentReferenceFields,
+  paymentReferenceFieldsFrom,
+  paymentReferencePayload,
+} from "@/types/paymentReferenceTypes";
 
 // Keep Zod schemas as they are used by the adapter and nested forms
 const categorySchema = z.object({
@@ -133,6 +139,10 @@ const categorySchema = z.object({
 const expenseFormSchema = z.object({
   amount: z.string().min(1, "Amount is required").refine(val => !isNaN(parseFloat(val)) && parseFloat(val) !== 0, { message: "Amount cannot be zero" }),
   description: z.string().optional(),
+  checkNumber: z.string().optional(),
+  checkBank: z.string().optional(),
+  checkDate: z.string().optional(),
+  referenceNumber: z.string().optional(),
   categoryName: z.string().min(1, "Category is required"),
   accountName: z.string().min(1, "Account is required"),
   scheduleType: z.enum([
@@ -346,6 +356,7 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
         )
         : ""),
     description: initialData?.description || "",
+    ...paymentReferenceFieldsFrom(initialData),
     categoryName: initialData?.categoryName || "",
     accountName: initialData?.accountName || "",
     scheduleType: initialData?.scheduleType || ScheduleTypeEnum.ONE_TIME,
@@ -1418,6 +1429,7 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
       setFormState({
         amount: formAmount,
         description: initialData.description || "",
+        ...paymentReferenceFieldsFrom(initialData),
         categoryName: categoryPickerValueFromReceiptOrTransaction(
           {
             categoryId: initialData.categoryId,
@@ -1549,6 +1561,7 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
       setFormState({
         amount: "",
         description: "",
+        ...emptyPaymentReferenceFields(),
         categoryName: "",
         accountName: "",
         scheduleType: ScheduleTypeEnum.ONE_TIME,
@@ -1807,6 +1820,7 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
           ),
         }),
         description: formState.description?.trim() ?? "",
+        ...paymentReferencePayload(formState),
         transactionType: "expense" as const,
         ...categoryFields,
         accountName: formState.accountName,
@@ -1961,6 +1975,7 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
         setFormState({
           amount: "",
           description: "",
+          ...emptyPaymentReferenceFields(),
           categoryName: "",
           accountName: "",
           scheduleType: ScheduleTypeEnum.ONE_TIME,
@@ -2053,6 +2068,7 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
     const newFormState = {
       amount: draftAmount,
       description: draft.description || "",
+      ...paymentReferenceFieldsFrom(draft),
       categoryName: categoryPickerValueFromReceiptOrTransaction(
         {
           categoryId: draft.categoryId,
@@ -2122,6 +2138,7 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
       setFormState({
         amount: "",
         description: "",
+        ...emptyPaymentReferenceFields(),
         categoryName: "",
         accountName: "",
         scheduleType: ScheduleTypeEnum.ONE_TIME,
@@ -2237,6 +2254,10 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
       ),
       amountCurrency,
       description: formState.description || "",
+      checkNumber: formState.checkNumber || "",
+      checkBank: formState.checkBank || "",
+      checkDate: formState.checkDate || "",
+      referenceNumber: formState.referenceNumber || "",
       categoryName: formState.categoryName || "",
       accountName: formState.accountName || "",
       scheduleType: formState.scheduleType,
@@ -2275,6 +2296,10 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
           ?? amountCurrency,
         ),
       description: initialData?.description || "",
+      checkNumber: initialData?.checkNumber || "",
+      checkBank: initialData?.checkBank || "",
+      checkDate: initialData?.checkDate || "",
+      referenceNumber: initialData?.referenceNumber || "",
       categoryName:
         categoryPickerValueFromReceiptOrTransaction(
           {
@@ -2802,6 +2827,12 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({
           file={formState.file}
           onFileChange={handleFileChange}
           onRemoveFile={handleRemoveFile}
+        />
+
+        <PaymentReferenceFields
+          idPrefix="expense"
+          values={formState}
+          onChange={(field, value) => handleFieldChange(field, value)}
         />
 
       </fieldset>

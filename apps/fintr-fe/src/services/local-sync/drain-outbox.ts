@@ -19,7 +19,10 @@ import {
   OUTBOX_COMMAND_TRANSFER_DELETE,
   OUTBOX_COMMAND_TRANSFER_UPDATE,
   OUTBOX_COMMAND_USER_SETTINGS_UPDATE,
+  OUTBOX_COMMAND_ACCOUNT_CREATE,
+  OUTBOX_COMMAND_ACCOUNT_UPDATE,
   OUTBOX_COMMAND_ACCOUNT_DELETE,
+  listSpaceAccounts,
   OUTBOX_COMMAND_BUDGET_CREATE,
   OUTBOX_COMMAND_BUDGET_UPDATE,
   OUTBOX_COMMAND_BUDGET_DELETE,
@@ -72,8 +75,23 @@ import {
   createTransactionTag,
   deleteTransactionTag,
 } from "@/services/transactions/tags/mutation";
+import {
+  extractCreatedAccount,
+  type AccountCreateOutboxPayload,
+} from "@/services/transactions/accounts/create-local-first";
 import type { AccountDeleteOutboxPayload } from "@/services/transactions/accounts/delete-local-first";
-import { deleteAccount } from "@/services/transactions/accounts/mutation";
+import type { AccountUpdateOutboxPayload } from "@/services/transactions/accounts/update-local-first";
+import { resolveAccountId } from "@/services/transactions/accounts/account-id-remap";
+import {
+  applyAccountsResponseToCaches,
+  replaceAccountIdInCaches,
+} from "@/services/transactions/accounts/account-cache-ops";
+import {
+  createAccount,
+  deleteAccount,
+  updateAccount,
+} from "@/services/transactions/accounts/mutation";
+import { fetchAccounts } from "@/services/transactions/accounts/queries";
 import {
   applyTransactionTagsToCaches,
   loadTransactionTags,
@@ -165,6 +183,8 @@ const isNetworkLikeError = (error: unknown): boolean => {
       error.message === "Failed to create loan" ||
       error.message === "Failed to create loan payment" ||
       error.message === "Failed to delete transaction" ||
+      error.message === "Failed to create account" ||
+      error.message === "Failed to update account" ||
       error.message === "Failed to delete account" ||
       error.message === "Failed to update transfer" ||
       error.message === "Failed to update loan" ||
@@ -911,6 +931,110 @@ const drainBudgetEnsureMonth = async (params: {
   return "ok";
 };
 
+const drainAccountCreate = async (params: {
+  api: AxiosInstance;
+  record: LocalOutboxRecord;
+}): Promise<"ok" | "network" | "failed"> => {
+  const { api, record } = params;
+  const payload = record.payload as AccountCreateOutboxPayload;
+  const { localId, ...createData } = payload;
+
+  try {
+    const serverResponse = await createAccount(api, createData);
+    const created = extractCreatedAccount(serverResponse);
+
+    if (created && localId && created.id !== localId) {
+      const accounts = await listSpaceAccounts(record.spaceId);
+      const localAccount = accounts.find((row) => row.id === localId);
+      await replaceAccountIdInCaches({
+        spaceId: record.spaceId,
+        localId,
+        serverAccount: created.name
+          ? created
+          : {
+              ...(localAccount ?? created),
+              id: created.id,
+            },
+      });
+    }
+
+    try {
+      const accountsResponse = await fetchAccounts(api);
+      await applyAccountsResponseToCaches({
+        spaceId: record.spaceId,
+        response: accountsResponse,
+      });
+    } catch (error) {
+      console.warn(
+        "[accounts] Failed to refresh local accounts after create drain",
+        error,
+      );
+    }
+
+    await removeOutboxRecord(record.id);
+    return "ok";
+  } catch (error) {
+    if (isNetworkLikeError(error)) {
+      await updateOutboxStatus({
+        id: record.id,
+        status: "pending",
+        lastError:
+          error instanceof Error ? error.message : "Network error draining outbox",
+      });
+      return "network";
+    }
+
+    await updateOutboxStatus({
+      id: record.id,
+      status: "failed",
+      lastError:
+        error instanceof Error
+          ? error.message
+          : "Validation error draining outbox",
+    });
+    return "failed";
+  }
+};
+
+const drainAccountUpdate = async (params: {
+  api: AxiosInstance;
+  record: LocalOutboxRecord;
+}): Promise<"ok" | "network" | "failed"> => {
+  const { api, record } = params;
+  const payload = record.payload as AccountUpdateOutboxPayload;
+  const { accountId, ...updateData } = payload;
+
+  try {
+    await updateAccount(
+      api,
+      resolveAccountId(accountId),
+      updateData,
+    );
+    await removeOutboxRecord(record.id);
+    return "ok";
+  } catch (error) {
+    if (isNetworkLikeError(error)) {
+      await updateOutboxStatus({
+        id: record.id,
+        status: "pending",
+        lastError:
+          error instanceof Error ? error.message : "Network error draining outbox",
+      });
+      return "network";
+    }
+
+    await updateOutboxStatus({
+      id: record.id,
+      status: "failed",
+      lastError:
+        error instanceof Error
+          ? error.message
+          : "Validation error draining outbox",
+    });
+    return "failed";
+  }
+};
+
 const drainAccountDelete = async (params: {
   api: AxiosInstance;
   record: LocalOutboxRecord;
@@ -919,9 +1043,13 @@ const drainAccountDelete = async (params: {
   const payload = record.payload as AccountDeleteOutboxPayload;
 
   try {
-    const serverResponse = await deleteAccount(api, payload.accountId, {
-      removeTransactions: payload.removeTransactions === true,
-    });
+    const serverResponse = await deleteAccount(
+      api,
+      resolveAccountId(payload.accountId),
+      {
+        removeTransactions: payload.removeTransactions === true,
+      },
+    );
 
     if (
       serverResponse &&
@@ -1512,6 +1640,32 @@ export const drainOutboxForSpace = async (params: {
 
       if (record.commandType === OUTBOX_COMMAND_TAG_CREATE) {
         const outcome = await drainTagCreate({ api, record });
+        if (outcome === "ok") {
+          processed += 1;
+        } else if (outcome === "failed") {
+          failed += 1;
+        } else {
+          stoppedEarly = true;
+          break;
+        }
+        continue;
+      }
+
+      if (record.commandType === OUTBOX_COMMAND_ACCOUNT_CREATE) {
+        const outcome = await drainAccountCreate({ api, record });
+        if (outcome === "ok") {
+          processed += 1;
+        } else if (outcome === "failed") {
+          failed += 1;
+        } else {
+          stoppedEarly = true;
+          break;
+        }
+        continue;
+      }
+
+      if (record.commandType === OUTBOX_COMMAND_ACCOUNT_UPDATE) {
+        const outcome = await drainAccountUpdate({ api, record });
         if (outcome === "ok") {
           processed += 1;
         } else if (outcome === "failed") {

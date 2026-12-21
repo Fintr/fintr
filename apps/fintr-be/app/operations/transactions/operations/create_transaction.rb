@@ -27,6 +27,10 @@ module Transactions
           optional(:description).value(:string)
           optional(:entity_name).maybe(:string)
           optional(:receipt_merchant_detected).maybe(:string)
+          optional(:check_number).maybe(:string)
+          optional(:check_bank).maybe(:string)
+          optional(:check_date).maybe(:date)
+          optional(:reference_number).maybe(:string)
 
           # Schedule type and related fields
           required(:schedule_type).value(:string)

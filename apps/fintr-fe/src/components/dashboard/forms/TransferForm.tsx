@@ -31,6 +31,12 @@ import { createTransferLocalFirst } from "@/services/transactions/transfers/crea
 import { updateTransfer, UpdateTransferType } from "@/services/transactions/transfers/mutation";
 import ExpandableTextarea from "@/components/ui/expandable-textarea";
 import FileUploadField from "./FileUploadField";
+import PaymentReferenceFields from "./PaymentReferenceFields";
+import {
+  emptyPaymentReferenceFields,
+  paymentReferenceFieldsFrom,
+  paymentReferencePayload,
+} from "@/types/paymentReferenceTypes";
 import { DeleteButton } from "../tabs/transactions/buttons/DeleteButton";
 import { StickyFormActions, pinnedFormScrollAreaClassName } from "./StickyFormActions";
 import {
@@ -68,6 +74,10 @@ const transferFormSchema = z.object({
   fromAccountName: z.string().min(1, "From account is required"),
   toAccountName: z.string().min(1, "To account is required"),
   description: z.string().optional(),
+  checkNumber: z.string().optional(),
+  checkBank: z.string().optional(),
+  checkDate: z.string().optional(),
+  referenceNumber: z.string().optional(),
   scheduleType: z.nativeEnum(ScheduleTypeEnum),
   repeatInterval: z.string().optional()
 }).refine(data => data.fromAccountName !== data.toAccountName, {
@@ -146,6 +156,7 @@ const TransferForm: React.FC<TransferFormProps> = ({
     amount: prefillAmount || initialData?.amount?.toString() || "",
     transactionCost: initialData?.transactionCost?.toString() || "",
     description: initialData?.description || "",
+    ...paymentReferenceFieldsFrom(initialData),
     fromAccountName: initialData?.fromAccountName || "",
     toAccountName: initialData?.toAccountName || "",
     scheduleType: initialData?.scheduleType || ScheduleTypeEnum.ONE_TIME,
@@ -235,6 +246,7 @@ const TransferForm: React.FC<TransferFormProps> = ({
         amount: initialData.amount?.toString() || "",
         transactionCost: initialData.transactionCost?.toString() || "",
         description: initialData.description || "",
+        ...paymentReferenceFieldsFrom(initialData),
         fromAccountName: initialData.fromAccountName || "",
         toAccountName: initialData.toAccountName || "",
         scheduleType: initialData.scheduleType || ScheduleTypeEnum.ONE_TIME,
@@ -258,6 +270,7 @@ const TransferForm: React.FC<TransferFormProps> = ({
         amount: "",
         transactionCost: "",
         description: "",
+        ...emptyPaymentReferenceFields(),
         fromAccountName: "",
         toAccountName: "",
         scheduleType: ScheduleTypeEnum.ONE_TIME,
@@ -369,6 +382,7 @@ const TransferForm: React.FC<TransferFormProps> = ({
         fromAccountName: formState.fromAccountName,
         toAccountName: formState.toAccountName,
         description: formState.description || "",
+        ...paymentReferencePayload(formState),
         date: format(date, "yyyy-MM-dd"),
         scheduleType: formState.scheduleType,
         ...(formState.scheduleType === ScheduleTypeEnum.REPEAT && {
@@ -427,6 +441,7 @@ const TransferForm: React.FC<TransferFormProps> = ({
           amount: "",
           transactionCost: "",
           description: "",
+          ...emptyPaymentReferenceFields(),
           fromAccountName: "",
           toAccountName: "",
           scheduleType: ScheduleTypeEnum.ONE_TIME,
@@ -496,6 +511,10 @@ const TransferForm: React.FC<TransferFormProps> = ({
       amount: amountDirtySignature(amountInput.displayValue),
       transactionCost: amountDirtySignature(transactionCostInput.displayValue),
       description: formState.description || "",
+      checkNumber: formState.checkNumber || "",
+      checkBank: formState.checkBank || "",
+      checkDate: formState.checkDate || "",
+      referenceNumber: formState.referenceNumber || "",
       fromAccountName: formState.fromAccountName || "",
       toAccountName: formState.toAccountName || "",
       scheduleType: formState.scheduleType,
@@ -510,6 +529,10 @@ const TransferForm: React.FC<TransferFormProps> = ({
       amount: amountDirtySignature(initialData?.amount),
       transactionCost: amountDirtySignature(initialData?.transactionCost),
       description: initialData?.description || "",
+      checkNumber: initialData?.checkNumber || "",
+      checkBank: initialData?.checkBank || "",
+      checkDate: initialData?.checkDate || "",
+      referenceNumber: initialData?.referenceNumber || "",
       fromAccountName: initialData?.fromAccountName || "",
       toAccountName: initialData?.toAccountName || "",
       scheduleType: initialData?.scheduleType || ScheduleTypeEnum.ONE_TIME,
@@ -720,6 +743,12 @@ const TransferForm: React.FC<TransferFormProps> = ({
         file={formState.file}
         onFileChange={handleFileChange}
         onRemoveFile={handleRemoveFile}
+      />
+
+      <PaymentReferenceFields
+        idPrefix="transfer"
+        values={formState}
+        onChange={(field, value) => handleFieldChange(field, value)}
       />
       </fieldset>
       </div>
