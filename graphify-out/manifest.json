@@ -3270,8 +3270,8 @@
     "semantic_hash": "d992a460ebd3123736537f87cc1a9138"
   },
   "apps/fintr-be/db/cable_schema.rb": {
-    "mtime": 1797834014.8509161,
-    "seen": 1797834107.356407,
+    "mtime": 1797835202.299423,
+    "seen": 1797835307.6900322,
     "ast_hash": "2c83f656bdb1ff4094c4b74acc574cea",
     "semantic_hash": ""
   },
@@ -3282,8 +3282,8 @@
     "semantic_hash": "d45cd3107848e4dd03330c0ba2bcbe20"
   },
   "apps/fintr-be/db/cache_schema.rb": {
-    "mtime": 1797834014.8510487,
-    "seen": 1797834107.35641,
+    "mtime": 1797835202.2986887,
+    "seen": 1797835307.690034,
     "ast_hash": "75140a7f72a25a6ba62aa1916202900c",
     "semantic_hash": ""
   },
@@ -3720,14 +3720,14 @@
     "semantic_hash": "be4296c99e39290da2cc61bd1337eac0"
   },
   "apps/fintr-be/db/queue_schema.rb": {
-    "mtime": 1797834014.8512006,
-    "seen": 1797834107.356826,
+    "mtime": 1797835202.2991488,
+    "seen": 1797835307.6901062,
     "ast_hash": "02d8dbb8116b936a771cf0ee0ee5a2db",
     "semantic_hash": ""
   },
   "apps/fintr-be/db/schema.rb": {
-    "mtime": 1797834014.8516812,
-    "seen": 1797834107.3568268,
+    "mtime": 1797835202.6657372,
+    "seen": 1797835307.6901069,
     "ast_hash": "106f19756071439838a6063be0c1801e",
     "semantic_hash": ""
   },
@@ -4020,8 +4020,8 @@
     "semantic_hash": ""
   },
   "apps/fintr-fe/android/app/capacitor.build.gradle": {
-    "mtime": 1793482143.0872295,
-    "seen": 1797834107.35708,
+    "mtime": 1797834763.967958,
+    "seen": 1797835307.690161,
     "ast_hash": "831d901008ff731a81fb0dccf23a0531",
     "semantic_hash": "831d901008ff731a81fb0dccf23a0531"
   },
@@ -4098,8 +4098,8 @@
     "semantic_hash": "e09009f426117a6529cb28bef144353f"
   },
   "apps/fintr-fe/android/capacitor.settings.gradle": {
-    "mtime": 1793482143.0871556,
-    "seen": 1797834107.357098,
+    "mtime": 1797834763.9678464,
+    "seen": 1797835307.6901708,
     "ast_hash": "af12d550c331a19ffa2aa38e585cbdeb",
     "semantic_hash": "af12d550c331a19ffa2aa38e585cbdeb"
   },
@@ -4398,8 +4398,8 @@
     "semantic_hash": "ed66807e751dca6d2bf07949d701381b"
   },
   "apps/fintr-fe/next.config.ts": {
-    "mtime": 1793482130.9902909,
-    "seen": 1797834107.357187,
+    "mtime": 1797834752.9197454,
+    "seen": 1797835307.6902158,
     "ast_hash": "bfd53f9579908c7056518ee62ee7d920",
     "semantic_hash": ""
   },
@@ -4458,15 +4458,15 @@
     "semantic_hash": "ad9b7efcd3097a00cffc95d6b3e6ceff"
   },
   "apps/fintr-fe/scripts/mobile/build-production-android.sh": {
-    "mtime": 1791791010.4546785,
-    "seen": 1797834107.3572109,
-    "ast_hash": "e36e3b21026962a94df0292364c69af3",
+    "mtime": 1797834537.2136364,
+    "seen": 1797835307.690227,
+    "ast_hash": "c7629db01d9f4ebb44d9adda732a914e",
     "semantic_hash": ""
   },
   "apps/fintr-fe/scripts/mobile/build-production.sh": {
-    "mtime": 1791532136.8423495,
-    "seen": 1797834107.357213,
-    "ast_hash": "14a56669bc3d96990fa0437369b772e1",
+    "mtime": 1797834536.9387093,
+    "seen": 1797835307.690228,
+    "ast_hash": "cb7351bb8fed899b628537167c529790",
     "semantic_hash": ""
   },
   "apps/fintr-fe/scripts/mobile/check-ios-signing.sh": {
@@ -14745,6 +14745,12 @@
     "mtime": 1797834014.9096608,
     "seen": 1797834107.360322,
     "ast_hash": "d0b030af3583176f64202c2927268aa8",
+    "semantic_hash": ""
+  },
+  "apps/fintr-fe/scripts/mobile/clean-build-dirs.sh": {
+    "mtime": 1797834553.9418163,
+    "seen": 1797835307.6902301,
+    "ast_hash": "b57049148136e1ab7834df7c6ed9579f",
     "semantic_hash": ""
   }
 }

@@ -36,7 +36,11 @@ fi
 # Do not delete ios/App/App/capacitor.config.json. Xcode references that
 # generated file, and this Android-only sync does not recreate it.
 echo "Step 1: Cleaning previous builds..."
-rm -rf .next out
+# shellcheck source=scripts/mobile/clean-build-dirs.sh
+source "${SCRIPT_DIR}/clean-build-dirs.sh"
+stop_next_dev_in "$PWD"
+remove_build_dir .next
+remove_build_dir out
 rm -f android/app/src/main/assets/capacitor.config.json
 echo "Clean complete"
 echo ""
