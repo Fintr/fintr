@@ -130,6 +130,116 @@ describe("hydrate-from-local-transactions", () => {
     });
   });
 
+  it("keeps FX expenses with ledger-signed booked amounts in month totals", async () => {
+    await putSpaceTransactions("fintr", [
+      {
+        id: "tx-php",
+        date: "2026-11-04",
+        description: "Cash lunch",
+        amount: 16_663.79,
+        amountCurrency: "PHP",
+        bookedAmount: 16_663.79,
+        bookedAmountCurrency: "PHP",
+        categoryName: "Food",
+        fromAccountName: "Cash",
+        toAccountName: "",
+        type: CombinedTransactionTypeEnum.EXPENSE,
+        inSeries: false,
+        hasImage: false,
+      },
+      {
+        id: "tx-chf",
+        date: "2026-11-03",
+        description: "MIGROS",
+        amount: 383_495.76,
+        amountCurrency: "PHP",
+        bookedAmount: -4_980.12,
+        bookedAmountCurrency: "CHF",
+        categoryName: "Food",
+        fromAccountName: "Cash",
+        toAccountName: "",
+        type: CombinedTransactionTypeEnum.EXPENSE,
+        inSeries: false,
+        hasImage: false,
+      },
+    ]);
+
+    const hydrated = await hydrateMonthlyFinancialSummariesFromLocalTransactions(
+      "fintr",
+      {
+        currency: "PHP",
+        existingSummaries: [
+          bucket({
+            year: 2026,
+            month: 11,
+            totalIncome: 283_698.09,
+            totalExpenses: 400_159.55,
+            netSavings: -116_461.46,
+            monthStartDate: "2026-11-01",
+            monthEndDate: "2026-11-30",
+          }),
+        ],
+      },
+    );
+
+    expect(hydrated.find((row) => row.month === 11)).toMatchObject({
+      totalIncome: 0,
+      totalExpenses: 400_159.55,
+      netSavings: -400_159.55,
+    });
+  });
+
+  it("does not treat a correct FX month bucket as stale", async () => {
+    expect(
+      await summariesNeedLocalHydration(
+        "space-a",
+        [
+          bucket({
+            year: 2026,
+            month: 11,
+            totalIncome: 0,
+            totalExpenses: 400_159.55,
+            netSavings: -400_159.55,
+            monthStartDate: "2026-11-01",
+            monthEndDate: "2026-11-30",
+          }),
+        ],
+        [
+          {
+            id: "tx-php",
+            date: "2026-11-04",
+            description: "Cash lunch",
+            amount: 16_663.79,
+            amountCurrency: "PHP",
+            bookedAmount: 16_663.79,
+            bookedAmountCurrency: "PHP",
+            categoryName: "Food",
+            fromAccountName: "Cash",
+            toAccountName: "",
+            type: CombinedTransactionTypeEnum.EXPENSE,
+            inSeries: false,
+            hasImage: false,
+          },
+          {
+            id: "tx-chf",
+            date: "2026-11-03",
+            description: "MIGROS",
+            amount: 383_495.76,
+            amountCurrency: "PHP",
+            bookedAmount: -4_980.12,
+            bookedAmountCurrency: "CHF",
+            categoryName: "Food",
+            fromAccountName: "Cash",
+            toAccountName: "",
+            type: CombinedTransactionTypeEnum.EXPENSE,
+            inSeries: false,
+            hasImage: false,
+          },
+        ],
+      ),
+    ).toBe(false);
+  });
+
   it("hydrates a past month whose only transaction is a negative expense", async () => {
     await putSpaceTransactions("fintr", [
       {

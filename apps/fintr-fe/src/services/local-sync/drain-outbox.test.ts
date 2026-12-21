@@ -15,13 +15,16 @@ import {
   OUTBOX_COMMAND_BUDGET_UPDATE,
   OUTBOX_COMMAND_CATEGORY_CONVERT,
   OUTBOX_COMMAND_CATEGORY_CREATE,
+  OUTBOX_COMMAND_ACCOUNT_CREATE,
   OUTBOX_COMMAND_ACCOUNT_DELETE,
+  OUTBOX_COMMAND_ACCOUNT_UPDATE,
   OUTBOX_COMMAND_TAG_CREATE,
   OUTBOX_COMMAND_TAG_DELETE,
   OUTBOX_COMMAND_LOAN_CREATE,
   OUTBOX_COMMAND_TRANSACTION_CREATE,
   OUTBOX_COMMAND_TRANSACTION_DELETE,
   OUTBOX_COMMAND_TRANSACTION_UPDATE,
+  listSpaceAccounts,
   resetLocalDbForTests,
 } from "@/lib/local-db";
 import { upsertLocalIndexTransaction } from "@/services/transactions/local-cache";
@@ -58,7 +61,13 @@ vi.mock("@/services/transactions/tags/mutation", () => ({
 }));
 
 vi.mock("@/services/transactions/accounts/mutation", () => ({
+  createAccount: vi.fn(),
   deleteAccount: vi.fn(),
+  updateAccount: vi.fn(),
+}));
+
+vi.mock("@/services/transactions/accounts/queries", () => ({
+  fetchAccounts: vi.fn(),
 }));
 
 import {
@@ -75,7 +84,13 @@ import {
 import { fetchBudgetsPage } from "@/services/budgets/queries";
 import { convertCategoryHierarchy, createTransactionCategory } from "@/services/transactions/categories/mutation";
 import { deleteTransactionTag, createTransactionTag } from "@/services/transactions/tags/mutation";
-import { deleteAccount } from "@/services/transactions/accounts/mutation";
+import {
+  createAccount,
+  deleteAccount,
+  updateAccount,
+} from "@/services/transactions/accounts/mutation";
+import { fetchAccounts } from "@/services/transactions/accounts/queries";
+import { cacheAccountsResponse } from "@/services/transactions/accounts/local-cache";
 import { cacheTransactionCategoriesResponse } from "@/services/transactions/categories/local-cache";
 import { CategoryTypeEnum } from "@/types/categoryTypes";
 import { drainOutboxForSpace } from "./drain-outbox";
@@ -704,6 +719,115 @@ describe("drainOutboxForSpace", () => {
         newParentId: null,
       },
     );
+    expect(await getLocalDb().outbox.count()).toBe(0);
+  });
+
+  it("drains pending account update commands", async () => {
+    vi.mocked(updateAccount).mockResolvedValue({
+      data: { id: "acc-checking" },
+    });
+
+    await enqueueOutboxRecord({
+      spaceId: "space-a",
+      commandType: OUTBOX_COMMAND_ACCOUNT_UPDATE,
+      clientMutationId: "cid-account-update",
+      payload: {
+        accountId: "acc-checking",
+        name: "QA Checking",
+        accountNumber: "1234-5678-9012",
+        accountHolderName: "Janelle Lim",
+        accountBranch: "BGC",
+      },
+    });
+
+    const result = await drainOutboxForSpace({
+      api: {} as never,
+      spaceId: "space-a",
+    });
+
+    expect(result.processed).toBe(1);
+    expect(result.failed).toBe(0);
+    expect(updateAccount).toHaveBeenCalledWith(
+      expect.anything(),
+      "acc-checking",
+      expect.objectContaining({
+        name: "QA Checking",
+        accountBranch: "BGC",
+      }),
+    );
+    expect(await getLocalDb().outbox.count()).toBe(0);
+  });
+
+  it("drains pending account create commands and remaps the local id", async () => {
+    vi.mocked(createAccount).mockResolvedValue({
+      data: { id: "acc-server-checking" },
+    });
+    vi.mocked(fetchAccounts).mockResolvedValue({
+      data: {
+        accounts: [
+          {
+            id: "acc-server-checking",
+            name: "QA Checking",
+            balance: "100",
+            balanceCurrency: "PHP",
+            accountCategory: "checking",
+            accountNumber: "1234-5678-9012",
+            accountHolderName: "Janelle Lim",
+            accountBranch: "Makati",
+          },
+        ],
+      },
+    });
+
+    await cacheAccountsResponse("space-a", {
+      data: {
+        accounts: [
+          {
+            id: "local:cid-account-create",
+            name: "QA Checking",
+            balance: "100",
+            balanceCurrency: "PHP",
+            accountCategory: "checking",
+            accountNumber: "1234-5678-9012",
+            accountHolderName: "Janelle Lim",
+            accountBranch: "Makati",
+          },
+        ],
+      },
+    });
+
+    await enqueueOutboxRecord({
+      spaceId: "space-a",
+      commandType: OUTBOX_COMMAND_ACCOUNT_CREATE,
+      clientMutationId: "cid-account-create",
+      payload: {
+        localId: "local:cid-account-create",
+        name: "QA Checking",
+        balance: 100,
+        accountCategory: "checking",
+        accountNumber: "1234-5678-9012",
+        accountHolderName: "Janelle Lim",
+        accountBranch: "Makati",
+      },
+    });
+
+    const result = await drainOutboxForSpace({
+      api: {} as never,
+      spaceId: "space-a",
+    });
+
+    expect(result.processed).toBe(1);
+    expect(result.failed).toBe(0);
+    expect(createAccount).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        name: "QA Checking",
+        accountCategory: "checking",
+        accountBranch: "Makati",
+      }),
+    );
+    const accounts = await listSpaceAccounts("space-a");
+    expect(accounts.map((row) => row.id)).toEqual(["acc-server-checking"]);
     expect(await getLocalDb().outbox.count()).toBe(0);
   });
 

@@ -75,7 +75,16 @@ module Api
         private
 
         def create_params
-          params.permit(:id, :name, :balance, :account_category, :balance_currency)
+          params.permit(
+            :id,
+            :name,
+            :balance,
+            :account_category,
+            :balance_currency,
+            :account_number,
+            :account_holder_name,
+            :account_branch,
+          )
         end
 
         def adjust_balance_params
@@ -83,7 +92,15 @@ module Api
         end
 
         def update_params
-          params.permit(:id, :name, :balance_currency)
+          params.permit(
+            :id,
+            :name,
+            :balance_currency,
+            :account_category,
+            :account_number,
+            :account_holder_name,
+            :account_branch,
+          )
         end
 
         def delete_params

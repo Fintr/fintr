@@ -10,6 +10,7 @@ import {
 } from "@/lib/local-db";
 import type { Account } from "@/types/accountTypes";
 
+import { resolveAccountId } from "./account-id-remap";
 import { updateAccountInCaches } from "./account-cache-ops";
 import {
   patchLinkedDataForAccountUpdate,
@@ -87,8 +88,11 @@ export const updateAccountLocalFirst = async (
     throw new Error("spaceId is required to update a local account");
   }
 
+  const resolvedAccountId = resolveAccountId(accountId);
   const accounts = await listSpaceAccounts(spaceId);
-  const previousAccount = accounts.find((row) => row.id === accountId);
+  const previousAccount = accounts.find(
+    (row) => row.id === resolvedAccountId || row.id === accountId,
+  );
 
   if (!previousAccount) {
     throw new Error("Local account not found for update");
@@ -101,16 +105,9 @@ export const updateAccountLocalFirst = async (
 
   await updateAccountInCaches({
     spaceId,
-    accountId,
+    accountId: previousAccount.id,
     updates: data,
     queryClient,
-  });
-
-  await patchLinkedDataForAccountUpdate({
-    spaceId,
-    accountId,
-    previousAccount,
-    nextAccount: localAccount,
   });
 
   const clientMutationId = newClientMutationId();
@@ -118,7 +115,7 @@ export const updateAccountLocalFirst = async (
     spaceId,
     commandType: OUTBOX_COMMAND_ACCOUNT_UPDATE,
     payload: {
-      accountId,
+      accountId: previousAccount.id,
       ...data,
     },
     clientMutationId,
@@ -136,11 +133,15 @@ export const updateAccountLocalFirst = async (
 
   const runSync = async (): Promise<void> => {
     try {
-      const serverResponse = await updateAccount(api, accountId, data);
+      const serverResponse = await updateAccount(
+        api,
+        previousAccount.id,
+        data,
+      );
       await removeOutboxRecord(clientMutationId);
 
       resolveSync({
-        data: { id: accountId },
+        data: { id: previousAccount.id },
         pendingSync: false,
         localAccount,
         previousAccount,
@@ -157,7 +158,7 @@ export const updateAccountLocalFirst = async (
         });
 
         resolveSync({
-          data: { id: accountId },
+          data: { id: previousAccount.id },
           pendingSync: true,
           localAccount,
           previousAccount,
@@ -168,7 +169,7 @@ export const updateAccountLocalFirst = async (
 
       await updateAccountInCaches({
         spaceId,
-        accountId,
+        accountId: previousAccount.id,
         updates: previousAccount,
         queryClient,
       });
@@ -179,8 +180,15 @@ export const updateAccountLocalFirst = async (
 
   void runSync();
 
+  await patchLinkedDataForAccountUpdate({
+    spaceId,
+    accountId: previousAccount.id,
+    previousAccount,
+    nextAccount: localAccount,
+  });
+
   const pendingResult: UpdateAccountLocalFirstResult = {
-    data: { id: accountId },
+    data: { id: previousAccount.id },
     pendingSync: true,
     localAccount,
     previousAccount,

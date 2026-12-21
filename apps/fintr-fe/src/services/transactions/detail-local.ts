@@ -220,6 +220,10 @@ export const mapIndexTransactionToEditDataSync = (
     id: row.id,
     date: row.date,
     description: row.description ?? "",
+    checkNumber: row.checkNumber,
+    checkBank: row.checkBank,
+    checkDate: row.checkDate,
+    referenceNumber: row.referenceNumber,
     amount: signedTransactionAmount(row.amount, row.bookedAmount),
     amountCurrency: row.amountCurrency,
     categoryName: row.categoryName ?? "",
@@ -390,6 +394,26 @@ export const normalizeTransactionEditDetail = (
     repeatInterval,
     installmentPeriod,
     installmentTotal,
+    checkNumber: String(
+      pickDetailField(record, "checkNumber", "check_number")
+      ?? existing.checkNumber
+      ?? "",
+    ) || existing.checkNumber,
+    checkBank: String(
+      pickDetailField(record, "checkBank", "check_bank")
+      ?? existing.checkBank
+      ?? "",
+    ) || existing.checkBank,
+    checkDate: String(
+      pickDetailField(record, "checkDate", "check_date")
+      ?? existing.checkDate
+      ?? "",
+    ).slice(0, 10) || existing.checkDate,
+    referenceNumber: String(
+      pickDetailField(record, "referenceNumber", "reference_number")
+      ?? existing.referenceNumber
+      ?? "",
+    ) || existing.referenceNumber,
     hasCurrencyConversion: hasFx,
     ...(hasFx && conversion
       ? {
@@ -789,6 +813,10 @@ export const applyListRowMoneyToDetail = (
   const next: UpdateTransactionType | TransferUpdateTransactionType = {
     ...detail,
     description: listRow.description ?? detail.description,
+    checkNumber: listRow.checkNumber ?? detail.checkNumber,
+    checkBank: listRow.checkBank ?? detail.checkBank,
+    checkDate: listRow.checkDate ?? detail.checkDate,
+    referenceNumber: listRow.referenceNumber ?? detail.referenceNumber,
     date: listRow.date || detail.date,
     categoryName: listRow.categoryName || detail.categoryName,
     installmentPeriod:

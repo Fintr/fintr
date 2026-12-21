@@ -8,4 +8,5 @@ export interface AccountOptionWithCurrency extends OptionType {
   currency?: string;
   accountCategory?: string;
   balance?: string | number;
+  accountNumber?: string | null;
 }

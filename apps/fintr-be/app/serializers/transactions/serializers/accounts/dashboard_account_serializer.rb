@@ -6,7 +6,10 @@ module Transactions
       class DashboardAccountSerializer < Blueprinter::Base
         identifier :id
 
-        fields :name
+        fields :name,
+               :account_number,
+               :account_holder_name,
+               :account_branch
 
         field :balance do |record|
           record.balance.amount

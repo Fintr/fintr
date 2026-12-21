@@ -14,6 +14,9 @@ module Transactions
             required(:account_category).value(:string)
             optional(:id).maybe(:string)
             optional(:balance_currency).value(:string)
+            optional(:account_number).maybe(:string)
+            optional(:account_holder_name).maybe(:string)
+            optional(:account_branch).maybe(:string)
           end
 
           rule(:balance) do
@@ -63,7 +66,12 @@ module Transactions
               :account_category
             )
           )
-          account.assign_attributes(balance_currency: params[:balance_currency])
+          account.assign_attributes(
+            balance_currency: params[:balance_currency],
+            account_number: params[:account_number],
+            account_holder_name: params[:account_holder_name],
+            account_branch: params[:account_branch],
+          )
           if account.new_record? && params[:id].present?
             account.id = params[:id]
           end

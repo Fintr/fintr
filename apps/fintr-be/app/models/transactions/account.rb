@@ -4,6 +4,7 @@ module Transactions
   class Account < ApplicationRecord
     DEFAULT_ACCOUNT_MAPPING = {
       cash: "Cash",
+      checking: "Checking",
       savings: "Savings",
       debit: "Debit Card",
       credit_card: "Credit Card",
@@ -11,6 +12,7 @@ module Transactions
     }.freeze
     ACCOUNT_CATEGORY_LABELS = {
       cash: "Cash",
+      checking: "Checking",
       savings: "Savings",
       debit: "Debit Card",
       credit_card: "Credit Card",
@@ -22,6 +24,7 @@ module Transactions
     # Liquid cash categories included in the "Cash only" accounts total.
     CASH_TOTAL_CATEGORIES = %w[
       cash
+      checking
       savings
       debit
       e_wallet
@@ -47,9 +50,15 @@ module Transactions
     }
     validates :balance_cents, presence: true
     validates :balance_currency, presence: true
+    validates :account_number, length: { maximum: 64 }, allow_blank: true
+    validates :account_holder_name, length: { maximum: 120 }, allow_blank: true
+    validates :account_branch, length: { maximum: 120 }, allow_blank: true
+
+    before_validation :normalize_bank_details
 
     enum :account_category, {
       cash: "cash",
+      checking: "checking",
       savings: "savings",
       debit: "debit",
       credit_card: "credit_card",
@@ -73,6 +82,14 @@ module Transactions
 
     def self.payable_total_category?(category)
       PAYABLE_TOTAL_CATEGORIES.include?(category.to_s)
+    end
+
+    private
+
+    def normalize_bank_details
+      self.account_number = account_number.to_s.strip.presence
+      self.account_holder_name = account_holder_name.to_s.strip.presence
+      self.account_branch = account_branch.to_s.strip.presence
     end
   end
 end

@@ -169,7 +169,8 @@ module Transactions
         relation = relation.where(
           "transactions.description ILIKE :query OR " \
           "transactions_categories.name ILIKE :query OR " \
-          "accounts.name ILIKE :query",
+          "accounts.name ILIKE :query OR " \
+          "#{Transactions::Queries::PaymentReferenceSearch.transactions_sql}",
           query: "%#{search_query}%"
         )
         Success(relation)

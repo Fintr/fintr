@@ -71,6 +71,10 @@ const normalizeLoan = (raw: SyncLoan): Loan | null => {
     description:
       record.description == null ? null : asString(record.description),
     loanType: loanTypeRaw === "lent" ? "lent" : "borrowed",
+    loanCategory:
+      readField(record, "loanCategory", "loan_category") == null
+        ? null
+        : asString(readField(record, "loanCategory", "loan_category")),
     loanTermMonths: asNumber(readField(record, "loanTermMonths", "loan_term_months")),
     maturityDate: asString(readField(record, "maturityDate", "maturity_date")),
     status:

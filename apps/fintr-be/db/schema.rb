@@ -10,17 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_25_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_100300) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
+  enable_extension "timescaledb"
   enable_extension "timescaledb_toolkit"
   enable_extension "vector"
   enable_extension "vectorscale"
 
   # Custom types defined in this database.
   # Note that some types may not work with other database engines. Be careful if changing database.
-  create_enum "account_category", ["cash", "savings", "debit", "credit_card", "e_wallet", "loan", "investment"]
+  create_enum "account_category", ["cash", "savings", "debit", "credit_card", "e_wallet", "loan", "investment", "checking"]
   create_enum "ai_usages_ai_status", ["pending", "success", "failure"]
   create_enum "ai_usages_ai_type", ["pure_ai_ocr", "ai_chat", "tag_style_image"]
   create_enum "balance_state", ["pending", "calculated"]
@@ -54,7 +55,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_25_120000) do
   end
 
   create_table "accounts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "account_branch"
     t.enum "account_category", null: false, enum_type: "account_category"
+    t.string "account_holder_name"
+    t.string "account_number"
     t.bigint "balance_cents", default: 0, null: false
     t.string "balance_currency", default: "PHP", null: false
     t.datetime "created_at", null: false
@@ -547,6 +551,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_25_120000) do
     t.text "description"
     t.uuid "entity_id", null: false
     t.decimal "interest_rate", precision: 5, scale: 2, null: false
+    t.string "loan_category"
     t.integer "loan_term_months", null: false
     t.string "loan_type", null: false
     t.date "maturity_date", null: false
@@ -560,6 +565,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_25_120000) do
     t.index ["account_id"], name: "index_loans_on_account_id"
     t.index ["entity_id"], name: "index_loans_on_entity_id"
     t.index ["maturity_date"], name: "index_loans_on_maturity_date"
+    t.index ["space_id", "loan_category"], name: "index_loans_on_space_id_and_loan_category"
     t.index ["space_id", "loan_type"], name: "index_loans_on_space_id_and_loan_type"
     t.index ["space_id", "status"], name: "index_loans_on_space_id_and_status"
     t.index ["space_id"], name: "index_loans_on_space_id"
@@ -739,6 +745,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_25_120000) do
     t.string "balance_currency", default: "PHP", null: false
     t.enum "balance_state", null: false, enum_type: "balance_state"
     t.uuid "category_id", null: false
+    t.string "check_bank"
+    t.date "check_date"
+    t.string "check_number"
     t.datetime "created_at", null: false
     t.datetime "date", null: false
     t.string "description"
@@ -748,6 +757,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_25_120000) do
     t.integer "installment_period"
     t.bigint "installment_total_cents"
     t.uuid "parent_id"
+    t.string "reference_number"
     t.integer "repeat_count"
     t.enum "repeat_interval", enum_type: "repeat_interval"
     t.jsonb "schedule", default: {}
@@ -760,12 +770,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_25_120000) do
     t.uuid "user_id", null: false
     t.index ["account_id"], name: "index_transactions_on_account_id"
     t.index ["category_id"], name: "index_transactions_on_category_id"
+    t.index ["check_number"], name: "index_transactions_on_check_number"
     t.index ["date", "type", "amount_currency", "amount_cents"], name: "idx_on_date_type_amount_currency_amount_cents_5ec151a267"
     t.index ["effective_parent_id", "date"], name: "index_transactions_on_effective_parent_id_and_date"
     t.index ["effective_parent_id"], name: "index_transactions_on_effective_parent_id"
     t.index ["entity_id"], name: "index_transactions_on_entity_id"
     t.index ["parent_id", "date"], name: "index_transactions_on_parent_id_and_date"
     t.index ["parent_id"], name: "index_transactions_on_parent_id"
+    t.index ["reference_number"], name: "index_transactions_on_reference_number"
     t.index ["space_id"], name: "index_transactions_on_space_id"
     t.index ["subcategory_id"], name: "index_transactions_on_subcategory_id"
     t.index ["transfer_id"], name: "index_transactions_on_transfer_id"
@@ -820,12 +832,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_25_120000) do
     t.bigint "amount_cents", default: 0, null: false
     t.string "amount_currency", default: "PHP", null: false
     t.enum "balance_state", default: "pending", null: false, enum_type: "balance_state"
+    t.string "check_bank"
+    t.date "check_date"
+    t.string "check_number"
     t.datetime "created_at", null: false
     t.datetime "date", null: false
     t.string "description"
     t.uuid "effective_parent_id"
     t.uuid "from_account_id", null: false
     t.uuid "parent_id"
+    t.string "reference_number"
     t.integer "repeat_count"
     t.enum "repeat_interval", enum_type: "repeat_interval"
     t.jsonb "schedule", default: {}
@@ -836,6 +852,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_25_120000) do
     t.string "transaction_cost_currency", default: "PHP", null: false
     t.datetime "updated_at", null: false
     t.uuid "user_id", null: false
+    t.index ["check_number"], name: "index_transfers_on_check_number"
     t.index ["effective_parent_id", "date"], name: "index_transfers_on_effective_parent_id_and_date"
     t.index ["effective_parent_id"], name: "index_transfers_on_effective_parent_id"
     t.index ["from_account_id", "date"], name: "index_transfers_on_from_account_id_and_date"
@@ -843,6 +860,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_25_120000) do
     t.index ["from_account_id"], name: "index_transfers_on_from_account_id"
     t.index ["parent_id", "date"], name: "index_transfers_on_parent_id_and_date"
     t.index ["parent_id"], name: "index_transfers_on_parent_id"
+    t.index ["reference_number"], name: "index_transfers_on_reference_number"
     t.index ["space_id", "date"], name: "index_transfers_on_space_id_and_date"
     t.index ["space_id"], name: "index_transfers_on_space_id"
     t.index ["to_account_id", "date"], name: "index_transfers_on_to_account_id_and_date"
@@ -1037,7 +1055,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_25_120000) do
        JOIN spaces ON ((spaces.id = transactions.space_id)))
        JOIN transactions_categories ON ((transactions_categories.id = transactions.category_id)))
        LEFT JOIN entities ON ((entities.id = transactions.entity_id)))
-    WHERE (((transactions.type)::text = ANY ((ARRAY['Transactions::Income'::character varying, 'Transactions::Expense'::character varying])::text[])) AND (NOT (EXISTS ( SELECT 1
+    WHERE (((transactions.type)::text = ANY (ARRAY[('Transactions::Income'::character varying)::text, ('Transactions::Expense'::character varying)::text])) AND (NOT (EXISTS ( SELECT 1
              FROM loan_payments
             WHERE (loan_payments.transaction_id = transactions.id)))))
   UNION ALL
@@ -1224,7 +1242,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_25_120000) do
        JOIN spaces ON ((spaces.id = transactions.space_id)))
        JOIN transactions_categories ON ((transactions_categories.id = transactions.category_id)))
        LEFT JOIN entities ON ((entities.id = transactions.entity_id)))
-    WHERE (((transactions.type)::text = ANY ((ARRAY['Transactions::Income'::character varying, 'Transactions::Expense'::character varying])::text[])) AND (NOT (EXISTS ( SELECT 1
+    WHERE (((transactions.type)::text = ANY (ARRAY[('Transactions::Income'::character varying)::text, ('Transactions::Expense'::character varying)::text])) AND (NOT (EXISTS ( SELECT 1
              FROM loan_payments
             WHERE (loan_payments.transaction_id = transactions.id)))))
   UNION ALL

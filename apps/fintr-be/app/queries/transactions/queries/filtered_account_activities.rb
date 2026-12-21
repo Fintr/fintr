@@ -104,7 +104,8 @@ module Transactions
           "account_activities.category_name ILIKE :query OR " \
           "account_activities.entity_name ILIKE :query OR " \
           "account_activities.to_account_name ILIKE :query OR " \
-          "account_activities.from_account_name ILIKE :query",
+          "account_activities.from_account_name ILIKE :query OR " \
+          "#{Transactions::Queries::PaymentReferenceSearch.account_activities_sql}",
           query: "%#{search_query}%"
         )
         Success(relation)

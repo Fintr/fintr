@@ -7,6 +7,9 @@ export interface CreateAccountType {
   accountCategory: string;
   /** ISO 4217 currency code (e.g. PHP, USD). Defaults to space currency if omitted. */
   balanceCurrency?: string;
+  accountNumber?: string;
+  accountHolderName?: string;
+  accountBranch?: string;
 }
 
 // Type for updating an account
@@ -14,6 +17,10 @@ export interface UpdateAccountType {
   name: string;
   /** ISO 4217 currency code. Omitted if not changing. */
   balanceCurrency?: string;
+  accountCategory?: string;
+  accountNumber?: string;
+  accountHolderName?: string;
+  accountBranch?: string;
 }
 
 // Type for adjusting account balance

@@ -222,6 +222,18 @@ export const normalizeRealtimeIndexTransaction = (
     id,
     date: asString(pickField(payload, "date", "date")),
     description: asString(pickField(payload, "description", "description")),
+    checkNumber: pickField(payload, "checkNumber", "check_number")
+      ? asString(pickField(payload, "checkNumber", "check_number"))
+      : undefined,
+    checkBank: pickField(payload, "checkBank", "check_bank")
+      ? asString(pickField(payload, "checkBank", "check_bank"))
+      : undefined,
+    checkDate: pickField(payload, "checkDate", "check_date")
+      ? asString(pickField(payload, "checkDate", "check_date")).slice(0, 10)
+      : undefined,
+    referenceNumber: pickField(payload, "referenceNumber", "reference_number")
+      ? asString(pickField(payload, "referenceNumber", "reference_number"))
+      : undefined,
     amount: asNumber(pickField(payload, "amount", "amount")),
     amountCurrency: pickField(payload, "amountCurrency", "amount_currency")
       ? asString(pickField(payload, "amountCurrency", "amount_currency"))

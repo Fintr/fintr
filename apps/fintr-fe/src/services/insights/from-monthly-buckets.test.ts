@@ -126,6 +126,56 @@ describe("insights from monthly buckets", () => {
     ]);
   });
 
+  it("counts FX expenses in monthly trends when booked amounts are ledger-signed", () => {
+    expect(
+      monthlySpendingFromTransactions(
+        [
+          {
+            id: "php",
+            date: "2026-11-04",
+            description: "Cash lunch",
+            amount: 16_663.79,
+            amountCurrency: "PHP",
+            bookedAmount: 16_663.79,
+            bookedAmountCurrency: "PHP",
+            categoryName: "Food",
+            fromAccountName: "Cash",
+            toAccountName: "",
+            type: CombinedTransactionTypeEnum.EXPENSE,
+            inSeries: false,
+            hasImage: false,
+          },
+          {
+            id: "chf",
+            date: "2026-11-03",
+            description: "MIGROS",
+            amount: 383_495.76,
+            amountCurrency: "PHP",
+            bookedAmount: -4_980.12,
+            bookedAmountCurrency: "CHF",
+            categoryName: "Food",
+            fromAccountName: "Cash",
+            toAccountName: "",
+            type: CombinedTransactionTypeEnum.EXPENSE,
+            inSeries: false,
+            hasImage: false,
+          },
+        ],
+        "2026-11-01",
+        "2026-11-30",
+        "all",
+        "PHP",
+      ),
+    ).toEqual([
+      {
+        month: "Nov",
+        income: 0,
+        expenses: 400_159.55,
+        savings: -400_159.55,
+      },
+    ]);
+  });
+
   it("maps filtered category amounts onto the income series without savings", () => {
     expect(
       monthlySpendingFromTransactions(

@@ -15,6 +15,9 @@ export type LocalAccountRecord = {
   balance: string;
   balanceCurrency: string;
   accountCategory: string;
+  accountNumber?: string | null;
+  accountHolderName?: string | null;
+  accountBranch?: string | null;
   createdAt?: string;
   updatedAt?: string;
   /** Prior display names — used to resolve legacy transaction rows after renames. */

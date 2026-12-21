@@ -108,6 +108,22 @@ module Transactions
         record.try(:loan_type)
       end
 
+      field :check_number do |record|
+        record.transactable.try(:check_number)
+      end
+
+      field :check_bank do |record|
+        record.transactable.try(:check_bank)
+      end
+
+      field :check_date do |record|
+        record.transactable.try(:check_date)
+      end
+
+      field :reference_number do |record|
+        record.transactable.try(:reference_number)
+      end
+
       field :is_loan_activity do |record|
         %w[Transactions::Loan Transactions::LoanPayment].include?(record.transactable_type)
       end

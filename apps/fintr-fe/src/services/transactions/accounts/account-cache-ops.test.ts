@@ -9,8 +9,10 @@ import { CombinedTransactionTypeEnum } from "@/types/transactionTypes";
 import {
   applyAccountsResponseToCaches,
   applyLocalTransactionsToAccountBalances,
+  replaceAccountIdInCaches,
   upsertAccountInCaches,
 } from "./account-cache-ops";
+import { resolveAccountId } from "./account-id-remap";
 import {
   cacheDashboardShell,
   loadCachedDashboardShell,
@@ -149,6 +151,45 @@ describe("upsertAccountInCaches", () => {
     ).data.balanceTotals;
     expect(totals.currency).toBe("PHP");
     expect(totals.total).toBe(1000);
+  });
+});
+
+describe("replaceAccountIdInCaches", () => {
+  afterEach(async () => {
+    await resetLocalDbForTests();
+    sessionStorage.clear();
+  });
+
+  it("remembers the server id so a detail URL with the local id still resolves", async () => {
+    await cacheAccountsResponse("space-a", {
+      data: {
+        accounts: [
+          {
+            id: "local:cid-1",
+            name: "QA Checking",
+            balance: "100",
+            balanceCurrency: "PHP",
+            accountCategory: "checking",
+          },
+        ],
+      },
+    });
+
+    await replaceAccountIdInCaches({
+      spaceId: "space-a",
+      localId: "local:cid-1",
+      serverAccount: {
+        id: "acc-server-1",
+        name: "QA Checking",
+        balance: "100",
+        balanceCurrency: "PHP",
+        accountCategory: "checking",
+      },
+    });
+
+    const accounts = await listSpaceAccounts("space-a");
+    expect(accounts.map((row) => row.id)).toEqual(["acc-server-1"]);
+    expect(resolveAccountId("local:cid-1")).toBe("acc-server-1");
   });
 });
 

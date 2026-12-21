@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CalculatorInput } from "@/components/ui/calculator-input";
@@ -19,7 +19,15 @@ import {
 import { CurrencyPicker } from "@/components/ui/currency-picker";
 import { useAccounts } from "@/hooks/async/useAccounts";
 import { useNumberInput } from "@/hooks/useNumberInput";
-import { Account } from "@/types/accountTypes";
+import { Account, AccountCategory, accountCategoryLabels } from "@/types/accountTypes";
+import AccountBankDetailsFields from "@/components/dashboard/forms/AccountBankDetailsFields";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   Sheet,
   SheetContent,
@@ -42,22 +50,40 @@ const AccountEditSheet: React.FC<AccountEditSheetProps> = ({
 }) => {
   const { updateAccount, adjustAccountBalance } = useAccounts();
   const [editedAccountName, setEditedAccountName] = useState("");
+  const [editedAccountCategory, setEditedAccountCategory] = useState("");
+  const [editedAccountNumber, setEditedAccountNumber] = useState("");
+  const [editedAccountHolderName, setEditedAccountHolderName] = useState("");
+  const [editedAccountBranch, setEditedAccountBranch] = useState("");
   const [editedBalanceCurrency, setEditedBalanceCurrency] = useState("PHP");
   const newBalanceInput = useNumberInput();
   const [adjustmentDate, setAdjustmentDate] = useState("");
   const [isUpdating, setIsUpdating] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [calendarOpen, setCalendarOpen] = useState(false);
+  const initializedWhileOpenRef = useRef(false);
 
   useEffect(() => {
-    if (!account || !open) return;
+    if (!open) {
+      initializedWhileOpenRef.current = false;
+      return;
+    }
+
+    if (!account || initializedWhileOpenRef.current) {
+      return;
+    }
+
     setEditedAccountName(account.name);
+    setEditedAccountCategory(account.accountCategory);
+    setEditedAccountNumber(account.accountNumber ?? "");
+    setEditedAccountHolderName(account.accountHolderName ?? "");
+    setEditedAccountBranch(account.accountBranch ?? "");
     setEditedBalanceCurrency(account.balanceCurrency ?? "PHP");
     newBalanceInput.setDisplayValue(
       numberFormatting.formatForInput(account.balance),
     );
     setAdjustmentDate(new Date().toISOString().split("T")[0]);
     setErrorMessage(null);
+    initializedWhileOpenRef.current = true;
   }, [account, open]);
 
   const parseBalance = (balance: string): number => {
@@ -89,10 +115,21 @@ const AccountEditSheet: React.FC<AccountEditSheetProps> = ({
     const currentBalance = parseBalance(account.balance);
     const currentCurrency = account.balanceCurrency ?? "PHP";
     const nameChanged = editedAccountName.trim() !== account.name;
+    const categoryChanged = editedAccountCategory !== account.accountCategory;
+    const bankDetailsChanged =
+      editedAccountNumber.trim() !== (account.accountNumber ?? "")
+      || editedAccountHolderName.trim() !== (account.accountHolderName ?? "")
+      || editedAccountBranch.trim() !== (account.accountBranch ?? "");
     const balanceChanged = newBalanceNum !== currentBalance;
     const currencyChanged = editedBalanceCurrency !== currentCurrency;
 
-    if (!nameChanged && !balanceChanged && !currencyChanged) {
+    if (
+      !nameChanged
+      && !categoryChanged
+      && !bankDetailsChanged
+      && !balanceChanged
+      && !currencyChanged
+    ) {
       toast.info("No changes to save");
       onOpenChange(false);
       return;
@@ -102,12 +139,27 @@ const AccountEditSheet: React.FC<AccountEditSheetProps> = ({
     setErrorMessage(null);
 
     try {
-      if (nameChanged || currencyChanged) {
-        const updateData: { name: string; balanceCurrency?: string } = {
+      if (nameChanged || currencyChanged || categoryChanged || bankDetailsChanged) {
+        const updateData: {
+          name: string;
+          balanceCurrency?: string;
+          accountCategory?: string;
+          accountNumber?: string;
+          accountHolderName?: string;
+          accountBranch?: string;
+        } = {
           name: editedAccountName.trim(),
         };
         if (currencyChanged) {
           updateData.balanceCurrency = editedBalanceCurrency;
+        }
+        if (categoryChanged) {
+          updateData.accountCategory = editedAccountCategory;
+        }
+        if (bankDetailsChanged) {
+          updateData.accountNumber = editedAccountNumber.trim();
+          updateData.accountHolderName = editedAccountHolderName.trim();
+          updateData.accountBranch = editedAccountBranch.trim();
         }
         await updateAccount({
           accountId: account.id,
@@ -131,11 +183,8 @@ const AccountEditSheet: React.FC<AccountEditSheetProps> = ({
         toast.success(
           `Account updated and balance adjusted. ${adjustmentType} Adjustment transaction created.`,
         );
-      } else if (nameChanged || currencyChanged) {
-        const parts = [];
-        if (nameChanged) parts.push(`name to "${editedAccountName.trim()}"`);
-        if (currencyChanged) parts.push(`currency to ${editedBalanceCurrency}`);
-        toast.success(`Account updated: ${parts.join(", ")}`);
+      } else if (nameChanged || currencyChanged || categoryChanged || bankDetailsChanged) {
+        toast.success("Account updated");
       } else {
         const difference = newBalanceNum - currentBalance;
         const adjustmentType = difference > 0 ? "Income" : "Expense";
@@ -192,6 +241,39 @@ const AccountEditSheet: React.FC<AccountEditSheetProps> = ({
               autoFocus
             />
           </div>
+          <div className="space-y-2">
+            <Label htmlFor="edit-account-category">Account Category</Label>
+            <Select
+              value={editedAccountCategory}
+              onValueChange={setEditedAccountCategory}
+              disabled={isUpdating}
+            >
+              <SelectTrigger id="edit-account-category">
+                <SelectValue placeholder="Select account category" />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.values(AccountCategory).map((category) => (
+                  <SelectItem key={category} value={category}>
+                    {accountCategoryLabels[category]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <AccountBankDetailsFields
+            idPrefix="edit-account"
+            values={{
+              accountNumber: editedAccountNumber,
+              accountHolderName: editedAccountHolderName,
+              accountBranch: editedAccountBranch,
+            }}
+            onChange={(field, value) => {
+              if (field === "accountNumber") setEditedAccountNumber(value);
+              if (field === "accountHolderName") setEditedAccountHolderName(value);
+              if (field === "accountBranch") setEditedAccountBranch(value);
+            }}
+            disabled={isUpdating}
+          />
           <div className="space-y-2">
             <CurrencyPicker
               label="Currency"

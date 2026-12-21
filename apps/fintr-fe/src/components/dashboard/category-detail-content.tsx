@@ -26,6 +26,7 @@ import { CategoryConversionType } from "@/types/categoryConversionTypes";
 import { CategoryBudgetSection } from "@/components/dashboard/category-budget-section";
 import { CategoryDetailTransactions } from "@/components/dashboard/category-detail-transactions";
 import { CategoryIconBadge } from "@/components/dashboard/category-icon-badge";
+import { Pencil } from "lucide-react";
 import { CategorySubcategoryChips } from "@/components/dashboard/category-subcategory-chips";
 import { CategoryManageSubcategoriesSheet } from "@/components/dashboard/category-manage-subcategories-sheet";
 
@@ -214,6 +215,23 @@ const CategoryDetailContent: React.FC<CategoryDetailContentProps> = ({
             </h1>
           </div>
         </div>
+        <div className="flex items-center gap-1">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() =>
+              setEditTarget({
+                id: parent.id,
+                name: parent.name,
+                icon: parent.icon,
+                color: parent.color,
+              })
+            }
+          >
+            <Pencil className="mr-1 h-4 w-4" />
+            Edit category
+          </Button>
         <CategoryActionsMenu
           item={{
             id: parent.id,
@@ -234,6 +252,7 @@ const CategoryDetailContent: React.FC<CategoryDetailContentProps> = ({
             openConversion(item, "to_subcategory")
           }
         />
+        </div>
       </div>
 
       <CategorySubcategoryChips

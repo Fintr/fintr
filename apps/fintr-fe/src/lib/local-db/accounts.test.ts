@@ -96,4 +96,27 @@ describe("local-db accounts cache (IndexedDB)", () => {
     expect(listed).toHaveLength(2);
     expect(listed.map((account) => account.name)).toEqual(["Bank", "Cash"]);
   });
+
+  it("persists account number, holder name, and branch", async () => {
+    await replaceSpaceAccounts("space-a", [
+      {
+        id: "acc-pnb",
+        name: "PNB Checking",
+        balance: "500.00",
+        balanceCurrency: "PHP",
+        accountCategory: "checking",
+        accountNumber: "1234-5678",
+        accountHolderName: "Janelle Lim",
+        accountBranch: "Makati",
+      },
+    ]);
+
+    const listed = await listSpaceAccounts("space-a");
+    expect(listed[0]).toMatchObject({
+      accountNumber: "1234-5678",
+      accountHolderName: "Janelle Lim",
+      accountBranch: "Makati",
+      accountCategory: "checking",
+    });
+  });
 });

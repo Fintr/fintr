@@ -15,9 +15,11 @@ import {
 import AddAccountSheet from "@/components/dashboard/add-account-sheet";
 import { AnimatedCurrency } from "@/components/ui/animated-currency";
 import { getAccountCategoryIcon } from "@/utils/accountCategoryIcon";
+import { formatAccountBankDetailsLine } from "@/utils/accountBankDetails";
 
 const CASH_TOTAL_CATEGORIES = new Set([
   "cash",
+  "checking",
   "savings",
   "debit",
   "e_wallet",
@@ -378,6 +380,7 @@ const AccountList: React.FC<AccountListProps> = ({
         {accounts.map((account) => {
           const balanceAmount = parseBalance(account.balance);
           const AccountIcon = getAccountCategoryIcon(account.accountCategory);
+          const bankDetailsLine = formatAccountBankDetailsLine(account);
 
           return (
             <Link
@@ -399,6 +402,11 @@ const AccountList: React.FC<AccountListProps> = ({
                   <p className="text-sm text-gray-500 dark:text-muted-foreground">
                     {getCategoryLabel(account.accountCategory)}
                   </p>
+                  {bankDetailsLine ? (
+                    <p className="text-xs text-muted-foreground truncate">
+                      {bankDetailsLine}
+                    </p>
+                  ) : null}
                 </div>
               </div>
               <div className="ml-2 flex flex-shrink-0 items-center gap-2 self-center">

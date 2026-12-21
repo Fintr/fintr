@@ -5,7 +5,7 @@ import { useAtomValue } from "jotai";
 import { Label } from "../../ui/label";
 import { Button } from "../../ui/button";
 import { Input } from "../../ui/input";
-import { Edit2, X, Plus, ArrowLeft, Search } from "lucide-react";
+import { X, Plus, ArrowLeft, Search } from "lucide-react";
 import { cn, formatCurrency } from "@/lib/utils";
 import CategoryCreationForm from "./CategoryCreationForm";
 import AccountCreationForm from "./AccountCreationForm";
@@ -54,6 +54,27 @@ const GRID_ITEM_ADD =
 
 const ACCOUNT_GRID_ITEM_BASE =
   "flex min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-lg border-2 p-3 transition-all";
+
+const accountMatchesSearch = (
+  account: AccountOptionWithCurrency,
+  query: string,
+): boolean => {
+  if (account.label.toLowerCase().includes(query)) {
+    return true;
+  }
+
+  const accountNumber = (account.accountNumber ?? "").toLowerCase();
+  if (accountNumber.includes(query)) {
+    return true;
+  }
+
+  const queryDigits = query.replace(/\D/g, "");
+  if (!queryDigits) {
+    return false;
+  }
+
+  return accountNumber.replace(/\D/g, "").includes(queryDigits);
+};
 
 const accountBalanceColorClass = (amount: number): string => {
   if (amount < 0) {
@@ -461,7 +482,7 @@ const GridPicker: React.FC<GridPickerProps> = (props) => {
     }
 
     return accountOptions.filter((account) =>
-      account.label.toLowerCase().includes(query),
+      accountMatchesSearch(account, query),
     );
   }, [props.pickerKind, accountOptions, debouncedAccountSearchQuery]);
 
@@ -845,7 +866,7 @@ const GridPicker: React.FC<GridPickerProps> = (props) => {
                     : "Add new account"
                 }
               >
-                <Edit2 className="h-4 w-4" />
+                <Plus className="h-4 w-4" />
               </Button>
             )}
             <Button

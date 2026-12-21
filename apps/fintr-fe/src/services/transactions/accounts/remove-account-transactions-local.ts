@@ -51,7 +51,7 @@ const adjustSummaries = async (params: {
     const updated = await applyLocalTransactionToMonthlySummaries({
       spaceCode: spaceId,
       date: row.date,
-      amount: signedTransactionAmount(row.amount, row.bookedAmount),
+      amount: signedTransactionAmount(row.amount),
       type: summaryType,
       mode,
       currency: row.amountCurrency,

@@ -78,7 +78,8 @@ module Transactions
           "combined_transactions.description ILIKE :query OR " \
           "combined_transactions.category_name ILIKE :query OR " \
           "combined_transactions.to_account_name ILIKE :query OR " \
-          "combined_transactions.from_account_name ILIKE :query",
+          "combined_transactions.from_account_name ILIKE :query OR " \
+          "#{Transactions::Queries::PaymentReferenceSearch.combined_sql}",
           query: "%#{search_query}%"
         )
         Success(relation)

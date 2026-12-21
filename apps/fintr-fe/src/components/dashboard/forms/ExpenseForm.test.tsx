@@ -181,7 +181,7 @@ vi.mock("./LoanEntityField", () => ({
 }));
 
 vi.mock("./FileUploadField", () => ({
-  default: () => null,
+  default: () => <div>Attach File (Optional)</div>,
 }));
 
 vi.mock("./TransactionScheduleFields", () => ({
@@ -1260,6 +1260,24 @@ describe("ExpenseForm cost share create", () => {
     expect(
       screen.getByRole("button", { name: /split with people/i }),
     ).toBeInTheDocument();
+  });
+
+  it("shows optional check and reference fields", () => {
+    renderCreateExpenseForm();
+    expect(screen.getByLabelText("Check Number")).toBeInTheDocument();
+    expect(screen.getByLabelText("Bank")).toBeInTheDocument();
+    expect(screen.getByLabelText("Check Date")).toBeInTheDocument();
+    expect(screen.getByLabelText("Reference Number")).toBeInTheDocument();
+  });
+
+  it("places check and reference details below the attach file field", () => {
+    renderCreateExpenseForm();
+    const attachFile = screen.getByText("Attach File (Optional)");
+    const checkNumber = screen.getByLabelText("Check Number");
+    expect(
+      attachFile.compareDocumentPosition(checkNumber)
+        & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 
   it("hides split with people in edit mode", () => {

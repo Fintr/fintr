@@ -19,6 +19,7 @@ import {
   extractAccountsFromResponse,
   loadCachedAccountsResponse,
 } from "./local-cache";
+import { rememberAccountIdRemap } from "./account-id-remap";
 import { overlayAccountOptionBalances } from "./overlay-account-option-balances";
 
 const PAYABLE_CATEGORIES = new Set(["credit_card", "loan"]);
@@ -303,6 +304,10 @@ export const replaceAccountIdInCaches = async (params: {
   queryClient?: QueryClient;
 }): Promise<void> => {
   const { spaceId, localId, serverAccount, queryClient } = params;
+  rememberAccountIdRemap({
+    localId,
+    serverId: serverAccount.id,
+  });
   const accounts = await listSpaceAccounts(spaceId);
   const withoutLocal = accounts.filter((row) => row.id !== localId);
   const withoutDuplicate = withoutLocal.filter(

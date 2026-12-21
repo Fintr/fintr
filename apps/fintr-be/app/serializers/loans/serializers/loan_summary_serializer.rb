@@ -8,6 +8,7 @@ module Loans
       fields :date,
              :description,
              :loan_type,
+             :loan_category,
              :loan_term_months,
              :maturity_date,
              :status,

@@ -11,7 +11,7 @@ import { adjustAccountBalance, CreateAccountType, UpdateAccountType, AdjustAccou
 import { createAccountLocalFirst } from '@/services/transactions/accounts/create-local-first';
 import { updateAccountLocalFirst } from '@/services/transactions/accounts/update-local-first';
 import { deleteAccountLocalFirst } from '@/services/transactions/accounts/delete-local-first';
-import { AccountBalanceTotals } from '@/types/accountTypes';
+import { AccountBalanceTotals, AccountCategory, accountCategoryLabels } from '@/types/accountTypes';
 import { toast } from 'sonner';
 import {
   ACCOUNT_ADJUSTMENT_HISTORY_KEY,
@@ -238,8 +238,11 @@ export const useAccounts = () => {
     if (accountsResponse.accountCategoryOptions) {
       return accountsResponse.accountCategoryOptions;
     }
-    
-    return [];
+
+    return Object.values(AccountCategory).map((value) => ({
+      value,
+      label: accountCategoryLabels[value],
+    }));
   };
 
   const showLocalPlaceholder =

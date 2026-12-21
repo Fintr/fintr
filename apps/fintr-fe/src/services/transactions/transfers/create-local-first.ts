@@ -95,6 +95,10 @@ export const buildOptimisticTransferIndexTransaction = (params: {
     calculated: isTransactionCalculatedForDate(date, params.today),
     createdAt: new Date().toISOString(),
     description: data.description ?? "",
+    checkNumber: data.checkNumber,
+    checkBank: data.checkBank,
+    checkDate: data.checkDate,
+    referenceNumber: data.referenceNumber,
     amount: Math.abs(Number(data.amount) || 0),
     amountCurrency,
     // Combined list rows use a null/empty category for transfers — keep the

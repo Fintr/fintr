@@ -15,6 +15,7 @@ import {
   removeAccountFromCaches,
   upsertAccountInCaches,
 } from "./account-cache-ops";
+import { resolveAccountId } from "./account-id-remap";
 import { deleteAccount } from "./mutation";
 import {
   removeAccountTransactionsFromLocalCache,
@@ -91,8 +92,11 @@ export const deleteAccountLocalFirst = async (
     throw new Error("spaceId is required to delete a local account");
   }
 
+  const resolvedAccountId = resolveAccountId(accountId);
   const accounts = await listSpaceAccounts(spaceId);
-  const removedAccount = accounts.find((row) => row.id === accountId);
+  const removedAccount = accounts.find(
+    (row) => row.id === resolvedAccountId || row.id === accountId,
+  );
 
   if (!removedAccount) {
     throw new Error("Local account not found for delete");
@@ -132,7 +136,7 @@ export const deleteAccountLocalFirst = async (
     spaceId,
     commandType: OUTBOX_COMMAND_ACCOUNT_DELETE,
     payload: {
-      accountId,
+      accountId: removedAccount.id,
       removeTransactions,
     },
     clientMutationId,
@@ -150,7 +154,7 @@ export const deleteAccountLocalFirst = async (
 
   const runSync = async (): Promise<void> => {
     try {
-      const serverResponse = await deleteAccount(api, accountId, {
+      const serverResponse = await deleteAccount(api, removedAccount.id, {
         removeTransactions,
       });
 

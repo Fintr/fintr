@@ -20,6 +20,7 @@ import {
 } from "../../ui/select";
 import LoadingSpinner from "@/components/ui/loading-spinner";
 import { CurrencyPicker } from "@/components/ui/currency-picker";
+import AccountBankDetailsFields from "./AccountBankDetailsFields";
 
 interface AccountCreationFormProps {
   onSuccess: (name: string) => void;
@@ -39,6 +40,9 @@ const AccountCreationForm: React.FC<AccountCreationFormProps> = ({
   const [accountName, setAccountName] = useState("");
   const [initialBalance, setInitialBalance] = useState("");
   const [accountCategory, setAccountCategory] = useState<AccountCategory>(AccountCategory.CASH);
+  const [accountNumber, setAccountNumber] = useState("");
+  const [accountHolderName, setAccountHolderName] = useState("");
+  const [accountBranch, setAccountBranch] = useState("");
   const [balanceCurrency, setBalanceCurrency] = useState(spaceCurrency);
   const [isLoading, setIsLoading] = useState(false);
   const [localErrors, setLocalErrors] = useState<{
@@ -95,6 +99,9 @@ const AccountCreationForm: React.FC<AccountCreationFormProps> = ({
           balance: parseFloat(initialBalance), // Already validated
           accountCategory: accountCategory,
           balanceCurrency: balanceCurrency,
+          accountNumber: accountNumber.trim() || undefined,
+          accountHolderName: accountHolderName.trim() || undefined,
+          accountBranch: accountBranch.trim() || undefined,
         },
       });
 
@@ -110,6 +117,9 @@ const AccountCreationForm: React.FC<AccountCreationFormProps> = ({
       setAccountName("");
       setInitialBalance("");
       setAccountCategory(AccountCategory.CASH);
+      setAccountNumber("");
+      setAccountHolderName("");
+      setAccountBranch("");
       setBalanceCurrency(spaceCurrency);
       
       // Delay onSuccess to ensure state updates have completed
@@ -195,6 +205,23 @@ const AccountCreationForm: React.FC<AccountCreationFormProps> = ({
             </FormError>
           )}
         </div>
+      </div>
+
+      <div className={horizontal ? "mt-2" : "mt-2"}>
+        <AccountBankDetailsFields
+          idPrefix="new-account"
+          values={{
+            accountNumber,
+            accountHolderName,
+            accountBranch,
+          }}
+          onChange={(field, value) => {
+            if (field === "accountNumber") setAccountNumber(value);
+            if (field === "accountHolderName") setAccountHolderName(value);
+            if (field === "accountBranch") setAccountBranch(value);
+          }}
+          disabled={isLoading}
+        />
         <div className={horizontal ? "flex-1" : "space-y-2 mt-2"}>
           <Label htmlFor="new-account-balance">Initial Balance</Label>
           <Input 
@@ -252,6 +279,9 @@ const AccountCreationForm: React.FC<AccountCreationFormProps> = ({
               setAccountName("");
               setInitialBalance("");
               setAccountCategory(AccountCategory.CASH);
+              setAccountNumber("");
+              setAccountHolderName("");
+              setAccountBranch("");
               setBalanceCurrency(spaceCurrency);
               setLocalErrors({});
               setAccountValidationErrors({});
@@ -274,6 +304,9 @@ const AccountCreationForm: React.FC<AccountCreationFormProps> = ({
               setAccountName("");
               setInitialBalance("");
               setAccountCategory(AccountCategory.CASH);
+              setAccountNumber("");
+              setAccountHolderName("");
+              setAccountBranch("");
               setBalanceCurrency(spaceCurrency);
               setLocalErrors({});
               setAccountValidationErrors({});

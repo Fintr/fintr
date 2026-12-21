@@ -69,7 +69,7 @@ const isNetworkLikeError = (error: unknown): boolean => {
   return false;
 };
 
-const extractCreatedAccount = (response: unknown): Account | undefined => {
+export const extractCreatedAccount = (response: unknown): Account | undefined => {
   if (!response || typeof response !== "object") {
     return undefined;
   }
@@ -94,6 +94,24 @@ const extractCreatedAccount = (response: unknown): Account | undefined => {
     accountCategory: String(
       data.accountCategory ?? data.account_category ?? "cash",
     ),
+    accountNumber:
+      typeof data.accountNumber === "string"
+        ? data.accountNumber
+        : typeof data.account_number === "string"
+          ? data.account_number
+          : undefined,
+    accountHolderName:
+      typeof data.accountHolderName === "string"
+        ? data.accountHolderName
+        : typeof data.account_holder_name === "string"
+          ? data.account_holder_name
+          : undefined,
+    accountBranch:
+      typeof data.accountBranch === "string"
+        ? data.accountBranch
+        : typeof data.account_branch === "string"
+          ? data.account_branch
+          : undefined,
     createdAt:
       typeof data.createdAt === "string" ? data.createdAt : undefined,
     updatedAt:
@@ -114,6 +132,9 @@ export const buildOptimisticAccount = (params: {
     balance: String(data.balance),
     balanceCurrency: data.balanceCurrency ?? balanceCurrency ?? "PHP",
     accountCategory: data.accountCategory,
+    accountNumber: data.accountNumber,
+    accountHolderName: data.accountHolderName,
+    accountBranch: data.accountBranch,
   };
 };
 
@@ -179,7 +200,12 @@ export const createAccountLocalFirst = async (
         await replaceAccountIdInCaches({
           spaceId,
           localId,
-          serverAccount: created,
+          serverAccount: created.name
+            ? created
+            : {
+                ...localAccount,
+                id: created.id,
+              },
           queryClient,
         });
       }

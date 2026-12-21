@@ -93,10 +93,7 @@ const monthTotalsFromTransactions = (
       continue;
     }
 
-    const amount = signedTransactionAmount(
-      transaction.amount,
-      transaction.bookedAmount,
-    );
+    const amount = signedTransactionAmount(transaction.amount);
     const current = totals.get(key) ?? { totalIncome: 0, totalExpenses: 0 };
 
     if (isIncomeTransaction(transaction)) {
