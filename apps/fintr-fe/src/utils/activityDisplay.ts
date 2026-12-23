@@ -76,7 +76,7 @@ export const activityCategoryLine = (
     isLoanActivity?: boolean;
     type: string;
     loanType?: "borrowed" | "lent";
-    categoryName: string;
+    categoryName?: string | null;
     subcategoryName?: string | null;
   },
 ): string => {
@@ -90,10 +90,13 @@ export const activityCategoryLine = (
     return "Loan payment";
   }
 
+  const categoryName = activity.categoryName?.trim() ?? "";
   const subcategoryName = activity.subcategoryName?.trim();
   if (subcategoryName) {
-    return `${activity.categoryName} › ${subcategoryName}`;
+    return categoryName
+      ? `${categoryName} › ${subcategoryName}`
+      : subcategoryName;
   }
 
-  return activity.categoryName;
+  return categoryName;
 };

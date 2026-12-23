@@ -9,9 +9,9 @@ export const transactionRowTitle = ({
   fallback = "",
 }: {
   description?: string | null;
-  fallback?: string;
+  fallback?: string | null;
 }): string => {
-  return description?.trim() || fallback.trim();
+  return description?.trim() || fallback?.trim() || "";
 };
 
 /** Merchant (or payer) on its own; category only when the title is already a description. */

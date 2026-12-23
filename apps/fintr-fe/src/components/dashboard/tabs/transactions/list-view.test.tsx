@@ -263,4 +263,33 @@ describe("ListView merchant layout", () => {
     expect(screen.getByText("Jerry Oquendo · Car loan")).toBeInTheDocument();
     expect(screen.queryByText("Loan payment — Car loan")).not.toBeInTheDocument();
   });
+
+  it("renders a transfer that has no description or category", () => {
+    const transaction = buildTransaction({
+      description: null,
+      categoryName: null,
+      type: CombinedTransactionTypeEnum.TRANSFER,
+      fromAccountName: "BDO",
+      toAccountName: "Cash",
+      entityName: "",
+    });
+
+    render(
+      <ListView
+        isPending={false}
+        isError={false}
+        error={null}
+        isSuccess={true}
+        data={buildData([transaction])}
+        isFetchingNextPage={false}
+        hasNextPage={false}
+        onRowEdit={vi.fn()}
+        onRowDelete={vi.fn()}
+        loadMoreRef={{ current: null }}
+      />,
+    );
+
+    expect(screen.getByText("8/11/2026")).toBeInTheDocument();
+    expect(screen.queryByText("Something went wrong")).not.toBeInTheDocument();
+  });
 });

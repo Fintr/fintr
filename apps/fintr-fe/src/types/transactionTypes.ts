@@ -22,14 +22,14 @@ export interface IndexTransaction {
   date: string;
   /** ISO timestamp; used with `date` for newest-first list order (matches BE). */
   createdAt?: string;
-  description: string;
+  description: string | null;
   amount: number;
   /** ISO currency code for `amount` (from API; matches space when converted, else native e.g. USD). */
   amountCurrency?: string;
   /** Booked / native leg when different from space display (from API when present). */
   bookedAmount?: number;
   bookedAmountCurrency?: string;
-  categoryName: string;
+  categoryName: string | null;
   subcategoryName?: string | null;
   categoryId?: string;
   subcategoryId?: string | null;
@@ -75,12 +75,12 @@ export interface IndexTransaction {
 export interface IndexActivity {
   id: string;
   date: string;
-  description: string;
+  description: string | null;
   amount: number;
   amountCurrency?: string;
   bookedAmount?: number;
   bookedAmountCurrency?: string;
-  categoryName: string;
+  categoryName: string | null;
   subcategoryName?: string | null;
   fromAccountName: string;
   toAccountName: string;

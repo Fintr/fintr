@@ -1,26 +1,26 @@
-# Graph Report - fintr  (2026-12-21)
+# Graph Report - fintr  (2026-12-23)
 
 ## Corpus Check
-- 2446 files · ~1,355,886 words
+- 2446 files · ~1,356,011 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 114 file(s) not represented in the graph (top: (none) 42, .xml 11, .sample 10)
 
 ## Summary
-- 18919 nodes · 50948 edges · 827 communities (590 shown, 237 thin omitted)
+- 18919 nodes · 50950 edges · 852 communities (601 shown, 251 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 1303 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7c68d52c`
+- Built from commit: `617ded67`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- useAuthApi
+- space-settings-tab.tsx
 - axios
-- account-list.tsx
+- ref_vitest
 - fintr-fe/package.json
-- entities/local-cache.ts
+- useLocalStorage
 - ExpenseForm.tsx
 - Transactions::Tag
 - core.cjs
@@ -32,7 +32,7 @@
 - run_loop.py
 - bootstrap-local-data.ts
 - loan-upcoming-deadlines.ts
-- .render_internal_server_error
+- Api::V1::Transactions::LoansController
 - detail-local.ts
 - createLiveBrowserDomHelpers
 - drain-outbox.ts
@@ -41,9 +41,9 @@
 - offline-calculations.ts
 - dependencies
 - spaceAtoms.ts
-- useLocalStorage
-- Transactions::Operations::Loans::DeleteLoanPayment
-- runCommand
+- relation-ids-local.ts
+- Transactions::Broadcasts::TransactionChange
+- gsd-tools.cjs
 - svelte-component.mjs
 - live-server.mjs
 - budgets/create-local-first.ts
@@ -51,35 +51,35 @@
 - injectVariantsFromSource
 - @testing-library/react
 - prefetch-space-rates.ts
-- output
+- state.cjs
 - gsap.min.js
 - calculator-input.tsx
 - insight-metric-cards.tsx
 - Spaces::Space
 - app-carousel-section.tsx
 - transaction-detail-content.tsx
-- loan-detail-panel.tsx
+- loan-detail-content.tsx
 - platform-detection.ts
 - detect-antipatterns-browser.js
 - Imports::Import
 - design-system.mjs
 - TutorialContext.tsx
 - AuthContext.tsx
-- isNativeCapacitor
+- useAiChat.ts
 - Transactions::Loan
 - category-filter-combobox.tsx
 - setLiveState
 - purchase-pro.ts
 - live-accept.mjs
-- Transactions::Operations::CreateRepeatTransactions
+- Transactions::Operations::DeleteThisAndFutureTransactions
 - doctor.mjs
 - Transactions::Operations::Loans::CreateLoan
 - from-monthly-buckets.ts
 - Transactions::Transfer
 - Transactions::Operations::Accounts::RecalculateSpaceAccountBalances
-- getPublicBackendUrl
+- lib/api.ts
 - insights/types.ts
-- Finance::SpaceSubscription
+- Finance::RevertExpiredPromoPricingJob
 - insert-ui.mjs
 - categoryTreeTypes.ts
 - Transactions::Operations::UpdateTransaction
@@ -91,16 +91,16 @@
 - live-commit-manual-edits.mjs
 - Transactions::Operations::Transfers::CreateTransfer
 - recoverFromChunkLoadError
-- ref_path
+- extractFrontmatter
 - el
-- GridPicker.tsx
+- category-detail-content.tsx
 - FailureHandler
 - src/index.ts
 - (private)/layout.tsx
 - realtime-actor-toast.tsx
 - Auth::Operations::SyncUserFromAuthToken
-- Budgets::Operations::CreateBudget
-- next
+- Transactions::Operations::ResolveCategoryAssignment
+- dashboard/layout.tsx
 - css-cascade.mjs
 - impeccable-config.mjs
 - Finance::Operations::Entitlements::ResolveProAccess
@@ -135,9 +135,9 @@
 - Intent
 - installment-plan.ts
 - Ai::Operations::Usages::CreateUsage
-- Transactions::Operations::ResolveCategoryAssignment
+- Transactions::Queries::AccountActivityTotalsByType
 - account-balance-chart.tsx
-- apply-loan-change.ts
+- useTransactionsRealtime.ts
 - applyEditing
 - roots.mjs
 - Transactions::Operations::Categories::ConvertCategoryHierarchy
@@ -145,7 +145,7 @@
 - Transactions::Queries::FilteredCombined
 - Transactions::Operations::Transfers::UpdateTransfer
 - TutorialOverlay.tsx
-- new-budget-dialog.tsx
+- edit-budget-form.tsx
 - live.mjs
 - Transactions::Account
 - Auth::Operations::RegisterUser
@@ -155,7 +155,7 @@
 - config.cjs
 - Ai::Operations::Receipts::ExtractReceiptDataVision
 - Spaces::Operations::RemoveUser
-- .create
+- bootstrap-v2.ts
 - MotionAnimationGenerator
 - Transactions::Operations::Accounts::DeleteAccount
 - useConversations.ts
@@ -164,11 +164,11 @@
 - budgets/delete-local-first.ts
 - budget-cache-ops.ts
 - dependencies
-- dashboard-api-mock.ts
+- buildDashboardApiJson
 - json
 - cn
 - capacitor-keyboard-inset.ts
-- ref_vitest
+- local-db/index.ts
 - HEART Framework
 - mountSvelteComponentVariant
 - live-poll.mjs
@@ -181,7 +181,7 @@
 - interaction-patterns.md
 - Transactions::Operations::Accounts::UpdateCalculateBalance
 - Ai::Operations::Receipts::ProcessReceipt
-- @playwright/test
+- setAuthStorageForE2e
 - scripts
 - Blueprint — Map the System
 - Accessibility Foundations
@@ -194,23 +194,23 @@
 - server.cjs
 - ref_node_path
 - live-manual-edit-evidence.mjs
-- Imports::Operations::CreateImport
+- removeOutboxRecord
 - create-monthly-budget.ts
 - Transactions::Operations::Loans::CalculateLoanPaymentInterest
 - MonthlyFinancialSummary
 - Dashboards::Operations::ShowDashboardData
-- Api::V1::Spaces::UsersController
+- Transactions::Operations::DeleteAllInSeriesTransactions
 - frameworks/index.mjs
 - Transactions::Operations::Accounts::ResolveSignedBalanceEffect
 - initGlobalBar
-- Api::V1::Admin::Finance::ProGrantsController
+- ExchangeRates::ApiExchangeRate
 - VariantBuilder
 - Finance::Operations::PaymentSessions::Webhooks::HandlePaymentSessionSucceeded
 - Finance::Queries::SubscriptionsNeedingCycleCountUpdate
-- Api::V1::Crm::TicketsController
+- Crm::Operations::CreateTicket
 - Entities::Operations::UpsertMerchantAlias
 - Finance::Operations::Subscriptions::UpdateSubscription
-- Insights::Operations::CreateHealthScores
+- .format_percentage
 - Integrations::Marketing::Brevo::Client
 - Mobile layout tests
 - Measure — Define and Track Success
@@ -230,25 +230,25 @@
 - Finance::BillingCycle
 - Ai::Operations::Receipts::FormatResult
 - Api::V1::OnboardingsController
-- setAuthStorageForE2e
+- primeWeeklyFeedbackDismissed
 - Mobile Build Scripts
 - Design System: Fintr
 - Bulk Receipt Upload — Feature Specification
 - Content Strategy
 - gsd2-import.cjs
-- Ai::Operations::Conversations::DeleteConversation
+- Transactions::Operations::Accounts::RecalculateAccountBalance
 - Transactions::Queries::Accounts::DashboardAccounts
 - Entities::Queries::AllEntities
 - Insights::Operations::BuildCustomerProfiles
 - .call
-- useAiChat.ts
+- aiChatTypes.ts
 - FintrConnectionGate
 - Brag Plan: Fintr
 - Finance::Operations::Subscriptions::ApplySponsorCode
 - Text
 - Information Architecture
 - Strategize — Frame the Problem
-- docs.cjs
+- init.cjs
 - sveltekit-adapter.mjs
 - tanstack-adapter.mjs
 - Ai::Rag::DataRetriever
@@ -256,7 +256,7 @@
 - Auth::Operations::UpdateUserAuth0
 - unified-auth-page.test.tsx
 - de
-- Insights::Operations::CreateSummaryStructure
+- Insights::Operations::CreateExpenseBreakdown
 - The Philosopher — Sit With the Problem
 - profile-pipeline.cjs
 - Finance::SubscriptionPlan
@@ -274,7 +274,7 @@
 - convert-local-first.ts
 - Admin::Queries::UsersQuery
 - Ai::Rag::QueryBuilder
-- Finance::Operations::Subscriptions::CreateSubscription
+- Finance::SpaceSubscription
 - Finance::Operations::Subscriptions::Webhooks::HandleCycleSucceeded
 - Sync::Operations::PullChanges
 - Service Design
@@ -296,7 +296,7 @@
 - Admin::Queries::UserActivityDrilldownQuery
 - useVisualViewportRect.test.ts
 - Finance::Operations::Subscriptions::RemoveFreeSubscription
-- Achievements::Operations::UnlockAchievement
+- Achievements::Operations::BackfillUser
 - Onboardings::Operations::ShowCurrencyData
 - ExchangeRates::Operations::FetchRate
 - Finance::Operations::Revenuecat::SyncCustomer
@@ -319,7 +319,7 @@
 - Budgets::Operations::BuildMonthlyBudgetRows
 - Imports::Operations::ImportSingleRecord
 - Insights::Operations::ResolveContext
-- Transactions::Operations::DeleteThisTransaction
+- Transactions::Transaction
 - ApplicationController
 - Entities::Operations::GenerateEntityPhoto
 - .evaluate
@@ -330,14 +330,14 @@
 - Loan payment schedule (standard installment loan)
 - Crm::Ticket
 - graphify.cjs
-- Insights::Operations::CreateWeeklySpending
+- Spaces::Operations::TransferOwnership
 - serve-question.mjs
-- Transactions::Queries::AccountActivityTotalsByType
+- Transactions
 - Ai::Conversations::ConversationService
 - Ai::Providers::OpenaiFallbackProvider
 - Ai::Providers::OpenrouterProvider
 - Ai::Rag::SemanticTransactionResolver
-- Achievements::Operations::ShowProfile
+- Achievements::Operations::ListUserAchievements
 - Finance::Operations::Subscriptions::CreateFreeSubscription
 - transaction-space-totals.ts
 - Ai::Operations::Embeddings::GenerateEmbedding
@@ -350,10 +350,10 @@
 - Finance::Operations::Webhooks::HandleWebhook
 - Imports::Operations::GenerateSampleTemplate
 - capture-harbor-light.mjs
-- Transactions::Operations::Accounts::AdjustAccountBalance
+- Api::V1::Transactions::LoanPaymentsController
 - Insights::Queries::MonthlySpending
 - Auth::Client
-- Achievements::UserGamificationStat
+- Crm::Operations::Admin::CreateAdminResponse
 - Finance::Operations::Customers::FindOrCreateCustomerForSpace
 - FileSharePlugin
 - build-production-android.sh
@@ -366,12 +366,12 @@
 - onAnnotDown
 - fintr-rn/package.json
 - capture-harbor-screenshots.mjs
-- .render_unprocessable_content
+- .render_success
 - .build
 - Ai::Rag::Agent::Tools::QueryFinancialData
 - FintrConnectionGate
 - r
-- install-profiles.cjs
+- Insights::Operations::CreateSummaryStructure
 - Crm::Operations::CreateTicketResponse
 - Finance::Operations::Subscriptions::CancelSubscription
 - Finance::Operations::Subscriptions::FindOrCreatePayment
@@ -387,9 +387,9 @@
 - Core capabilities
 - useInsightsQueries.ts
 - Imports::Operations::RevertImport
-- useSpaceSettingsRealtime.ts
+- useAuthApi
 - css
-- Transactions::Operations::Tags::GenerateTagStyleImage
+- Transactions::Operations::Tags::AssignPresetStyleImage
 - Finance::Operations::Subscriptions::Webhooks::HandlePlanActivated
 - Finance::ProGrant
 - Budget
@@ -401,12 +401,12 @@
 - Transactions::Operations::Accounts::VerifyBalanceIntegrity
 - Finance::Operations::Subscriptions::FindOrCreateBillingCycle
 - MonthlyFinancialSummaries::Operations::ListForSpace
-- Achievements::Operations::BackfillUser
+- Onboardings::Operations::AccountsStep
 - nav-bar.tsx
-- Spaces::Operations::JoinSpace
+- Transactions::Operations::Tags::GenerateTagStyleImage
 - Finance::Operations::Subscriptions::GetCurrentSubscriptions
 - Transactions::Operations::Categories::PreviewCategoryConversion
-- capacitor-loader.tsx
+- Budgets::Queries::MonthlyBudgets
 - Ai::Llm::VisionClient
 - TransactionsChannel
 - pin.mjs
@@ -427,27 +427,27 @@
 - Spaces::Operations::DeleteSpace
 - Attachments::Operations::Download
 - Imports::Operations::Categories::FindOrCreateCategory
-- gap-checker.cjs
+- output
 - ExchangeRates::Operations::AmountInSpaceCurrency
 - Transactions::Operations::Categories::DeleteCategory
 - Imports::Operations::UpdateImportRecord
 - Transactions::Operations::Reports::DownloadCsv
-- fintr-logo.tsx
+- detail-push-transition.tsx
 - Hyperframes Composition Brief: Fintr
 - Transactions::Queries::NoteSuggestions
 - useRevealProgress.ts
-- Admin::Queries::SpacesForFreeSubscriptionQuery
+- .paginate
 - lockedSystemCategories.ts
 - SqliteLocalDbAdapter
 - Product
-- @tanstack/react-query
+- transactions/create-local-first.ts
 - Ai::Conversations::MessageRepository
 - Ai::Rag::InteractionMetadataBuilder
 - Ai::Rag::VectorSearcher
 - Ai::Operations::Embeddings::GenerateQueryEmbedding
 - create-transfer.ts
-- Achievements::Achievement
-- LoanForm.tsx
+- Api::V1::Admin::UserActivityController
+- SelectContent
 - Imports::Operations::PrepareCategories
 - Spaces::Operations::LeaveSpace
 - sampleCssBackground
@@ -462,17 +462,17 @@
 - CapacitorViewController
 - detect-csp.mjs
 - Transactions::Operations::Categories::CreateCategory
-- .index
-- embed-prompt.mjs
+- .create
+- Admin::Operations::BuildUserActivityDrilldown
 - scroll-to-top-on-navigate.ts
-- loan-create-toast.spec.ts
+- Integrations::Marketing::Brevo::ContactNameExtractor
 - App.jsx
 - Ai::Providers::BaseProvider
 - ProductPulse::Operations::CreateFeedback
 - markdown-content.tsx
 - ExchangeRates::Operations::FetchBatchRates
 - Bootstrap sync: today vs v2
-- useAnchorTransactionsListToToday.ts
+- Api::V1::Admin::ProductPulseFeedbacksController
 - Finance::Operations::Revenuecat::PresentSubscription
 - transactions/index.tsx
 - analyzeVisualContrastCandidate
@@ -489,16 +489,16 @@
 - verify-reapply-patches.cjs
 - stateOf
 - Onboardings::Operations::SkipOnboarding
-- Crm::Queries::FilteredTickets
+- ExchangeRates::Operations::GetCachedApiRate
 - Ai::ChatBroadcaster
 - package_skill.py
 - .perform
 - Transactions::Queries::LastRecord
 - Transactions::Operations::Transfers::UpdateThisAndFutureTransfers
-- Ai::RagEmbedding
-- Transactions::Operations::Transfers::CalculateBalances
+- Sync::Operations::AllocateSpaceSeq
+- Transactions::Operations::Transfers::UpdateCalculateBalances
 - Achievements::Operations::EvaluateEvent
-- Achievements::Operations::ListUserAchievements
+- Sync::Operations::AppendChangeLog
 - combine.ts
 - Insights::Operations::CreateAccountBreakdown
 - Appendix C — JSON schemas
@@ -512,7 +512,7 @@
 - installment-edit-stored-exchange-rate.spec.ts
 - OfflineAppearanceBridge
 - mockData.ts
-- .create
+- Transactions::Broadcasts::CategoryChange
 - Ai::Providers::ModelSelector
 - app/_layout.tsx
 - .call
@@ -520,42 +520,42 @@
 - serializeFindings
 - Insights::Operations::ComputeBudgetUsage
 - readConfig
-- Api
-- .create
+- Api::V1::Finance::ProAccessController
+- Api::V1::Finance::ProGrantAcknowledgementsController
 - Entities::Operations::DeleteMerchantAlias
-- Api
+- Api::V1::Finance::RevenuecatSyncController
 - Api
 - iOS App Icon Setup
 - .create
 - Ai::Conversation
 - .complete
-- lucide-react
+- next
 - Spaces::Operations::UpdateSpace
 - supabase.ts
 - SqliteLocalDbAdapter
 - Appendix D — Frontend module breakdown
 - pre-push-frontend.sh
-- .index
+- Api::V1::Achievements::AchievementsController
 - ref_react
 - Ai::Llm::ImageClient
-- .render_not_found
+- Finance::SponsorCode
 - errors.ts
 - Appendix B — Backend modules
 - Ai::ModelRegistry
 - Ai::Rag::SearchScopeFilters
 - @fintr/domain
 - Budgets::Operations::CreateMonthlyBudget
-- .render_success
+- .render_not_found
 - Auth::Operations::HandleGoogleTokens
 - MockObserver
 - transactions/local-cache.ts
 - Integrations::Payments::Xendit::Error
 - ExampleInstrumentedTest.java
 - Appendix G — Sync coordinator
-- Finance::Queries::ListSubscriptionPlans
+- Spaces::Queries::DashboardData
 - ErrorBoundary
 - product-pulse-feedbacks.ts
-- dashboard-shell-route.ts
+- Integrations::ExchangeRates::Client
 - Transactions::Draft
 - Ai
 - Eventual consistency when cable fails
@@ -564,11 +564,11 @@
 - .check
 - Sentry
 - Long offline gap (TTL scenario)
-- capacitor-app-resume.test.ts
+- useInfiniteMessages.ts
 - Ai::InteractionTracker::TrackedInteraction
 - Auth::Operations::ExchangeGoogleCode
 - Ai
-- error
+- planningDir
 - Ai
 - verify.cjs
 - Ai
@@ -595,8 +595,8 @@
 - AddBankDetailsToAccounts
 - AddPaymentReferencesToTransactionsAndTransfers
 - Api
-- ExchangeRates::SyncDailyRatesJob
-- initCapacitorBridgeIfNeeded
+- ExchangeRates::Operations::SyncApiRates
+- in-app-apple-signin.ts
 - Achievements
 - Admin
 - Admin
@@ -623,12 +623,22 @@
 - Ai::Rag::CategoryFilter
 - pre-commit-backend-rspec.sh
 - supabase.tsx
+- Api::V1::Auth::UserController
 - ApplicationCable
-- Transactions::Transaction
+- Transactions::Operations::Accounts::CalculateBalance
+- Repeatable
 - Api
+- Imports::Queries::ListImportRecords
+- Api::V1::Admin::CachesController
 - Entities::Operations::UpdateEntity
+- ExchangeRates::PersistDailyApiRatesJob
+- ExchangeRates::SyncDailyRatesJob
+- Transactions::Combined
+- SpacesChannel
+- Api::V1::DashboardsController
+- Api::V1::Goals::DescriptionsController
 - Finance
-- downloadBlobAsFile
+- initCapacitorBridgeIfNeeded
 - CreateActiveStorageTables
 - CreateBetaWhiteList
 - AssignInitialAdmins
@@ -653,10 +663,19 @@
 - Fintr
 - migrate-staging-to-timescaledb.sh
 - Apple Sign In Setup Guide
+- Api::V1::Achievements::ProfilesController
+- Api::V1::Ai::UsagesController
 - Entities::Operations::CreateEntity
 - login-personal-workspace.ts
+- Api::V1::Imports::SampleTemplatesController
+- Api::V1::Transactions::DraftsController
+- .show
+- .currency_changed
+- plugins/navigation-info.ts
+- .total_for_space
+- Ai::Serializers::ConversationSerializer
 - ApplicationMailer
-- offline-loading-screen.spec.ts
+- Api
 - CurrencyConversionSerializer
 - sentry-mcp-wrapper.sh
 - CreateSolidCableMessages
@@ -731,19 +750,25 @@
 - capacitor.config.ts
 - Android Icon Update Summary
 - Playwright
+- Api
 - generate-ios-splash.sh
 - reset-ios-packages.sh
+- Api
 - transferAtoms.ts
-- Transactions::Broadcasts::TransactionChange
+- Api
 - (public)/page.tsx
+- Api
+- Entities
+- Transactions
 - Matplotlib AI Agent Incident by Miko
 - ${workspaceFolder}/apps/fintr-be/bin/sentry-mcp-wrapper.sh
 - workspace-setup.sh
 - start-server.sh
 - stop-server.sh
 - find-polluter.sh
+- playwright.config.ts
 - setup-sentry-mcp.sh
-- Api::V1::Finance::SubscriptionsController
+- .render_error
 - export-staging-data.sh
 - setup-local-rag.sh
 - create-keystore.sh
@@ -774,7 +799,7 @@
 - Fintr
 - Fintr App Ideas & Feature Suggestions
 - Ai
-- Api::V1::EntitiesController
+- Entities::Serializers::EntityDetailSerializer
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 343 edges
@@ -791,14 +816,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `Task 3: Assign identity on every request + CORS` --references--> `Secured`  [INFERRED]
   docs/superpowers/plans/2026-08-27-api-client-versioning.md → apps/fintr-be/app/controllers/concerns/secured.rb
-- `RN prototype (Expo web, auto-benchmark)` --references--> `useTabSwitchTiming()`  [INFERRED]
-  docs/rn-feasibility/decision-roadmap.md → apps/fintr-rn/src/perf/use-tab-switch-timing.ts
 - `Pipeline (backend + offline FE mirror)` --references--> `InsightNarrativeCards()`  [INFERRED]
   docs/superpowers/specs/2026-08-10-insights-customer-profiles-design.md → apps/fintr-fe/src/components/dashboard/insights/insight-narrative-cards.tsx
+- `RN prototype (Expo web, auto-benchmark)` --references--> `useTabSwitchTiming()`  [INFERRED]
+  docs/rn-feasibility/decision-roadmap.md → apps/fintr-rn/src/perf/use-tab-switch-timing.ts
 - `API Client Versioning Implementation Plan` --references--> `ApiResponses`  [INFERRED]
   docs/superpowers/plans/2026-08-27-api-client-versioning.md → apps/fintr-be/app/controllers/concerns/api_responses.rb
-- `PR 8 — Frontend UI integration (forms, modals, tabs)` --references--> `EditTransactionDialog()`  [INFERRED]
-  docs/offline-mode/PR-STACK.md → apps/fintr-fe/src/components/dashboard/forms/EditTransactionDialog.tsx
+- `6.1 Frontend Changes` --references--> `useCurrentSubscription()`  [INFERRED]
+  docs/bulk-receipt-upload-feature.md → apps/fintr-fe/src/hooks/async/useSubscriptions.ts
 
 ## Import Cycles
 - 3-file cycle: `apps/fintr-fe/src/hooks/useTransactionsRealtime.ts -> apps/fintr-fe/src/services/local-sync/apply-transaction-change.ts -> apps/fintr-fe/src/services/transactions/local-cache.ts -> apps/fintr-fe/src/hooks/useTransactionsRealtime.ts`
@@ -822,31 +847,31 @@
 - 5-file cycle: `apps/fintr-fe/src/hooks/useTransactionsRealtime.ts -> apps/fintr-fe/src/services/local-sync/apply-change.ts -> apps/fintr-fe/src/services/local-sync/apply-transaction-change.ts -> apps/fintr-fe/src/services/transactions/reconcile-local-series-children.ts -> apps/fintr-fe/src/services/transactions/local-cache.ts -> apps/fintr-fe/src/hooks/useTransactionsRealtime.ts`
 - 5-file cycle: `apps/fintr-fe/src/hooks/useTransactionsRealtime.ts -> apps/fintr-fe/src/services/local-sync/apply-transaction-change.ts -> apps/fintr-fe/src/services/transactions/reconcile-local-series-children.ts -> apps/fintr-fe/src/services/transactions/remove-from-query-caches.ts -> apps/fintr-fe/src/services/transactions/local-cache.ts -> apps/fintr-fe/src/hooks/useTransactionsRealtime.ts`
 
-## Communities (827 total, 237 thin omitted)
+## Communities (852 total, 251 thin omitted)
 
-### Community 0 - "useAuthApi"
-Cohesion: 0.02
-Nodes (155): AccountsPage(), CategoriesPage(), EntitiesPage(), ImportPage(), page(), SubscriptionsPage(), TagsPage(), CreateSubscriptionPage() (+147 more)
+### Community 0 - "space-settings-tab.tsx"
+Cohesion: 0.03
+Nodes (155): AiInteractionsPage(), FreeSubscriptionsPage(), PRO_GRANTS_QUERY_KEY, ProGrantsPage(), api, renderPage(), UsersPage(), AdminWeeklyCheckInPage() (+147 more)
 
 ### Community 1 - "axios"
-Cohesion: 0.04
-Nodes (121): CategoryFormDialogProps, CategoryItem, convertCategoryHierarchy, trees, CategoryCreationFormProps, TagFormDialogProps, TagFilterComboBoxProps, { fetchTransactionTags, createTransactionTag } (+113 more)
+Cohesion: 0.08
+Nodes (60): TagFormDialogProps, TagFilterComboBoxProps, { fetchTransactionTags, createTransactionTag }, useTransactionTags(), OUTBOX_COMMAND_TAG_CREATE, isTagStylePresetKey(), resolveTagStyleImageUrl(), TAG_STYLE_PRESET_KEYS (+52 more)
 
-### Community 2 - "account-list.tsx"
-Cohesion: 0.13
-Nodes (19): AccountIconBadge(), AccountIconBadgeProps, sizeClasses, accountAmountColorClass(), AccountList(), CASH_TOTAL_CATEGORIES, PAYABLE_TOTAL_CATEGORIES, TotalDisplay() (+11 more)
+### Community 2 - "ref_vitest"
+Cohesion: 0.02
+Nodes (139): pendingOpenTransactionAtom, CategoryFormDialogProps, CategoryItem, convertCategoryHierarchy, trees, CategoryCreationFormProps, EditTransactionDialogProps, gbpConvertedExpense (+131 more)
 
 ### Community 3 - "fintr-fe/package.json"
 Cohesion: 0.04
 Nodes (52): framer-motion, react, react-dom, @types/react, @types/react-dom, typescript, @vitejs/plugin-react, vitest (+44 more)
 
-### Community 4 - "entities/local-cache.ts"
-Cohesion: 0.05
-Nodes (82): EntityIdentifiersEditor(), EntityIdentifiersEditorProps, normalizeIdentifierText(), apiPost, renderEditor(), EntityTypeFilter, { fetchEntities, createEntity }, store (+74 more)
+### Community 4 - "useLocalStorage"
+Cohesion: 0.03
+Nodes (128): offlineSyncReadyAtom, EntityIdentifiersEditor(), EntityIdentifiersEditorProps, normalizeIdentifierText(), apiPost, renderEditor(), formatRateValue(), HomeExchangeRatesSection() (+120 more)
 
 ### Community 5 - "ExpenseForm.tsx"
-Cohesion: 0.04
-Nodes (127): accountOptionsAtom, categoryOptionsAtom, dashboardDataAtom, dashboardShellReadyAtom, AmountWithRatePicker(), ConversionSnapshot, multiplierFromApi(), categorySchema (+119 more)
+Cohesion: 0.03
+Nodes (189): accountOptionsAtom, AddTransactionDialog(), AddTransactionDialogProps, AmountWithRatePicker(), ConversionSnapshot, multiplierFromApi(), categorySchema, ExpenseForm() (+181 more)
 
 ### Community 6 - "Transactions::Tag"
 Cohesion: 0.05
@@ -854,11 +879,11 @@ Nodes (21): Transactions, Transactions::Tag, Transactions, Transactions::Operati
 
 ### Community 7 - "core.cjs"
 Cohesion: 0.05
-Nodes (62): extractField(), main(), _deepMergeConfig(), detectSubRepos(), { execSync, execFileSync, spawnSync }, extractCanonicalPlanId(), extractPhaseToken(), filterPlanFiles() (+54 more)
+Nodes (58): extractField(), main(), _deepMergeConfig(), detectSubRepos(), { execSync, execFileSync, spawnSync }, extractCanonicalPlanId(), extractPhaseToken(), filterPlanFiles() (+50 more)
 
 ### Community 8 - "transactions/delete-local-first.ts"
-Cohesion: 0.08
-Nodes (51): purgeAttachmentsForTransactions(), deleteLoan(), deleteLoanPayment(), deletedEcho(), deleteLocallyThenReceiveEcho(), indexRow(), octoberTotals(), Row (+43 more)
+Cohesion: 0.09
+Nodes (45): CREATE_OUTBOX_COMMANDS, purgeAttachmentsForLocalCreate(), purgeAttachmentsForTransactions(), deleteLoan(), deleteLoanPayment(), adjustSummariesForRemoved(), cancelPendingLocalCreate(), deleteIndexRowsOptimistic() (+37 more)
 
 ### Community 9 - "Onboardings::Operations::CurrencyStep"
 Cohesion: 0.11
@@ -866,7 +891,7 @@ Nodes (8): Onboardings, Onboardings::Operations, Onboardings::Operations::Curren
 
 ### Community 10 - "loans/local-cache.ts"
 Cohesion: 0.03
-Nodes (110): DeleteLoanModalProps, EditLoanModalProps, mockLoan, { mockPayments }, renderPanel(), LOAN_DETAIL_KEY, fetchLoanById, useLoan() (+102 more)
+Nodes (105): Mapping v1 → v2 migration, DeleteLoanModalProps, EditLoanModalProps, mockLoan, { mockPayments }, renderPanel(), shouldFetchNextInfinitePage(), fetchLoansPage (+97 more)
 
 ### Community 11 - "checks.mjs"
 Cohesion: 0.03
@@ -881,20 +906,20 @@ Cohesion: 0.09
 Nodes (10): _kill_port(), generate_html(), find_project_root(), main(), run_eval(), run_single_query(), main(), run_loop() (+2 more)
 
 ### Community 14 - "bootstrap-local-data.ts"
-Cohesion: 0.02
-Nodes (211): Bootstrap v1 today (what the code does), Mapping v1 → v2 migration, getInitialOfflineReimportRequired(), getInitialOfflineSyncReady(), offlineReimportRequiredAtom, ACCOUNT_ADJUSTMENT_HISTORY_KEY, ACCOUNT_DETAIL_TRANSACTIONS_KEY, useDashboardData() (+203 more)
+Cohesion: 0.05
+Nodes (104): Bootstrap v1 today (what the code does), SheetsViewProps, ACCOUNT_DETAIL_ACTIVITIES_KEY, ACCOUNT_DETAIL_TRANSACTIONS_KEY, catchUpMonthlyBudgetsForSpace(), initialProgress(), isBrowserOnline(), OfflineSyncStatus (+96 more)
 
 ### Community 15 - "loan-upcoming-deadlines.ts"
 Cohesion: 0.09
 Nodes (36): DeadlineSection(), formatDueDate(), buildCurrencyBalance(), buildLoanEntityProfiles(), directionFromNet(), LoanEntityBalanceDirection, LoanEntityCurrencyBalance, LoanEntityProfile (+28 more)
 
-### Community 16 - ".render_internal_server_error"
-Cohesion: 0.03
-Nodes (29): Api, Api::V1, Api::V1::Ai, Api::V1::Ai::UsagesController, Api, Api::V1, Api::V1::Imports, Api::V1::Imports::SampleTemplatesController (+21 more)
+### Community 16 - "Api::V1::Transactions::LoansController"
+Cohesion: 0.16
+Nodes (7): Api, Api::V1, Api::V1::Transactions, Api::V1::Transactions::LoansController, Loans, Loans::Serializers, Loans::Serializers::LoanSerializer
 
 ### Community 17 - "detail-local.ts"
-Cohesion: 0.04
-Nodes (132): accountIdOnlyTransaction, mockBack, mockPush, mockRequestExit, mockTransaction, renderView(), jpegFilename(), looksLikeCompressibleImage() (+124 more)
+Cohesion: 0.05
+Nodes (111): loadRecurringSeriesFromLocal(), prefetchRecurringSeries(), recurringSeriesQueryKey(), scheduleFingerprint(), useRecurringSeries(), getLocalResponseSnapshot(), attachmentOwnerTypeForTransaction(), blobFromProxyResponse() (+103 more)
 
 ### Community 18 - "createLiveBrowserDomHelpers"
 Cohesion: 0.12
@@ -902,7 +927,7 @@ Nodes (16): collectEditableTextRows(), visit(), createLiveBrowserDomHelpers(), c
 
 ### Community 19 - "drain-outbox.ts"
 Cohesion: 0.02
-Nodes (144): accountValidationErrorsAtom, createAccountAtom, CreateAccountParams, newAccountBalanceAtom, newAccountNameAtom, readSpaceId(), validateBalance(), AccountListProps (+136 more)
+Nodes (155): accountValidationErrorsAtom, createAccountAtom, CreateAccountParams, newAccountBalanceAtom, newAccountNameAtom, readSpaceId(), validateBalance(), AccountListProps (+147 more)
 
 ### Community 20 - "context.mjs"
 Cohesion: 0.04
@@ -920,17 +945,17 @@ Nodes (72): dependencies, @ariakit/react, auth0, @auth0/auth0-react, axios, canv
 Cohesion: 0.15
 Nodes (14): advancedReportingEnabledAtom, canManageBudgetsAtom, canManageSettingsAtom, canManageUsersAtom, canViewAnalyticsAtom, isOrganizationSpaceAtom, isPersonalSpaceAtom, spaceFeaturesAtom (+6 more)
 
-### Community 25 - "useLocalStorage"
-Cohesion: 0.04
-Nodes (88): formatRateValue(), HomeExchangeRatesSection(), HomeExchangeRatesSectionProps, todayIsoDate(), HomeLoansSection(), HomeSection(), HomeSectionProps, ListViewProps (+80 more)
-
-### Community 26 - "Transactions::Operations::Loans::DeleteLoanPayment"
+### Community 25 - "relation-ids-local.ts"
 Cohesion: 0.07
-Nodes (13): Loans, Loans::Broadcasts, Loans::Broadcasts::LoanChange, Transactions, Transactions::Operations, Transactions::Operations::Loans, Transactions::Operations::Loans::DeleteLoanPayment, Transactions::Operations::Loans::DeleteLoanPayment::Contract (+5 more)
+Nodes (65): ListViewProps, useAccountDetailActivities(), UseAccountDetailActivitiesParams, AccountNameResolver, buildAccountNameResolvers(), fuzzyResolveAccountIdForName(), longestCommonPrefixLength(), normalizeName() (+57 more)
 
-### Community 27 - "runCommand"
-Cohesion: 0.03
-Nodes (81): commands, config, core, docs, frontmatter, fs, gapChecker, { getActiveWorkstream } (+73 more)
+### Community 26 - "Transactions::Broadcasts::TransactionChange"
+Cohesion: 0.05
+Nodes (22): Loans, Loans::Broadcasts, Loans::Broadcasts::LoanChange, Sync, Sync::Broadcasts, Sync::Broadcasts::PayloadHelper, Transactions, Transactions::Broadcasts (+14 more)
+
+### Community 27 - "gsd-tools.cjs"
+Cohesion: 0.04
+Nodes (59): commands, config, core, docs, frontmatter, fs, gapChecker, { getActiveWorkstream } (+51 more)
 
 ### Community 28 - "svelte-component.mjs"
 Cohesion: 0.06
@@ -953,16 +978,16 @@ Cohesion: 0.06
 Nodes (85): abortSvelteComponentInjection(), applyParamDefaults(), applyPlaceholderDimensions(), applySavedSessionMeta(), buildInsertPlaceholderSnapshotFromDom(), buildPickedAnchorSnapshot(), captureAndEmit(), checkpointPayload() (+77 more)
 
 ### Community 33 - "@testing-library/react"
-Cohesion: 0.03
-Nodes (114): AuthCallbackFallback(), AuthCallbackPage(), LoginPage(), CrmSupportTicketPage(), page(), page(), page(), LoanDetailInner() (+106 more)
+Cohesion: 0.04
+Nodes (78): getAccountIcon(), AccountIconBadge(), AccountIconBadgeProps, sizeClasses, accountAmountColorClass(), AccountList(), CASH_TOTAL_CATEGORIES, PAYABLE_TOTAL_CATEGORIES (+70 more)
 
 ### Community 34 - "prefetch-space-rates.ts"
 Cohesion: 0.06
 Nodes (65): defaultProps, mockedGetCurrentRate, mockedGetRecentRates, mockedResolveAutoExchangeRates, rateForPair(), resolved(), ExchangeRateSelectorContentProps, ExchangeRateSelectorSheetProps (+57 more)
 
-### Community 35 - "output"
-Cohesion: 0.10
-Nodes (57): normalizeMd(), output(), reconstructFrontmatter(), cmdInitListWorkspaces(), cmdMilestoneComplete(), cmdPhasesClear(), { escapeRegex, getMilestonePhaseFilter, extractOneLinerFromBody, normalizeMd, output, error, atomicWriteFileSync }, { extractFrontmatter } (+49 more)
+### Community 35 - "state.cjs"
+Cohesion: 0.09
+Nodes (54): normalizeMd(), reconstructFrontmatter(), cmdMilestoneComplete(), { escapeRegex, getMilestonePhaseFilter, extractOneLinerFromBody, normalizeMd, output, error, atomicWriteFileSync }, { extractFrontmatter }, fs, path, { planningPaths } (+46 more)
 
 ### Community 36 - "gsap.min.js"
 Cohesion: 0.05
@@ -985,40 +1010,40 @@ Cohesion: 0.12
 Nodes (16): EMBLA_OPTIONS, InsightMetricCarousel(), InsightMetricCarouselProps, insightMetricSlideClassName, AppCarouselSection(), appScreenshots, CAROUSEL_OPTIONS, CAROUSEL_PLUGINS (+8 more)
 
 ### Community 41 - "transaction-detail-content.tsx"
-Cohesion: 0.04
-Nodes (132): RecurringPage(), AccountTransactions(), CustomTooltip(), TransactionSection(), useDetailPushExit(), CompactTransactionList(), EmptySection(), EntityDetailContentProps (+124 more)
+Cohesion: 0.03
+Nodes (106): page(), RecurringDetailInner(), RecurringDetailPage(), RecurringPage(), AccountDetailInner(), AccountDetailPage(), EntityDetailInner(), EntityDetailPage() (+98 more)
 
-### Community 42 - "loan-detail-panel.tsx"
-Cohesion: 0.06
-Nodes (73): AiInteractionsPage(), FreeSubscriptionsPage(), PRO_GRANTS_QUERY_KEY, ProGrantsPage(), api, renderPage(), UsersPage(), AiInteractionAuditDetails() (+65 more)
+### Community 42 - "loan-detail-content.tsx"
+Cohesion: 0.04
+Nodes (76): LoanDetailInner(), LoanDetailPage(), mockSearchParamGet, EntityTab, TAB_COPY, EditLoanModal(), EntityCreationForm(), EntityCreationFormProps (+68 more)
 
 ### Community 43 - "platform-detection.ts"
-Cohesion: 0.09
-Nodes (38): OnboardingLayout(), OnboardingScreenLayout(), OnboardingScreenLayoutProps, animateScrollTo(), getScrollMetrics(), resolveScrollContainer(), ScrollMetrics, ScrollToTopButton() (+30 more)
+Cohesion: 0.06
+Nodes (55): OnboardingLayout(), useDetailPushExit(), getPageTitle(), MobileStickyHeader(), MobileStickyHeaderContent(), MobileStickyHeaderProps, mockRequestExit, mockRouterBack (+47 more)
 
 ### Community 44 - "detect-antipatterns-browser.js"
 Cohesion: 0.02
 Nodes (212): addBrowserFindings(), addVisualContrastFindings(), addVisualContrastResult(), analyzeVisualContrast(), analyzeVisualContrastCandidate(), blendRgba(), borderColorsFromStyle(), borderWidthsFromStyle() (+204 more)
 
 ### Community 45 - "Imports::Import"
-Cohesion: 0.04
-Nodes (24): Api, Api::V1, Api::V1::ApiController, Api, Api::V1, Api::V1::Imports, Api::V1::Imports::ImportRecordsController, Api (+16 more)
+Cohesion: 0.03
+Nodes (33): Api, Api::V1, Api::V1::Imports, Api::V1::Imports::ImportRecordsController, Api, Api::V1, Api::V1::Imports, Api::V1::Imports::ImportsController (+25 more)
 
 ### Community 46 - "design-system.mjs"
 Cohesion: 0.07
 Nodes (66): addClampEndpoints(), addColorObject(), addDesignColor(), addFontSizeStep(), addRoundedScale(), addRoundedToken(), addSidecarColors(), addSidecarRadii() (+58 more)
 
 ### Community 47 - "TutorialContext.tsx"
-Cohesion: 0.08
-Nodes (31): isOnboardingCompletedAtom, OnboardingData, OnboardingStep, onboardingStepAtom, desktopTutorialCompletedAtom, isTutorialActiveAtom, mobileTutorialCompletedAtom, tutorialDataLoadedAtom (+23 more)
+Cohesion: 0.07
+Nodes (32): isOnboardingCompletedAtom, OnboardingData, OnboardingStep, onboardingStepAtom, desktopTutorialCompletedAtom, isTutorialActiveAtom, mobileTutorialCompletedAtom, tutorialDataLoadedAtom (+24 more)
 
 ### Community 48 - "AuthContext.tsx"
 Cohesion: 0.08
 Nodes (52): AuthCallbackInner(), isIOSDevice(), AuthContext, AuthContextType, AuthProvider(), AuthProviderProps, AUTH0_KEYS, AuthStorage (+44 more)
 
-### Community 49 - "isNativeCapacitor"
-Cohesion: 0.17
-Nodes (28): useAiChat(), useAiLlmPriority(), isNativeCapacitor(), ensureChatSession(), getOnDeviceLlmReadiness(), initializeOnDeviceLlm(), loadCapgoLlm(), mapReadiness() (+20 more)
+### Community 49 - "useAiChat.ts"
+Cohesion: 0.16
+Nodes (30): useAiChat(), useAiLlmPriority(), isNativeCapacitor(), ensureChatSession(), getOnDeviceLlmReadiness(), initializeOnDeviceLlm(), loadCapgoLlm(), mapReadiness() (+22 more)
 
 ### Community 50 - "Transactions::Loan"
 Cohesion: 0.04
@@ -1033,16 +1058,16 @@ Cohesion: 0.09
 Nodes (65): abandonForeignSession(), cancelEditing(), cancelEditingToPicking(), cancelInsertConfigure(), cleanup(), cleanupAcceptedSession(), clearAnnotations(), clearInsertPicking() (+57 more)
 
 ### Community 53 - "purchase-pro.ts"
-Cohesion: 0.15
-Nodes (26): RevenueCatBootstrap(), PlatformDetectionResult, configurePurchases(), customerHasProEntitlement(), CustomerInfoLike, ensureRevenueCatConfigured(), getProCustomerInfo(), identifyRevenueCatUser() (+18 more)
+Cohesion: 0.17
+Nodes (24): configurePurchases(), customerHasProEntitlement(), CustomerInfoLike, ensureRevenueCatConfigured(), getProCustomerInfo(), identifyRevenueCatUser(), isPurchaseCancelled(), manageProSubscription() (+16 more)
 
 ### Community 54 - "live-accept.mjs"
 Cohesion: 0.08
 Nodes (53): IMPECCABLE_DIR, safeSessionId(), extensionCache, LIVE_TEMPLATE_EXTENSIONS, matchesTemplateExtension(), mergeExtensions(), normalizeExtensionEntries(), readLiveTemplateExtensions() (+45 more)
 
-### Community 55 - "Transactions::Operations::CreateRepeatTransactions"
-Cohesion: 0.06
-Nodes (14): Transactions, Transactions::Operations, Transactions::Operations::CreateRepeatTransactions, Transactions::Operations::CreateRepeatTransactions::Contract, Transactions, Transactions::Operations, Transactions::Operations::DeleteThisAndFutureTransactions, Transactions::Operations::DeleteThisAndFutureTransactions::Contract (+6 more)
+### Community 55 - "Transactions::Operations::DeleteThisAndFutureTransactions"
+Cohesion: 0.08
+Nodes (10): Transactions, Transactions::Operations, Transactions::Operations::DeleteThisAndFutureTransactions, Transactions::Operations::DeleteThisAndFutureTransactions::Contract, Transactions, Transactions::Operations, Transactions::Operations::MaterializeSeriesChildren, Transactions::Operations::MaterializeSeriesChildren::Contract (+2 more)
 
 ### Community 56 - "doctor.mjs"
 Cohesion: 0.08
@@ -1057,24 +1082,20 @@ Cohesion: 0.16
 Nodes (29): addFullMonthSummary(), addPartialSummary(), dateRangePieces, eachMonthInRange(), financialTrendsDateRange(), findSummaryForMonth(), formatYmd(), insightsSummaryHybrid() (+21 more)
 
 ### Community 59 - "Transactions::Transfer"
-Cohesion: 0.06
-Nodes (13): HasCurrencyConversion, Transactions, Transactions::Transfer, Transactions, Transactions::Operations, Transactions::Operations::Transfers, Transactions::Operations::Transfers::CreateBulkTransferFeeTransactions, Transactions::Operations::Transfers::CreateBulkTransferFeeTransactions::Contract (+5 more)
+Cohesion: 0.04
+Nodes (18): HasCurrencyConversion, Transactions, Transactions::Transfer, Transactions, Transactions::Operations, Transactions::Operations::Transfers, Transactions::Operations::Transfers::CreateBulkTransferFeeTransactions, Transactions::Operations::Transfers::CreateBulkTransferFeeTransactions::Contract (+10 more)
 
 ### Community 60 - "Transactions::Operations::Accounts::RecalculateSpaceAccountBalances"
 Cohesion: 0.21
 Nodes (5): Transactions, Transactions::Operations, Transactions::Operations::Accounts, Transactions::Operations::Accounts::RecalculateSpaceAccountBalances, Transactions::Operations::Accounts::RecalculateSpaceAccountBalances::Contract
 
-### Community 61 - "getPublicBackendUrl"
-Cohesion: 0.31
-Nodes (12): hasFintrNativeAppUserAgent(), formatBackendUrl(), getActionCableBackendUrl(), getPublicBackendUrl(), isAndroidNativeFintrApp(), LOCAL_HOSTNAMES, remapLocalhostHostname(), usesDevSameOriginProxy() (+4 more)
+### Community 61 - "lib/api.ts"
+Cohesion: 0.12
+Nodes (25): apiClient, applyStoredSession(), AUTH_BOOTSTRAP_PATHS, createAuthenticatedClient(), handleResponseError(), hasFreshAuthSession(), isAuthBootstrapRequest(), hasFintrNativeAppUserAgent() (+17 more)
 
 ### Community 62 - "insights/types.ts"
 Cohesion: 0.08
 Nodes (43): AccountBreakdownProps, DashboardSummarySectionProps, InsightNarrativeCardsProps, categorySpikeInsight, proAccess, WeeklySpendingCardProps, fetchInsightsAccountBreakdown(), fetchInsightsExpenseBreakdown() (+35 more)
-
-### Community 63 - "Finance::SpaceSubscription"
-Cohesion: 0.13
-Nodes (4): Finance, Finance::RevertExpiredPromoPricingJob, Finance, Finance::SpaceSubscription
 
 ### Community 64 - "insert-ui.mjs"
 Cohesion: 0.06
@@ -1085,8 +1106,8 @@ Cohesion: 0.13
 Nodes (26): CategoryAssignment, categoryPickerValueFromName(), categoryPickerValueFromReceiptOrTransaction(), categoryPickerValueFromTransaction(), CategoryTriggerDisplay, findCategoryTreeOptionForTransaction(), getCategoryAppearanceForPickerValue(), getCategoryDisplayLabel() (+18 more)
 
 ### Community 66 - "Transactions::Operations::UpdateTransaction"
-Cohesion: 0.07
-Nodes (13): Transactions, Transactions::Operations, Transactions::Operations::Concerns, Transactions::Operations::Concerns::ResolvesTransactionEntity, Transactions, Transactions::Operations, Transactions::Operations::Concerns, Transactions::Operations::Concerns::SyncsTransactionTags (+5 more)
+Cohesion: 0.06
+Nodes (14): Transactions, Transactions::Operations, Transactions::Operations::Concerns, Transactions::Operations::Concerns::ResolvesTransactionEntity, Transactions::Operations::CreateTransaction::Contract, Transactions, Transactions::Operations, Transactions::Operations::Schedules (+6 more)
 
 ### Community 67 - "runHook"
 Cohesion: 0.18
@@ -1102,7 +1123,7 @@ Nodes (49): ae(), be(), bt(), Ce(), s(), Ct(), de(), dt() (+41 more)
 
 ### Community 70 - "BaseQuery"
 Cohesion: 0.04
-Nodes (30): Ai, Ai::Queries, Ai::Queries::BaseQuery, Ai, Ai::Queries, Ai::Queries::PaginatedMessages, Ai::Queries::PaginatedMessages::Contract, BaseQuery (+22 more)
+Nodes (27): Ai, Ai::Queries, Ai::Queries::BaseQuery, Ai, Ai::Queries, Ai::Queries::PaginatedMessages, Ai::Queries::PaginatedMessages::Contract, BaseQuery (+19 more)
 
 ### Community 71 - "initPageChat"
 Cohesion: 0.07
@@ -1120,17 +1141,17 @@ Nodes (7): Transactions, Transactions::Operations, Transactions::Operations::Tra
 Cohesion: 0.21
 Nodes (16): Error(), GlobalError(), ChunkLoadRecovery(), handleChunkScriptError(), ErrorBoundaryProps, ErrorBoundaryState, canRecoverOfflineChunkNavigation(), CHUNK_LOAD_MESSAGE_PATTERNS (+8 more)
 
-### Community 75 - "ref_path"
-Cohesion: 0.05
-Nodes (67): auditOpenArtifacts(), { extractFrontmatter }, formatAuditReport(), fs, path, { planningDir }, { requireSafePath, sanitizeForDisplay }, scanContextQuestions() (+59 more)
+### Community 75 - "extractFrontmatter"
+Cohesion: 0.07
+Nodes (53): auditOpenArtifacts(), { extractFrontmatter }, formatAuditReport(), fs, path, { planningDir }, { requireSafePath, sanitizeForDisplay }, scanContextQuestions() (+45 more)
 
 ### Community 76 - "el"
 Cohesion: 0.08
 Nodes (50): actionLabel(), bindConfigureCountPillTooltip(), bindConfigureInlineControlHover(), bindConfigureModifierPillHover(), buildConfigureActionControl(), buildConfigureCountControl(), buildConfigureRow(), buildConfigureSubmitButton() (+42 more)
 
-### Community 77 - "GridPicker.tsx"
-Cohesion: 0.05
-Nodes (68): CategoryDetailInner(), CategoryDetailPage(), CategoryAppearancePicker(), CategoryAppearancePickerProps, CategoryDetailContent(), CategoryDetailContentProps, mockRouterPush, mockUseTransactionCategories (+60 more)
+### Community 77 - "category-detail-content.tsx"
+Cohesion: 0.04
+Nodes (67): CategoryDetailInner(), CategoryDetailPage(), ConversationList(), CategoryActionsMenu(), CategoryActionsMenuProps, CategoryMenuItem, CategoryAppearancePicker(), CategoryAppearancePickerProps (+59 more)
 
 ### Community 78 - "FailureHandler"
 Cohesion: 0.06
@@ -1141,24 +1162,24 @@ Cohesion: 0.11
 Nodes (33): assertDeleteTransactionForOptimistic(), DELETE_SCOPES, DeleteScope, EXCHANGE_RATE_SOURCES, ExchangeRateSource, REPEAT_INTERVALS, RepeatInterval, SCHEDULE_TYPES (+25 more)
 
 ### Community 80 - "(private)/layout.tsx"
-Cohesion: 0.07
-Nodes (47): PrivateLayout(), PrivateShellReadyMarker(), AuthWrapper(), AuthWrapperProps, LoadingFintrLogo(), CapacitorLoadingTimeout(), getPageTitle(), MobileStickyHeader() (+39 more)
+Cohesion: 0.08
+Nodes (39): PrivateLayout(), PrivateShellReadyMarker(), AuthWrapper(), AuthWrapperProps, LoadingFintrLogo(), CapacitorLoadingTimeout(), MaintenanceScreen(), OfflineSyncScreen() (+31 more)
 
 ### Community 81 - "realtime-actor-toast.tsx"
-Cohesion: 0.08
-Nodes (37): toasterCssVars, apiClient, applyStoredSession(), AUTH_BOOTSTRAP_PATHS, createAuthenticatedClient(), handleResponseError(), hasFreshAuthSession(), isAuthBootstrapRequest() (+29 more)
+Cohesion: 0.16
+Nodes (22): CLIENT_TAB_ID_HEADER, getClientTabId(), isRealtimeOriginFromThisTab(), newClientTabId(), OPEN_TRANSACTION_EVENT, requestOpenTransaction(), toastSurfaceClassName, toastSurfaceClassNameImportant (+14 more)
 
 ### Community 82 - "Auth::Operations::SyncUserFromAuthToken"
 Cohesion: 0.09
 Nodes (10): ApplicationCable, ApplicationCable::Connection, Auth, Auth::Operations, Auth::Operations::EnsureAuthenticatedUser, Auth::Operations::EnsureAuthenticatedUser::Contract, Auth, Auth::Operations (+2 more)
 
-### Community 83 - "Budgets::Operations::CreateBudget"
-Cohesion: 0.10
-Nodes (8): Budgets, Budgets::Operations, Budgets::Operations::CreateBudget, Budgets::Operations::CreateBudget::Contract, Onboardings, Onboardings::Operations, Onboardings::Operations::AccountsStep, Onboardings::Operations::AccountsStep::Contract
+### Community 83 - "Transactions::Operations::ResolveCategoryAssignment"
+Cohesion: 0.11
+Nodes (8): Budgets, Budgets::Operations, Budgets::Operations::CreateBudget, Budgets::Operations::CreateBudget::Contract, Transactions, Transactions::Operations, Transactions::Operations::ResolveCategoryAssignment, Transactions::Operations::ResolveCategoryAssignment::Contract
 
-### Community 84 - "next"
+### Community 84 - "dashboard/layout.tsx"
 Cohesion: 0.05
-Nodes (77): DashboardScrollToTop(), Layout(), pendingDashboardBottomTabAtom, BottomNavigation(), addReceiptDialog, addTransactionDialog, aiChatModal, mockPathname (+69 more)
+Nodes (68): DashboardScrollToTop(), Layout(), dashboardShellReadyAtom, pendingDashboardBottomTabAtom, BottomNavigation(), addReceiptDialog, addTransactionDialog, aiChatModal (+60 more)
 
 ### Community 85 - "css-cascade.mjs"
 Cohesion: 0.05
@@ -1177,8 +1198,8 @@ Cohesion: 0.07
 Nodes (11): Transactions, Transactions::Operations, Transactions::Operations::ReviseInstallmentPlan, Transactions::Operations::ReviseInstallmentPlan::Contract, Transactions, Transactions::Operations, Transactions::Operations::Schedules, Transactions::Operations::Schedules::FetchDates (+3 more)
 
 ### Community 89 - "Sync::Operations::BootstrapSpace"
-Cohesion: 0.07
-Nodes (13): Api, Api::V1, Api::V1::Spaces, Api::V1::Spaces::SyncController, Sync, Sync::SpaceSequence, Sync, Sync::Operations (+5 more)
+Cohesion: 0.06
+Nodes (15): Api, Api::V1, Api::V1::MonthlyFinancialSummariesController, Sync, Sync::SpaceSequence, Sync, Sync::Operations, Sync::Operations::BootstrapSpace (+7 more)
 
 ### Community 90 - "native-appearance.ts"
 Cohesion: 0.15
@@ -1189,8 +1210,8 @@ Cohesion: 0.08
 Nodes (26): Lynch's Spatial Elements, Wayfinding, Card Sort Methodology, Tree Test Methodology, Dashboard Navigation Pattern, Faceted Navigation Pattern, Flat Navigation Pattern, Hierarchical (Tree) Navigation Pattern (+18 more)
 
 ### Community 92 - "Spaces::SpaceUser"
-Cohesion: 0.08
-Nodes (8): Crm, Crm::TicketResponse, Spaces, Spaces::SpaceUser, Auth, Auth::Operations, Auth::Operations::DeleteAccount, Auth::Operations::DeleteAccount::Contract
+Cohesion: 0.07
+Nodes (10): Auth, Auth::Role, Crm, Crm::TicketResponse, Spaces, Spaces::SpaceUser, Auth, Auth::Operations (+2 more)
 
 ### Community 93 - "Imports::ImportRecord"
 Cohesion: 0.14
@@ -1205,7 +1226,7 @@ Cohesion: 0.16
 Nodes (21): mockSearchParamGet, mockSearchParamGet, useCreateTicketResponse(), useTicket(), useTickets(), useUpdateAdminTicket(), createAdminTicketResponse(), CreateResponsePayload (+13 more)
 
 ### Community 96 - "Insights::Operations::CreateNarratives"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (4): Insights, Insights::Operations, Insights::Operations::CreateNarratives, Insights::Operations::CreateNarratives::Contract
 
 ### Community 97 - "hook-admin.mjs"
@@ -1218,7 +1239,7 @@ Nodes (10): RootLayout(), BootstrapScripts(), BootstrapScriptsProps, insertedCal
 
 ### Community 99 - "google-signin.ts"
 Cohesion: 0.13
-Nodes (28): generateRandomState(), GoogleSignInOptions, initiateGoogleSignIn(), verifyState(), closeInAppBrowser(), closeInAppBrowser(), InAppGoogleSignInOptions, initiateInAppGoogleSignIn() (+20 more)
+Nodes (29): isNativeCapacitorAsync(), generateRandomState(), GoogleSignInOptions, initiateGoogleSignIn(), verifyState(), closeInAppBrowser(), closeInAppBrowser(), InAppGoogleSignInOptions (+21 more)
 
 ### Community 100 - "createLiveBrowserSessionState"
 Cohesion: 0.20
@@ -1233,8 +1254,8 @@ Cohesion: 0.13
 Nodes (38): hasGeneratedHeader(), HEADER_MARKERS, isGeneratedFile(), isGitIgnored(), resolveSourceTraits(), argVal(), buildInsertWrapperLines(), computeInsertLine() (+30 more)
 
 ### Community 103 - "Transactions::Operations::Loans::CreateLoanPayment"
-Cohesion: 0.09
-Nodes (9): Transactions, Transactions::Operations, Transactions::Operations::Loans, Transactions::Operations::Loans::CreateLoanPayment, Transactions::Operations::Loans::CreateLoanPayment::Contract, Transactions, Transactions::Operations, Transactions::Operations::PrepareCurrencyConversion (+1 more)
+Cohesion: 0.10
+Nodes (9): Transactions, Transactions::Operations, Transactions::Operations::Loans, Transactions::Operations::Loans::CreateLoanPayment, Transactions::Operations::Loans::CreateLoanPayment::Contract, Transactions, Transactions::Operations, Transactions::Operations::Loans (+1 more)
 
 ### Community 104 - "compilerOptions"
 Cohesion: 0.10
@@ -1249,12 +1270,12 @@ Cohesion: 0.09
 Nodes (49): addOpToManualApplyChunk(), APPLY_EVENT_HARD_TIMEOUT_MS, APPLY_EVENT_SOFT_DEADLINE_MS, buildManualApplyAgentAction(), clearManualApplyTransaction(), collectManualApplyFiles(), compactManualApplyBatch(), compactManualApplyCandidates() (+41 more)
 
 ### Community 107 - "app_settings/page.tsx"
-Cohesion: 0.05
-Nodes (56): AppSettingsPage(), SettingsCard, settingsMenuCardClassName, SettingsSection, AchievementDetailSheetProps, BadgeImage(), BadgeImageProps, ProfileLevelBar() (+48 more)
+Cohesion: 0.04
+Nodes (77): AuthCallbackFallback(), AuthCallbackPage(), LoginPage(), AppSettingsPage(), SettingsCard, settingsMenuCardClassName, SettingsSection, SignupPage() (+69 more)
 
 ### Community 108 - "Transactions::Operations::CreateTransaction"
-Cohesion: 0.09
-Nodes (8): Transactions, Transactions::Operations, Transactions::Operations::CreateTransaction, Transactions, Transactions::Operations, Transactions::Operations::Schedules, Transactions::Operations::Schedules::CreateSchedule, Transactions::Operations::Schedules::CreateSchedule::Contract
+Cohesion: 0.10
+Nodes (7): Transactions, Transactions::Operations, Transactions::Operations::Concerns, Transactions::Operations::Concerns::SyncsTransactionTags, Transactions, Transactions::Operations, Transactions::Operations::CreateTransaction
 
 ### Community 109 - "devDependencies"
 Cohesion: 0.08
@@ -1293,20 +1314,20 @@ Cohesion: 0.23
 Nodes (15): addMonthsUtc(), applyInstallmentThisOnlyTotalDeltaCents(), computeInstallmentCommitmentTotalCents(), computeInstallmentPlanRevision(), formatDate(), INSTALLMENT_REVISION_ANCHORS, installmentFrozenOccurrenceDates(), installmentOccurrenceDates() (+7 more)
 
 ### Community 118 - "Ai::Operations::Usages::CreateUsage"
-Cohesion: 0.06
-Nodes (19): Api, Api::V1, Api::V1::Ai, Api::V1::Ai::RagController, Ai, Ai::Operations, Ai::Operations::Conversations, Ai::Operations::Conversations::CreateConversation (+11 more)
+Cohesion: 0.05
+Nodes (21): Api, Api::V1, Api::V1::Ai, Api::V1::Ai::RagController, Finance, Finance::ProGate, Ai, Ai::Operations (+13 more)
 
-### Community 119 - "Transactions::Operations::ResolveCategoryAssignment"
+### Community 119 - "Transactions::Queries::AccountActivityTotalsByType"
 Cohesion: 0.06
-Nodes (17): Transactions, Transactions::Operations, Transactions::Operations::ResolveCategoryAssignment, Transactions::Operations::ResolveCategoryAssignment::Contract, Transactions, Transactions::Queries, Transactions::Queries::AccountActivityCategoryFilter, Transactions (+9 more)
+Nodes (19): Transactions, Transactions::Queries, Transactions::Queries::AccountActivityCategoryFilter, Transactions, Transactions::Queries, Transactions::Queries::AccountActivityTotalsByType, Transactions, Transactions::Queries (+11 more)
 
 ### Community 120 - "account-balance-chart.tsx"
 Cohesion: 0.19
 Nodes (23): AccountBalanceChart(), AccountBalanceChartProps, aggregateBalancePointsToDaily(), balanceChartYDomain(), buildBalanceChartSeries(), buildFlatChartLine(), chartRangeTimestamps(), dayMidpointChartX() (+15 more)
 
-### Community 121 - "apply-loan-change.ts"
-Cohesion: 0.05
-Nodes (73): After bootstrap: stay consistent, Client, F.2 Frontend (fintr-fe), Integrity guarantees (how we assure correctness), Module responsibilities, Server, appliedSeqsKey(), AppliedSeqsMeta (+65 more)
+### Community 121 - "useTransactionsRealtime.ts"
+Cohesion: 0.04
+Nodes (88): After bootstrap: stay consistent, Client, F.2 Frontend (fintr-fe), Integrity guarantees (how we assure correctness), Module responsibilities, Server, asNumber(), asString() (+80 more)
 
 ### Community 122 - "applyEditing"
 Cohesion: 0.07
@@ -1325,8 +1346,8 @@ Cohesion: 0.11
 Nodes (44): bumpCursorDenial(), cursorBlockMessage(), detectProposedHtml(), escapeRegExp(), findingSignature(), firstMatch(), firstString(), hasFragmentEditContent() (+36 more)
 
 ### Community 126 - "Transactions::Queries::FilteredCombined"
-Cohesion: 0.05
-Nodes (21): Transactions, Transactions::Queries, Transactions::Queries::CombinedAccountJoinFilter, Transactions, Transactions::Queries, Transactions::Queries::CombinedCategoryFilter, Transactions, Transactions::Queries (+13 more)
+Cohesion: 0.04
+Nodes (26): Transactions, Transactions::Queries, Transactions::Queries::BaseQuery, Transactions, Transactions::Queries, Transactions::Queries::CombinedAccountJoinFilter, Transactions, Transactions::Queries (+18 more)
 
 ### Community 127 - "Transactions::Operations::Transfers::UpdateTransfer"
 Cohesion: 0.06
@@ -1336,16 +1357,16 @@ Nodes (14): MonthlyFinancialSummaries, MonthlyFinancialSummaries::Operations, Mo
 Cohesion: 0.13
 Nodes (35): activateTourTargetOnce(), clamp(), isFixedMobileTourStep(), isTourTabStep(), isTourTargetReady(), isTourTargetVisible(), MOBILE_FIXED_TOUR_STEP_IDS, planAdvanceToTabStep() (+27 more)
 
-### Community 129 - "new-budget-dialog.tsx"
-Cohesion: 0.07
-Nodes (51): BudgetAllocationSummary(), BudgetAllocationSummaryProps, EditBudgetDialog(), categoryPickerValueForBudget(), EditBudgetForm(), onSubmit(), EditBudgetFormProps, formSchema (+43 more)
+### Community 129 - "edit-budget-form.tsx"
+Cohesion: 0.14
+Nodes (24): EditBudgetDialog(), categoryPickerValueForBudget(), EditBudgetForm(), onSubmit(), EditBudgetFormProps, formSchema, mockCreateBudgetMutation, mockUpdateBudgetMutation (+16 more)
 
 ### Community 130 - "live.mjs"
 Cohesion: 0.14
 Nodes (24): parseCliOptions(), resolveTargetSelection(), parseTargetOptions(), parseTargetPath(), TargetArgError, __dirname, ensureServerRunning(), globToRegex() (+16 more)
 
 ### Community 131 - "Transactions::Account"
-Cohesion: 0.05
+Cohesion: 0.06
 Nodes (17): Transactions, Transactions::Account, Imports, Imports::Operations, Imports::Operations::Accounts, Imports::Operations::Accounts::FindOrCreateImportAccount, Imports::Operations::Accounts::FindOrCreateImportAccount::Contract, Transactions (+9 more)
 
 ### Community 132 - "Auth::Operations::RegisterUser"
@@ -1353,28 +1374,28 @@ Cohesion: 0.07
 Nodes (15): Auth, Auth::Operations, Auth::Operations::AuthenticateUser, Auth, Auth::Operations, Auth::Operations::RefreshToken, Auth, Auth::Operations (+7 more)
 
 ### Community 133 - "UserActivity"
-Cohesion: 0.06
-Nodes (13): UserActivityCleanupJob, UserActivityTrackingJob, Ai, Ai::Usage, UserActivity, Admin, Admin::Operations, Admin::Operations::CreateUserActivityAnalytics (+5 more)
+Cohesion: 0.07
+Nodes (12): UserActivityCleanupJob, Ai, Ai::Usage, UserActivity, Admin, Admin::Operations, Admin::Operations::CreateUserActivityAnalytics, Admin::Operations::CreateUserActivityAnalytics::Contract (+4 more)
 
 ### Community 134 - "Auth::User"
 Cohesion: 0.07
-Nodes (11): Auth, Auth::User, Finance, Finance::Operations, Finance::Operations::ProGrants, Finance::Operations::ProGrants::GrantYear, Finance::Operations::ProGrants::GrantYear::Contract, Spaces (+3 more)
+Nodes (12): UserActivityTrackingJob, Auth, Auth::User, Finance, Finance::Operations, Finance::Operations::ProGrants, Finance::Operations::ProGrants::GrantYear, Finance::Operations::ProGrants::GrantYear::Contract (+4 more)
 
 ### Community 135 - "ApplicationRecord"
-Cohesion: 0.05
-Nodes (16): ApplicationRecord, Auth, Auth::Role, Transactions, Transactions::AccountVersion, Transactions, Transactions::Combined, Transactions (+8 more)
+Cohesion: 0.08
+Nodes (12): ApplicationRecord, Transactions, Transactions::AccountVersion, Transactions, Transactions::LoanPaymentVersion, Transactions, Transactions::LoanVersion, Transactions (+4 more)
 
 ### Community 136 - "config.cjs"
-Cohesion: 0.10
-Nodes (28): cmdConfigEnsureSection(), cmdConfigGet(), cmdConfigPath(), cmdConfigSet(), cmdConfigSetModelProfile(), CONFIG_KEY_SUGGESTIONS, fs, getCmdConfigSetModelProfileResultMessage() (+20 more)
+Cohesion: 0.11
+Nodes (28): buildNewProjectConfig(), cmdConfigEnsureSection(), cmdConfigGet(), cmdConfigSet(), cmdConfigSetModelProfile(), CONFIG_KEY_SUGGESTIONS, ensureConfigFile(), fs (+20 more)
 
 ### Community 138 - "Spaces::Operations::RemoveUser"
 Cohesion: 0.11
 Nodes (8): Api, Api::V1, Api::V1::Auth, Api::V1::Auth::PrivateController, Spaces, Spaces::Operations, Spaces::Operations::RemoveUser, Spaces::Operations::RemoveUser::Contract
 
-### Community 139 - ".create"
-Cohesion: 0.15
-Nodes (7): Api, Api::V1, Api::V1::Entities, Api::V1::Entities::IdentifiersController, Entities, Entities::Serializers, Entities::Serializers::MerchantAliasSerializer
+### Community 139 - "bootstrap-v2.ts"
+Cohesion: 0.06
+Nodes (81): useDashboardData(), UseDashboardDataOptions, filterInsightsTransactions(), insightsRangeBucketsHaveSignal(), dayKey(), filterTransactionsToRange(), InsightsBucketSources, InsightsLocalSources (+73 more)
 
 ### Community 141 - "Transactions::Operations::Accounts::DeleteAccount"
 Cohesion: 0.22
@@ -1404,9 +1425,9 @@ Nodes (24): addParentBudgetRowToPage(), BudgetLocation, budgetsCacheWrite, budge
 Cohesion: 0.11
 Nodes (19): dependencies, expo, expo-constants, expo-font, expo-linking, expo-router, expo-splash-screen, expo-sqlite (+11 more)
 
-### Community 148 - "dashboard-api-mock.ts"
-Cohesion: 0.22
-Nodes (10): mockApiCalls(), setupAuth(), auth0LocalStorageKeySuffix(), readAuth0DomainFromEnvFiles(), setupFrontendAuth(), DashboardMockOverrides, routeDashboardApi(), OnboardingStepMock (+2 more)
+### Community 148 - "buildDashboardApiJson"
+Cohesion: 0.10
+Nodes (20): MOCK_USER, mockApiCalls(), setupAuth(), MOCK_USER, mockExpenseBreakdown, mockInsightsWithExpenseBreakdown(), setupAuth(), buildDashboardApiJson() (+12 more)
 
 ### Community 149 - "json"
 Cohesion: 0.18
@@ -1414,15 +1435,15 @@ Nodes (6): main(), main(), main(), _call_claude(), improve_description(), main()
 
 ### Community 150 - "cn"
 Cohesion: 0.02
-Nodes (150): AdminLayout(), AdminLayoutProps, AddAccountSheet(), AddAccountSheetProps, CategoryActionsMenu(), CategoryActionsMenuProps, CategoryMenuItem, CategoryManageSubcategoriesSheet() (+142 more)
+Nodes (189): AdminLayout(), AdminLayoutProps, AccountTransactions(), AccountTransactionsProps, CustomTooltip(), TransactionSection(), AddAccountSheet(), AddAccountSheetProps (+181 more)
 
 ### Community 151 - "capacitor-keyboard-inset.ts"
-Cohesion: 0.24
-Nodes (9): KeyboardState, useKeyboardDetector(), useMobileModalViewportHeight(), getCapacitorKeyboardInsetPx(), insetListeners, notifyInsetListeners(), setKeyboardInsetPx(), subscribeCapacitorKeyboardInset() (+1 more)
+Cohesion: 0.12
+Nodes (20): CapacitorLoader(), KeyboardState, useKeyboardDetector(), useMobileModalViewportHeight(), getCapacitorKeyboardInsetPx(), initCapacitorKeyboardInsetBridge(), insetListeners, notifyInsetListeners() (+12 more)
 
-### Community 152 - "ref_vitest"
+### Community 152 - "local-db/index.ts"
 Cohesion: 0.03
-Nodes (122): offlineSyncReadyAtom, { mockExpenseCategoryOptions, mockIncomeCategoryOptions }, fetchEntityDetail, fetchLoansPage, { mockUseAuthApi }, { fetchTransactionCategories, createTransactionCategory }, AccountNameResolver, buildAccountNameResolvers() (+114 more)
+Nodes (132): getInitialOfflineReimportRequired(), getInitialOfflineSyncReady(), offlineReimportRequiredAtom, getPersistedSpaceCode(), useHydrateOfflineSyncReady(), accountCacheKey(), clearSpaceAccounts(), getAccountsSyncedAt() (+124 more)
 
 ### Community 153 - "HEART Framework"
 Cohesion: 0.06
@@ -1468,9 +1489,9 @@ Nodes (10): Transactions, Transactions::Operations, Transactions::Operations::Ac
 Cohesion: 0.20
 Nodes (5): Ai, Ai::Operations, Ai::Operations::Receipts, Ai::Operations::Receipts::ProcessReceipt, Ai::Operations::Receipts::ProcessReceipt::Contract
 
-### Community 165 - "@playwright/test"
-Cohesion: 0.15
-Nodes (16): buildTestIdToken(), applyAndroidThreeButtonNavClasses(), openAddTransactionCalculator(), buildTestJwt(), emptyListResponse, mockCommonDashboardApi(), loginTokenPayload(), TIMING_PROJECTS (+8 more)
+### Community 165 - "setAuthStorageForE2e"
+Cohesion: 0.13
+Nodes (20): buildTestIdToken(), applyAndroidThreeButtonNavClasses(), openAddTransactionCalculator(), openExpenseForm(), buildTestJwt(), emptyListResponse, mockCommonDashboardApi(), setAuthStorageForE2e() (+12 more)
 
 ### Community 166 - "scripts"
 Cohesion: 0.07
@@ -1493,8 +1514,8 @@ Cohesion: 0.28
 Nodes (13): astro, detectAstroProject(), fileExists(), findConfigFile(), firstExistingFile(), hasAnyDependency(), literalConfigFiles(), readPackageDeps() (+5 more)
 
 ### Community 171 - "Transactions::Operations::Loans::UpdateLoanPayment"
-Cohesion: 0.10
-Nodes (9): Transactions, Transactions::Operations, Transactions::Operations::Loans, Transactions::Operations::Loans::PersistLoanPaymentCurrencyConversion, Transactions, Transactions::Operations, Transactions::Operations::Loans, Transactions::Operations::Loans::UpdateLoanPayment (+1 more)
+Cohesion: 0.09
+Nodes (9): Transactions, Transactions::Operations, Transactions::Operations::Loans, Transactions::Operations::Loans::UpdateLoanPayment, Transactions::Operations::Loans::UpdateLoanPayment::Contract, Transactions, Transactions::Operations, Transactions::Operations::PrepareCurrencyConversion (+1 more)
 
 ### Community 172 - "scanCssTextForPulsingDot"
 Cohesion: 0.13
@@ -1505,8 +1526,8 @@ Cohesion: 0.16
 Nodes (21): capPercentShares(), displayedShare(), displayShareNumber(), draftShare(), ExpenseCostShareFields(), ExpenseCostShareFieldsProps, ExpenseCostShareValue, MODE_LABELS (+13 more)
 
 ### Community 174 - "profile-output.cjs"
-Cohesion: 0.09
-Nodes (34): safeReadFile(), buildSection(), CLAUDE_INSTRUCTIONS, CLAUDE_MD_FALLBACKS, CLAUDE_MD_PROFILE_PLACEHOLDER, CLAUDE_MD_WORKFLOW_ENFORCEMENT, cmdGenerateClaudeMd(), buildSectionContent() (+26 more)
+Cohesion: 0.12
+Nodes (29): safeReadFile(), buildSection(), CLAUDE_INSTRUCTIONS, CLAUDE_MD_FALLBACKS, CLAUDE_MD_PROFILE_PLACEHOLDER, CLAUDE_MD_WORKFLOW_ENFORCEMENT, cmdGenerateClaudeMd(), buildSectionContent() (+21 more)
 
 ### Community 175 - "server.cjs"
 Cohesion: 0.10
@@ -1520,9 +1541,9 @@ Nodes (70): coerceSlug(), listSnapshotsForSlug(), main(), nowFilenameStamp(), pa
 Cohesion: 0.16
 Nodes (26): analyzeSourceHint(), buildCandidatesForOp(), buildContextHintsByRef(), buildManualEditEvidence(), collectSearchFiles(), countOps(), decodeBasicHtml(), escapeRegExp() (+18 more)
 
-### Community 178 - "Imports::Operations::CreateImport"
-Cohesion: 0.15
-Nodes (6): Imports, Imports::ProcessImportJob, Imports, Imports::Operations, Imports::Operations::CreateImport, Imports::Operations::CreateImport::Contract
+### Community 178 - "removeOutboxRecord"
+Cohesion: 0.08
+Nodes (52): OUTBOX_COMMAND_CATEGORY_CREATE, removeOutboxRecord(), isNetworkLikeMutationError(), readBrowserOnline(), applyCategoryCreated(), applyCategoryDeleted(), applyCategoryUpdated(), asString() (+44 more)
 
 ### Community 179 - "create-monthly-budget.ts"
 Cohesion: 0.19
@@ -1537,28 +1558,28 @@ Cohesion: 0.13
 Nodes (7): MonthlyFinancialSummary, MonthlyFinancialSummaries, MonthlyFinancialSummaries::Queries, MonthlyFinancialSummaries::Queries::AggregateTotalsInSpaceForRange, MonthlyFinancialSummaries, MonthlyFinancialSummaries::Queries, MonthlyFinancialSummaries::Queries::TotalsForMonth
 
 ### Community 182 - "Dashboards::Operations::ShowDashboardData"
-Cohesion: 0.07
-Nodes (15): Dashboards, Dashboards::Operations, Dashboards::Operations::ShowDashboardData, Dashboards::Operations::ShowDashboardData::Contract, MonthlyFinancialSummaries, MonthlyFinancialSummaries::Queries, MonthlyFinancialSummaries::Queries::CurrentMonthSummary, MonthlyFinancialSummaries::Queries::CurrentMonthSummary::Contract (+7 more)
+Cohesion: 0.09
+Nodes (11): Dashboards, Dashboards::Operations, Dashboards::Operations::ShowDashboardData, Dashboards::Operations::ShowDashboardData::Contract, MonthlyFinancialSummaries, MonthlyFinancialSummaries::Queries, MonthlyFinancialSummaries::Queries::CurrentMonthSummary, MonthlyFinancialSummaries::Queries::CurrentMonthSummary::Contract (+3 more)
 
-### Community 183 - "Api::V1::Spaces::UsersController"
-Cohesion: 0.14
-Nodes (7): Api, Api::V1, Api::V1::Spaces, Api::V1::Spaces::UsersController, Spaces, Spaces::Serializers, Spaces::Serializers::SpaceUserSerializer
+### Community 183 - "Transactions::Operations::DeleteAllInSeriesTransactions"
+Cohesion: 0.12
+Nodes (8): Transactions, Transactions::Operations, Transactions::Operations::DeleteAllInSeriesTransactions, Transactions::Operations::DeleteAllInSeriesTransactions::Contract, Transactions, Transactions::Operations, Transactions::Operations::UpdateRepeatTransactions, Transactions::Operations::UpdateRepeatTransactions::Contract
 
 ### Community 184 - "frameworks/index.mjs"
 Cohesion: 0.17
 Nodes (11): COMMENT_SYNTAXES, FRAMEWORKS, INJECT_KINDS, PATCH_UNDOERS, PREVIEW_MODES, SOURCE_TRAIT_DEFAULTS, STYLE_MODES, TAG_PATCH_KIND (+3 more)
 
 ### Community 185 - "Transactions::Operations::Accounts::ResolveSignedBalanceEffect"
-Cohesion: 0.05
-Nodes (19): ExchangeRates, ExchangeRates::Operations, ExchangeRates::Operations::ConvertSignedAmount, ExchangeRates::Operations::ConvertSignedAmount::Contract, Transactions, Transactions::Operations, Transactions::Operations::Accounts, Transactions::Operations::Accounts::RecalculateAccountBalance (+11 more)
+Cohesion: 0.08
+Nodes (14): ExchangeRates, ExchangeRates::Operations, ExchangeRates::Operations::ConvertSignedAmount, ExchangeRates::Operations::ConvertSignedAmount::Contract, Transactions, Transactions::Operations, Transactions::Operations::Accounts, Transactions::Operations::Accounts::ResolveAccountActivitySignedBalanceEffect (+6 more)
 
 ### Community 186 - "initGlobalBar"
 Cohesion: 0.10
 Nodes (31): agentHasWorkInFlight(), agentStatusText(), barPaletteForTheme(), brandMarkSvg(), buildParamsPanel(), detectPageTheme(), ensureAgentPollTooltip(), fetchAgentPollingStatus() (+23 more)
 
-### Community 187 - "Api::V1::Admin::Finance::ProGrantsController"
-Cohesion: 0.14
-Nodes (8): Api, Api::V1, Api::V1::Admin, Api::V1::Admin::Finance, Api::V1::Admin::Finance::ProGrantsController, Admin, Admin::Serializers, Admin::Serializers::ProGrantSerializer
+### Community 187 - "ExchangeRates::ApiExchangeRate"
+Cohesion: 0.15
+Nodes (4): ExchangeRates, ExchangeRates::ApiExchangeRate, ExchangeRates, ExchangeRates::RateLookupCache
 
 ### Community 189 - "Finance::Operations::PaymentSessions::Webhooks::HandlePaymentSessionSucceeded"
 Cohesion: 0.11
@@ -1568,9 +1589,9 @@ Nodes (8): Finance, Finance::Payment, Finance, Finance::Operations, Finance::Ope
 Cohesion: 0.14
 Nodes (7): Finance, Finance::ReconcileSubscriptionCycleCountsJob, Finance, Finance::UpdateSubscriptionCycleCountJob, Finance, Finance::Queries, Finance::Queries::SubscriptionsNeedingCycleCountUpdate
 
-### Community 191 - "Api::V1::Crm::TicketsController"
-Cohesion: 0.14
-Nodes (7): Api, Api::V1, Api::V1::Crm, Api::V1::Crm::TicketsController, Crm, Crm::Serializers, Crm::Serializers::TicketDetailSerializer
+### Community 191 - "Crm::Operations::CreateTicket"
+Cohesion: 0.08
+Nodes (11): Api, Api::V1, Api::V1::Crm, Api::V1::Crm::TicketsController, Crm, Crm::Operations, Crm::Operations::CreateTicket, Crm::Operations::CreateTicket::Contract (+3 more)
 
 ### Community 192 - "Entities::Operations::UpsertMerchantAlias"
 Cohesion: 0.10
@@ -1580,13 +1601,13 @@ Nodes (10): Entities, Entities::MerchantAlias, Entities, Entities::Operations, E
 Cohesion: 0.13
 Nodes (5): Finance, Finance::Operations, Finance::Operations::Subscriptions, Finance::Operations::Subscriptions::UpdateSubscription, Finance::Operations::Subscriptions::UpdateSubscription::Contract
 
-### Community 194 - "Insights::Operations::CreateHealthScores"
-Cohesion: 0.16
+### Community 194 - ".format_percentage"
+Cohesion: 0.17
 Nodes (4): Insights, Insights::Operations, Insights::Operations::CreateHealthScores, Insights::Operations::CreateHealthScores::Contract
 
 ### Community 195 - "Integrations::Marketing::Brevo::Client"
-Cohesion: 0.13
-Nodes (8): Integrations, Integrations::Marketing, Integrations::Marketing::Brevo, Integrations::Marketing::Brevo::Client, Integrations, Integrations::Marketing, Integrations::Marketing::Brevo, Integrations::Marketing::Brevo::ContactNameExtractor
+Cohesion: 0.25
+Nodes (4): Integrations, Integrations::Marketing, Integrations::Marketing::Brevo, Integrations::Marketing::Brevo::Client
 
 ### Community 196 - "Mobile layout tests"
 Cohesion: 0.08
@@ -1597,7 +1618,7 @@ Cohesion: 0.08
 Nodes (25): 1. Metric selection: HEART framework, 2. Goal-Signal-Metric mapping, 3. A/B test design, 4. Funnel analysis, 5. Qualitative and quantitative triangulation, 6. Ethical measurement, A/B test plan template, Core capabilities (+17 more)
 
 ### Community 198 - "intel.cjs"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (19): crypto, disabledResponse(), ensureIntelDir(), fs, hashFile(), INTEL_FILES, intelDiff(), intelFilePath() (+11 more)
 
 ### Community 199 - "handleManualEditActivity"
@@ -1625,8 +1646,8 @@ Cohesion: 0.09
 Nodes (23): 10. Journey state management, 1. End-to-end flow mapping, 2. User context & variation handling, 3. Task analysis & flow optimization, 4. Flow optimization patterns, 5. Copy specifications, 6. Interaction & animation specifications, 7. Device-aware design (+15 more)
 
 ### Community 205 - "learnings.cjs"
-Cohesion: 0.15
-Nodes (23): cmdLearningsCopy(), cmdLearningsDelete(), cmdLearningsList(), cmdLearningsPrune(), cmdLearningsQuery(), contentHash(), crypto, DEFAULT_STORE_DIR (+15 more)
+Cohesion: 0.17
+Nodes (18): contentHash(), crypto, DEFAULT_STORE_DIR, ensureStoreDir(), fs, generateId(), getStoreDir(), learningsCopyFromProject() (+10 more)
 
 ### Community 206 - "checkHeadingRhythmDOM"
 Cohesion: 0.50
@@ -1656,9 +1677,9 @@ Nodes (4): Finance, Finance::RenewFreeSubscriptionCyclesJob, Finance, Finance::B
 Cohesion: 0.12
 Nodes (6): Api, Api::V1, Api::V1::OnboardingsController, Onboardings, Onboardings::Operations, Onboardings::Operations::DelegateStep
 
-### Community 214 - "setAuthStorageForE2e"
-Cohesion: 0.08
-Nodes (30): MOCK_USER, mockApiCalls(), setupAuth(), MOCK_USER, mockExpenseBreakdown, mockInsightsWithExpenseBreakdown(), setupAuth(), openExpenseForm() (+22 more)
+### Community 214 - "primeWeeklyFeedbackDismissed"
+Cohesion: 0.11
+Nodes (17): emptyListResponse, minimalBootstrapPayload(), MOCK_MERCHANT, mockOfflineNavigationApi(), OFFLINE_NAV_MOCK_MERCHANT_NAME, primeOfflineSyncComplete(), primeOfflineSyncReady(), primeWeeklyFeedbackDismissed() (+9 more)
 
 ### Community 215 - "Mobile Build Scripts"
 Cohesion: 0.08
@@ -1680,9 +1701,9 @@ Nodes (23): Building a Terminology Glossary, Confirmation Messages, Content Mode
 Cohesion: 0.18
 Nodes (22): buildContextMd(), buildPlanMd(), buildPlanningArtifacts(), buildPreview(), buildRoadmapMd(), buildStateMd(), buildSummaryMd(), cmdFromGsd2() (+14 more)
 
-### Community 220 - "Ai::Operations::Conversations::DeleteConversation"
+### Community 220 - "Transactions::Operations::Accounts::RecalculateAccountBalance"
 Cohesion: 0.19
-Nodes (5): Ai, Ai::Operations, Ai::Operations::Conversations, Ai::Operations::Conversations::DeleteConversation, Ai::Operations::Conversations::DeleteConversation::Contract
+Nodes (5): Transactions, Transactions::Operations, Transactions::Operations::Accounts, Transactions::Operations::Accounts::RecalculateAccountBalance, Transactions::Operations::Accounts::RecalculateAccountBalance::Contract
 
 ### Community 221 - "Transactions::Queries::Accounts::DashboardAccounts"
 Cohesion: 0.13
@@ -1693,16 +1714,16 @@ Cohesion: 0.24
 Nodes (4): Entities, Entities::Queries, Entities::Queries::AllEntities, Entities::Queries::AllEntities::Contract
 
 ### Community 223 - "Insights::Operations::BuildCustomerProfiles"
-Cohesion: 0.14
-Nodes (6): Insights, Insights::MonthlyDebtPayments, Insights, Insights::Operations, Insights::Operations::BuildCustomerProfiles, Insights::Operations::BuildCustomerProfiles::Contract
+Cohesion: 0.19
+Nodes (4): Insights, Insights::Operations, Insights::Operations::BuildCustomerProfiles, Insights::Operations::BuildCustomerProfiles::Contract
 
 ### Community 224 - ".call"
 Cohesion: 0.09
-Nodes (10): Transactions, Transactions::Queries, Transactions::Queries::FilteredTransactions, Transactions::Queries::FilteredTransactions::Contract, Transactions, Transactions::Queries, Transactions::Queries::PaymentReferenceSearch, Transactions (+2 more)
+Nodes (9): Transactions, Transactions::Queries, Transactions::Queries::FilteredTransactions, Transactions, Transactions::Queries, Transactions::Queries::PaymentReferenceSearch, Transactions, Transactions::Queries (+1 more)
 
-### Community 225 - "useAiChat.ts"
-Cohesion: 0.14
-Nodes (18): useInfiniteMessages(), ChatSession, ChatStatus, startChatQuery(), fetchMessagesPage(), ChartData, ChatMessage, ChatParams (+10 more)
+### Community 225 - "aiChatTypes.ts"
+Cohesion: 0.20
+Nodes (8): ChatSession, ChatStatus, ChartData, ChatMessage, ChatParams, ChatState, MessageSegment, StreamingEvent
 
 ### Community 227 - "Brag Plan: Fintr"
 Cohesion: 0.11
@@ -1724,9 +1745,9 @@ Nodes (21): Applied Mental Model Theory, Card Sort and Tree Test Methodology, Da
 Cohesion: 0.09
 Nodes (22): 1. Design brief synthesis, 1. Problem Validation — Is this truly a problem people have?, 2. Audience Definition — Who exactly has this problem?, 2. Research synthesis & evidence grounding, 3. Opportunity sizing & hypothesis definition, 3. Solution Fit — Is this the right solution?, 4. Customer journey mapping & context building, 4. Feature Validation — Is the feature set right? (+14 more)
 
-### Community 232 - "docs.cjs"
-Cohesion: 0.22
-Nodes (13): checkAgentsInstalled(), getAgentsDir(), cmdDocsInit(), detectDocTooling(), detectMonorepoWorkspaces(), detectProjectType(), fs, hasGsdMarker() (+5 more)
+### Community 232 - "init.cjs"
+Cohesion: 0.10
+Nodes (56): checkAgentsInstalled(), generateSlugInternal(), getAgentsDir(), getMilestoneInfo(), getMilestonePhaseFilter(), isDirInMilestone(), getRoadmapPhaseInternal(), loadConfig() (+48 more)
 
 ### Community 233 - "sveltekit-adapter.mjs"
 Cohesion: 0.18
@@ -1756,9 +1777,9 @@ Nodes (9): mockAssign, mockPush, mockReplace, mockUseAuth, getAuthSessionStorage
 Cohesion: 0.15
 Nodes (19): ge(), ae(), Animation(), $d(), Da(), de(), fe(), ha() (+11 more)
 
-### Community 240 - "Insights::Operations::CreateSummaryStructure"
-Cohesion: 0.10
-Nodes (8): Insights, Insights::Operations, Insights::Operations::CreateExpenseBreakdown, Insights::Operations::CreateExpenseBreakdown::Contract, Insights, Insights::Operations, Insights::Operations::CreateSummaryStructure, Insights::Operations::CreateSummaryStructure::Contract
+### Community 240 - "Insights::Operations::CreateExpenseBreakdown"
+Cohesion: 0.11
+Nodes (8): Insights, Insights::Operations, Insights::Operations::CreateExpenseBreakdown, Insights::Operations::CreateExpenseBreakdown::Contract, Insights, Insights::Operations, Insights::Operations::CreateWeeklySpending, Insights::Operations::CreateWeeklySpending::Contract
 
 ### Community 241 - "The Philosopher — Sit With the Problem"
 Cohesion: 0.10
@@ -1824,17 +1845,17 @@ Nodes (8): Api, Api::V1, Api::V1::Admin, Api::V1::Admin::UsersController, Admin,
 Cohesion: 0.14
 Nodes (6): Ai, Ai::Rag, Ai::Rag::QueryBuilder, Ai, Ai::Rag, Ai::Rag::TopicFilter
 
-### Community 258 - "Finance::Operations::Subscriptions::CreateSubscription"
-Cohesion: 0.16
-Nodes (5): Finance, Finance::Operations, Finance::Operations::Subscriptions, Finance::Operations::Subscriptions::CreateSubscription, Finance::Operations::Subscriptions::CreateSubscription::Contract
+### Community 258 - "Finance::SpaceSubscription"
+Cohesion: 0.09
+Nodes (7): Finance, Finance::SpaceSubscription, Finance, Finance::Operations, Finance::Operations::Subscriptions, Finance::Operations::Subscriptions::CreateSubscription, Finance::Operations::Subscriptions::CreateSubscription::Contract
 
 ### Community 259 - "Finance::Operations::Subscriptions::Webhooks::HandleCycleSucceeded"
 Cohesion: 0.15
 Nodes (6): Finance, Finance::Operations, Finance::Operations::Subscriptions, Finance::Operations::Subscriptions::Webhooks, Finance::Operations::Subscriptions::Webhooks::HandleCycleSucceeded, Finance::Operations::Subscriptions::Webhooks::HandleCycleSucceeded::Contract
 
 ### Community 260 - "Sync::Operations::PullChanges"
-Cohesion: 0.06
-Nodes (16): Sync, Sync::TrimChangeLogJob, Sync, Sync::ChangeLogEntry, Sync, Sync::Operations, Sync::Operations::AllocateSpaceSeq, Sync::Operations::AllocateSpaceSeq::Contract (+8 more)
+Cohesion: 0.14
+Nodes (8): Sync, Sync::TrimChangeLogJob, Sync, Sync::ChangeLogEntry, Sync, Sync::Operations, Sync::Operations::PullChanges, Sync::Operations::PullChanges::Contract
 
 ### Community 261 - "Service Design"
 Cohesion: 0.10
@@ -1869,8 +1890,8 @@ Cohesion: 0.26
 Nodes (4): Imports, Imports::Operations, Imports::Operations::BulkImportTransactions, Imports::Operations::BulkImportTransactions::Contract
 
 ### Community 270 - "weekly-feedback.ts"
-Cohesion: 0.28
-Nodes (13): WeeklyFeedbackPrompt(), WeeklyFeedbackPromptProps, FEEDBACK_AREA_IDS, FeedbackAreaId, getCurrentIsoWeekKey(), getThisIsoWeekWednesdayStart(), isOnOrAfterThisIsoWeekWednesday(), isWeeklyFeedbackTestMode() (+5 more)
+Cohesion: 0.17
+Nodes (18): mockApiCalls(), setupAuth(), auth0LocalStorageKeySuffix(), readAuth0DomainFromEnvFiles(), setupFrontendAuth(), WeeklyFeedbackPrompt(), WeeklyFeedbackPromptProps, FEEDBACK_AREA_IDS (+10 more)
 
 ### Community 271 - "Offline mode data manifest"
 Cohesion: 0.19
@@ -1897,8 +1918,8 @@ Cohesion: 0.20
 Nodes (3): TransactionEditingChannel, TransactionEditing, TransactionEditing::PresenceRegistry
 
 ### Community 277 - "Admin::Queries::UserActivityDrilldownQuery"
-Cohesion: 0.10
-Nodes (8): Admin, Admin::Operations, Admin::Operations::BuildUserActivityDrilldown, Admin::Operations::BuildUserActivityDrilldown::Contract, Admin, Admin::Queries, Admin::Queries::UserActivityDrilldownQuery, Admin::Queries::UserActivityDrilldownQuery::Contract
+Cohesion: 0.18
+Nodes (4): Admin, Admin::Queries, Admin::Queries::UserActivityDrilldownQuery, Admin::Queries::UserActivityDrilldownQuery::Contract
 
 ### Community 278 - "useVisualViewportRect.test.ts"
 Cohesion: 0.28
@@ -1908,17 +1929,17 @@ Nodes (3): readVisualViewportRect(), useVisualViewportRect(), VisualViewportRect
 Cohesion: 0.21
 Nodes (5): Finance, Finance::Operations, Finance::Operations::Subscriptions, Finance::Operations::Subscriptions::RemoveFreeSubscription, Finance::Operations::Subscriptions::RemoveFreeSubscription::Contract
 
-### Community 280 - "Achievements::Operations::UnlockAchievement"
-Cohesion: 0.17
-Nodes (6): Achievements, Achievements::UserAchievement, Achievements, Achievements::Operations, Achievements::Operations::UnlockAchievement, Achievements::Operations::UnlockAchievement::Contract
+### Community 280 - "Achievements::Operations::BackfillUser"
+Cohesion: 0.05
+Nodes (21): Achievements, Achievements::Achievement, Achievements, Achievements::Catalog, Achievements, Achievements::UserAchievement, Achievements, Achievements::UserGamificationStat (+13 more)
 
 ### Community 281 - "Onboardings::Operations::ShowCurrencyData"
 Cohesion: 0.23
 Nodes (4): Onboardings, Onboardings::Operations, Onboardings::Operations::ShowCurrencyData, Onboardings::Operations::ShowCurrencyData::Contract
 
 ### Community 282 - "ExchangeRates::Operations::FetchRate"
-Cohesion: 0.07
-Nodes (12): ExchangeRates, ExchangeRates::ApiExchangeRate, ExchangeRates, ExchangeRates::RateLookupCache, ExchangeRates, ExchangeRates::Operations, ExchangeRates::Operations::FetchRate, ExchangeRates::Operations::FetchRate::Contract (+4 more)
+Cohesion: 0.22
+Nodes (4): ExchangeRates, ExchangeRates::Operations, ExchangeRates::Operations::FetchRate, ExchangeRates::Operations::FetchRate::Contract
 
 ### Community 283 - "Finance::Operations::Revenuecat::SyncCustomer"
 Cohesion: 0.05
@@ -1985,12 +2006,12 @@ Cohesion: 0.24
 Nodes (3): Ai, Ai::Rag, Ai::Rag::TopicBreakdownBuilder
 
 ### Community 299 - "ExchangeRates::Operations::PersistApiRates"
-Cohesion: 0.14
-Nodes (6): ExchangeRates, ExchangeRates::PersistDailyApiRatesJob, ExchangeRates, ExchangeRates::Operations, ExchangeRates::Operations::PersistApiRates, ExchangeRates::Operations::PersistApiRates::Contract
+Cohesion: 0.24
+Nodes (4): ExchangeRates, ExchangeRates::Operations, ExchangeRates::Operations::PersistApiRates, ExchangeRates::Operations::PersistApiRates::Contract
 
 ### Community 300 - "Budgets::Operations::BuildMonthlyBudgetRows"
-Cohesion: 0.19
-Nodes (3): Budgets, Budgets::Operations, Budgets::Operations::BuildMonthlyBudgetRows
+Cohesion: 0.14
+Nodes (5): Budgets, Budgets::Operations, Budgets::Operations::BuildMonthlyBudgetRows, Insights, Insights::SpaceCurrencyAmount
 
 ### Community 301 - "Imports::Operations::ImportSingleRecord"
 Cohesion: 0.18
@@ -2000,13 +2021,13 @@ Nodes (5): Imports, Imports::Operations, Imports::Operations::ImportSingleRecord
 Cohesion: 0.19
 Nodes (4): Insights, Insights::Operations, Insights::Operations::ResolveContext, Insights::Operations::ResolveContext::Contract
 
-### Community 303 - "Transactions::Operations::DeleteThisTransaction"
-Cohesion: 0.05
-Nodes (16): Transactions, Transactions::Operations, Transactions::Operations::DeleteAllInSeriesTransactions, Transactions::Operations::DeleteAllInSeriesTransactions::Contract, Transactions, Transactions::Operations, Transactions::Operations::DeleteThisTransaction, Transactions::Operations::DeleteThisTransaction::Contract (+8 more)
+### Community 303 - "Transactions::Transaction"
+Cohesion: 0.04
+Nodes (19): HasPaymentReferences, Transactions, Transactions::Transaction, Transactions, Transactions::Operations, Transactions::Operations::CreateRepeatTransactions, Transactions::Operations::CreateRepeatTransactions::Contract, Transactions (+11 more)
 
 ### Community 304 - "ApplicationController"
-Cohesion: 0.04
-Nodes (23): Api, Api::V1, Api::V1::Admin, Api::V1::Admin::ProductPulseFeedbacksController, Api, Api::V1, Api::V1::CacheVersionController, Api (+15 more)
+Cohesion: 0.05
+Nodes (21): Api, Api::V1, Api::V1::ApiController, Api, Api::V1, Api::V1::CacheVersionController, Api, Api::V1 (+13 more)
 
 ### Community 305 - "Entities::Operations::GenerateEntityPhoto"
 Cohesion: 0.21
@@ -2029,32 +2050,32 @@ Cohesion: 0.08
 Nodes (24): backgroundColor, backgroundImage, foregroundImage, monochromeImage, adaptiveIcon, predictiveBackGestureEnabled, typedRoutes, expo (+16 more)
 
 ### Community 310 - "Insights Customer Profiles Design"
-Cohesion: 0.11
-Nodes (17): badgeImageForKey(), API / type shape, Architecture, Assets, Copy tone, Deduping, Goals, Insights Customer Profiles Design (+9 more)
+Cohesion: 0.13
+Nodes (14): API / type shape, Architecture, Copy tone, Deduping, Goals, Insights Customer Profiles Design, Non-goals, Offline parity (+6 more)
 
 ### Community 311 - "Loan payment schedule (standard installment loan)"
 Cohesion: 0.12
 Nodes (15): Code today vs this spec, Extra principal vs recast (why we keep PMT), Goal, Interest (daily simple interest, Actual/365), Loan payment schedule (standard installment loan), Original PMT and next suggested total, Out of scope, References (+7 more)
 
 ### Community 312 - "Crm::Ticket"
-Cohesion: 0.04
-Nodes (25): Api, Api::V1, Api::V1::Crm, Api::V1::Crm::Admin, Api::V1::Crm::Admin::TicketsController, Crm, Crm::Ticket, Crm (+17 more)
+Cohesion: 0.06
+Nodes (16): Api, Api::V1, Api::V1::Crm, Api::V1::Crm::Admin, Api::V1::Crm::Admin::TicketsController, Crm, Crm::Ticket, Crm (+8 more)
 
 ### Community 313 - "graphify.cjs"
 Cohesion: 0.18
 Nodes (20): applyBudget(), { atomicWriteFileSync, execGit }, buildAdjacencyMap(), checkGraphifyInstalled(), checkGraphifyVersion(), childProcess, countCommitsBetween(), disabledResponse() (+12 more)
 
-### Community 314 - "Insights::Operations::CreateWeeklySpending"
-Cohesion: 0.15
-Nodes (6): Insights, Insights::Operations, Insights::Operations::CreateWeeklySpending, Insights::Operations::CreateWeeklySpending::Contract, Insights, Insights::SpaceCurrencyAmount
+### Community 314 - "Spaces::Operations::TransferOwnership"
+Cohesion: 0.19
+Nodes (4): Spaces, Spaces::Operations, Spaces::Operations::TransferOwnership, Spaces::Operations::TransferOwnership::Contract
 
 ### Community 315 - "serve-question.mjs"
 Cohesion: 0.09
 Nodes (26): CHECK_REASON, checkLatestVersion(), cp, main(), buildGenerationPreflight(), compactError(), execFileAsync, insertTarget() (+18 more)
 
-### Community 316 - "Transactions::Queries::AccountActivityTotalsByType"
-Cohesion: 0.07
-Nodes (13): Transactions, Transactions::Queries, Transactions::Queries::AccountActivityTotalsByType, Transactions, Transactions::Queries, Transactions::Queries::BaseQuery, Transactions, Transactions::Queries (+5 more)
+### Community 316 - "Transactions"
+Cohesion: 0.50
+Nodes (3): Transactions, Transactions::Queries, Transactions::Queries::Transfers
 
 ### Community 317 - "Ai::Conversations::ConversationService"
 Cohesion: 0.31
@@ -2072,9 +2093,9 @@ Nodes (3): Ai, Ai::Providers, Ai::Providers::OpenrouterProvider
 Cohesion: 0.17
 Nodes (6): Ai, Ai::Rag, Ai::Rag::CategoryConsensusFilter, Ai, Ai::Rag, Ai::Rag::SemanticTransactionResolver
 
-### Community 321 - "Achievements::Operations::ShowProfile"
-Cohesion: 0.16
-Nodes (6): Achievements, Achievements::LevelTitles, Achievements, Achievements::Operations, Achievements::Operations::ShowProfile, Achievements::Operations::ShowProfile::Contract
+### Community 321 - "Achievements::Operations::ListUserAchievements"
+Cohesion: 0.10
+Nodes (10): Achievements, Achievements::LevelTitles, Achievements, Achievements::Operations, Achievements::Operations::ListUserAchievements, Achievements::Operations::ListUserAchievements::Contract, Achievements, Achievements::Operations (+2 more)
 
 ### Community 322 - "Finance::Operations::Subscriptions::CreateFreeSubscription"
 Cohesion: 0.18
@@ -2085,8 +2106,8 @@ Cohesion: 0.23
 Nodes (16): ExchangeRateLookup, normalizeCurrency(), preloadExchangeRatesForTransactions(), roundMoney(), toSpaceDecimal(), aggregateTotalsInSpaceForRange(), amountNumericForSpaceTotal(), buildTransactionTotalsContext() (+8 more)
 
 ### Community 324 - "Ai::Operations::Embeddings::GenerateEmbedding"
-Cohesion: 0.10
-Nodes (9): Ai, Ai::Operations, Ai::Operations::Embeddings, Ai::Operations::Embeddings::GenerateEmbedding, Ai::Operations::Embeddings::GenerateEmbedding::Contract, Ai, Ai::Operations, Ai::Operations::Embeddings (+1 more)
+Cohesion: 0.07
+Nodes (13): Ai, Ai::RagEmbedding, Ai, Ai::Operations, Ai::Operations::Embeddings, Ai::Operations::Embeddings::GenerateEmbedding, Ai::Operations::Embeddings::GenerateEmbedding::Contract, Ai (+5 more)
 
 ### Community 325 - "ensure-monthly-budgets-local-first.ts"
 Cohesion: 0.20
@@ -2097,8 +2118,8 @@ Cohesion: 0.19
 Nodes (5): GoalDescription, Goals, Goals::Operations, Goals::Operations::UpdateGoalDescription, Goals::Operations::UpdateGoalDescription::Contract
 
 ### Community 327 - "Spaces::Operations::ResetData"
-Cohesion: 0.21
-Nodes (4): Spaces, Spaces::Operations, Spaces::Operations::ResetData, Spaces::Operations::ResetData::Contract
+Cohesion: 0.10
+Nodes (9): Ai, Ai::Operations, Ai::Operations::Conversations, Ai::Operations::Conversations::DeleteConversation, Ai::Operations::Conversations::DeleteConversation::Contract, Spaces, Spaces::Operations, Spaces::Operations::ResetData (+1 more)
 
 ### Community 328 - "Finance::Operations::Subscriptions::ForceAttemptCycle"
 Cohesion: 0.18
@@ -2124,9 +2145,9 @@ Nodes (4): Imports, Imports::Operations, Imports::Operations::GenerateSampleTemp
 Cohesion: 0.23
 Nodes (10): buildJwt(), captureApp(), dismiss(), installAuth(), OUT, readAuth0Suffix(), ROOT, shot() (+2 more)
 
-### Community 334 - "Transactions::Operations::Accounts::AdjustAccountBalance"
-Cohesion: 0.18
-Nodes (5): Transactions, Transactions::Operations, Transactions::Operations::Accounts, Transactions::Operations::Accounts::AdjustAccountBalance, Transactions::Operations::Accounts::AdjustAccountBalance::Contract
+### Community 334 - "Api::V1::Transactions::LoanPaymentsController"
+Cohesion: 0.14
+Nodes (7): Api, Api::V1, Api::V1::Transactions, Api::V1::Transactions::LoanPaymentsController, Loans, Loans::Serializers, Loans::Serializers::LoanPaymentSerializer
 
 ### Community 335 - "Insights::Queries::MonthlySpending"
 Cohesion: 0.16
@@ -2136,9 +2157,9 @@ Nodes (8): Insights, Insights::Queries, Insights::Queries::MonthlySpending, Insi
 Cohesion: 0.17
 Nodes (6): Auth, Auth::Client, Auth, Auth::Response, Auth, Auth::Token
 
-### Community 338 - "Achievements::UserGamificationStat"
-Cohesion: 0.16
-Nodes (6): Achievements, Achievements::UserGamificationStat, Achievements, Achievements::Operations, Achievements::Operations::AwardXp, Achievements::Operations::AwardXp::Contract
+### Community 338 - "Crm::Operations::Admin::CreateAdminResponse"
+Cohesion: 0.19
+Nodes (5): Crm, Crm::Operations, Crm::Operations::Admin, Crm::Operations::Admin::CreateAdminResponse, Crm::Operations::Admin::CreateAdminResponse::Contract
 
 ### Community 339 - "Finance::Operations::Customers::FindOrCreateCustomerForSpace"
 Cohesion: 0.18
@@ -2169,8 +2190,8 @@ Cohesion: 0.12
 Nodes (21): augustPage, ensureMock, alreadyExistsError, serverHomePage(), spendingOnlyHomePage(), budgetsKey(), cacheBudgetsResponse(), loadCachedBudgetsResponse() (+13 more)
 
 ### Community 347 - "generate-image.mjs"
-Cohesion: 0.20
-Nodes (12): crc32(), hash32(), hslToRgb(), out, palette(), pngChunk(), pngFake(), promptFile (+4 more)
+Cohesion: 0.10
+Nodes (19): args, buf, crc32(), crcTable, file, pngChunk(), readMode, crc32() (+11 more)
 
 ### Community 348 - "onAnnotDown"
 Cohesion: 0.20
@@ -2184,9 +2205,9 @@ Nodes (26): devDependencies, @types/react, typescript, react, react-dom, @types/
 Cohesion: 0.23
 Nodes (10): buildJwt(), captureApp(), dismissTour(), installAuth(), OUT, readAuth0Suffix(), ROOT, shot() (+2 more)
 
-### Community 351 - ".render_unprocessable_content"
-Cohesion: 0.03
-Nodes (34): Api, Api::V1, Api::V1::Achievements, Api::V1::Achievements::ProfilesController, Api::V1::Ai::ConversationsController, Api, Api::V1, Api::V1::BudgetsController (+26 more)
+### Community 351 - ".render_success"
+Cohesion: 0.04
+Nodes (11): Api::V1::Ai::ConversationsController, Api::V1::BudgetsController, Api::V1::EntitiesController, Api::V1::ExchangeRatesController, Api::V1::Transactions::AccountsController, Api::V1::Transactions::CategoriesController, Api::V1::TransactionsController, Api::V1::Transactions::TagsController (+3 more)
 
 ### Community 352 - ".build"
 Cohesion: 0.18
@@ -2200,9 +2221,9 @@ Nodes (5): Ai, Ai::Rag, Ai::Rag::Agent, Ai::Rag::Agent::Tools, Ai::Rag::Agent::T
 Cohesion: 0.15
 Nodes (25): _a(), _assertThisInitialized(), cb(), dc(), Fo(), ga(), gb(), hb() (+17 more)
 
-### Community 356 - "install-profiles.cjs"
-Cohesion: 0.26
-Nodes (12): CLEANUP_SIGNALS, cleanupStagedSkills(), ensureExitCleanup(), fs, isMinimalMode(), MINIMAL_ALLOWLIST_SET, MINIMAL_SKILL_ALLOWLIST, os (+4 more)
+### Community 356 - "Insights::Operations::CreateSummaryStructure"
+Cohesion: 0.20
+Nodes (4): Insights, Insights::Operations, Insights::Operations::CreateSummaryStructure, Insights::Operations::CreateSummaryStructure::Contract
 
 ### Community 357 - "Crm::Operations::CreateTicketResponse"
 Cohesion: 0.20
@@ -2264,25 +2285,25 @@ Nodes (24): CategoryFilterComboBoxProps, EMPTY_NARRATIVES, INSIGHTS_LOCAL_QUERY_
 Cohesion: 0.18
 Nodes (4): Imports, Imports::Operations, Imports::Operations::RevertImport, Imports::Operations::RevertImport::Contract
 
-### Community 372 - "useSpaceSettingsRealtime.ts"
-Cohesion: 0.24
-Nodes (11): useSpaceSettingsRealtime(), compareEditorsByPresence(), EditorsMessage, TransactionEditorPresence, useTransactionEditingPresence(), ActionCableClient, buildCableUrl(), createActionCableConsumer() (+3 more)
+### Community 372 - "useAuthApi"
+Cohesion: 0.03
+Nodes (86): OnboardingIndex(), account, { deleteAccount }, DraftItem, DraftItems(), DraftItemsProps, createTestQueryClient(), renderWithQuery() (+78 more)
 
 ### Community 373 - "css"
 Cohesion: 0.25
 Nodes (9): buildSelectorSegment(), generateSelector(), isLikelyHashedClass(), tailwind, baseColor, config, css, cssVariables (+1 more)
 
-### Community 374 - "Transactions::Operations::Tags::GenerateTagStyleImage"
-Cohesion: 0.05
-Nodes (19): Finance, Finance::ProGate, Transactions, Transactions::TagStylePresets, Transactions, Transactions::Operations, Transactions::Operations::Tags, Transactions::Operations::Tags::AssignPresetStyleImage (+11 more)
+### Community 374 - "Transactions::Operations::Tags::AssignPresetStyleImage"
+Cohesion: 0.09
+Nodes (12): Transactions, Transactions::TagStylePresets, Transactions, Transactions::Operations, Transactions::Operations::Tags, Transactions::Operations::Tags::AssignPresetStyleImage, Transactions::Operations::Tags::AssignPresetStyleImage::Contract, Transactions (+4 more)
 
 ### Community 375 - "Finance::Operations::Subscriptions::Webhooks::HandlePlanActivated"
 Cohesion: 0.18
 Nodes (6): Finance, Finance::Operations, Finance::Operations::Subscriptions, Finance::Operations::Subscriptions::Webhooks, Finance::Operations::Subscriptions::Webhooks::HandlePlanActivated, Finance::Operations::Subscriptions::Webhooks::HandlePlanActivated::Contract
 
 ### Community 376 - "Finance::ProGrant"
-Cohesion: 0.09
-Nodes (12): Finance, Finance::ProGrant, Finance, Finance::Operations, Finance::Operations::ProGrants, Finance::Operations::ProGrants::Acknowledge, Finance::Operations::ProGrants::Acknowledge::Contract, Finance (+4 more)
+Cohesion: 0.05
+Nodes (20): Api, Api::V1, Api::V1::Admin, Api::V1::Admin::Finance, Api::V1::Admin::Finance::ProGrantsController, Finance, Finance::ProGrant, Finance (+12 more)
 
 ### Community 377 - "Budget"
 Cohesion: 0.07
@@ -2320,17 +2341,17 @@ Nodes (5): Finance, Finance::Operations, Finance::Operations::Subscriptions, Fin
 Cohesion: 0.21
 Nodes (4): MonthlyFinancialSummaries, MonthlyFinancialSummaries::Operations, MonthlyFinancialSummaries::Operations::ListForSpace, MonthlyFinancialSummaries::Operations::ListForSpace::Contract
 
-### Community 386 - "Achievements::Operations::BackfillUser"
+### Community 386 - "Onboardings::Operations::AccountsStep"
 Cohesion: 0.21
-Nodes (4): Achievements, Achievements::Operations, Achievements::Operations::BackfillUser, Achievements::Operations::BackfillUser::Contract
+Nodes (4): Onboardings, Onboardings::Operations, Onboardings::Operations::AccountsStep, Onboardings::Operations::AccountsStep::Contract
 
 ### Community 387 - "nav-bar.tsx"
 Cohesion: 0.31
 Nodes (9): DiscoverPage(), DeleteAccountPage(), Pricing(), PrivacyPolicyPage(), TermsOfServicePage(), WhatsNextPage(), Footer(), Navbar() (+1 more)
 
-### Community 388 - "Spaces::Operations::JoinSpace"
-Cohesion: 0.22
-Nodes (4): Spaces, Spaces::Operations, Spaces::Operations::JoinSpace, Spaces::Operations::JoinSpace::Contract
+### Community 388 - "Transactions::Operations::Tags::GenerateTagStyleImage"
+Cohesion: 0.20
+Nodes (5): Transactions, Transactions::Operations, Transactions::Operations::Tags, Transactions::Operations::Tags::GenerateTagStyleImage, Transactions::Operations::Tags::GenerateTagStyleImage::Contract
 
 ### Community 389 - "Finance::Operations::Subscriptions::GetCurrentSubscriptions"
 Cohesion: 0.21
@@ -2340,9 +2361,9 @@ Nodes (5): Finance, Finance::Operations, Finance::Operations::Subscriptions, Fin
 Cohesion: 0.19
 Nodes (5): Transactions, Transactions::Operations, Transactions::Operations::Categories, Transactions::Operations::Categories::PreviewCategoryConversion, Transactions::Operations::Categories::PreviewCategoryConversion::Contract
 
-### Community 391 - "capacitor-loader.tsx"
-Cohesion: 0.22
-Nodes (12): CapacitorLoader(), capacitor, initCapacitorKeyboardInsetBridge(), syncNativeAppearanceFromStorage(), applySafeAreaClasses(), getNavigationInfo(), initializeSafeAreas(), NavigationInfo (+4 more)
+### Community 391 - "Budgets::Queries::MonthlyBudgets"
+Cohesion: 0.26
+Nodes (4): Budgets, Budgets::Queries, Budgets::Queries::MonthlyBudgets, Budgets::Queries::MonthlyBudgets::Contract
 
 ### Community 392 - "Ai::Llm::VisionClient"
 Cohesion: 0.24
@@ -2373,8 +2394,8 @@ Cohesion: 0.15
 Nodes (13): 1. State inventory, 2. Error recovery design, 3. First-run experience design, 4. Stress testing prompts, 5. Internationalization readiness, 6. Timeout and latency handling, Core capabilities, Fortify — Harden for Real-World Use (+5 more)
 
 ### Community 399 - "planning-workspace.cjs"
-Cohesion: 0.08
-Nodes (30): createSessionScopedPointerAdapter(), createSharedPointerAdapter(), crypto, { execFileSync }, fs, getControllingTtyToken(), getSessionScopedWorkstreamFile(), getWorkstreamSessionKey() (+22 more)
+Cohesion: 0.05
+Nodes (54): parseDecisions(), detectCoverage(), { escapeRegex, output, error }, formatGapTable(), fs, naturalKey(), { parseDecisions }, parseRequirements() (+46 more)
 
 ### Community 400 - "RepeatIntervalEnum"
 Cohesion: 0.22
@@ -2401,8 +2422,8 @@ Cohesion: 0.06
 Nodes (57): ADVISORY_RULES, applyConfigSource(), applyDetectorConfigSource(), canonicalPath(), canonicalPathCache, clampByte(), clampGroupedToBudget(), clampToBudget() (+49 more)
 
 ### Community 407 - "Budgets::Operations::PrepareMonthlyReport"
-Cohesion: 0.12
-Nodes (8): Budgets, Budgets::Operations, Budgets::Operations::PrepareMonthlyReport, Budgets::Operations::PrepareMonthlyReport::Contract, Budgets, Budgets::Queries, Budgets::Queries::MonthlyBudgets, Budgets::Queries::MonthlyBudgets::Contract
+Cohesion: 0.22
+Nodes (4): Budgets, Budgets::Operations, Budgets::Operations::PrepareMonthlyReport, Budgets::Operations::PrepareMonthlyReport::Contract
 
 ### Community 408 - "Finance::Operations::Subscriptions::CreateBillingCycle"
 Cohesion: 0.21
@@ -2420,9 +2441,9 @@ Nodes (4): Attachments, Attachments::Operations, Attachments::Operations::Downlo
 Cohesion: 0.21
 Nodes (5): Imports, Imports::Operations, Imports::Operations::Categories, Imports::Operations::Categories::FindOrCreateCategory, Imports::Operations::Categories::FindOrCreateCategory::Contract
 
-### Community 412 - "gap-checker.cjs"
-Cohesion: 0.20
-Nodes (14): parseDecisions(), cmdGapAnalysis(), detectCoverage(), { escapeRegex, output, error }, formatGapTable(), fs, naturalKey(), { parseDecisions } (+6 more)
+### Community 412 - "output"
+Cohesion: 0.07
+Nodes (67): runCommand(), walkDir(), cmdCheckCommit(), cmdCommit(), cmdCommitToSubrepo(), cmdCurrentTimestamp(), cmdGenerateSlug(), cmdHistoryDigest() (+59 more)
 
 ### Community 413 - "ExchangeRates::Operations::AmountInSpaceCurrency"
 Cohesion: 0.23
@@ -2440,9 +2461,9 @@ Nodes (4): Imports, Imports::Operations, Imports::Operations::UpdateImportRecord
 Cohesion: 0.21
 Nodes (5): Transactions, Transactions::Operations, Transactions::Operations::Reports, Transactions::Operations::Reports::DownloadCsv, Transactions::Operations::Reports::DownloadCsv::Contract
 
-### Community 417 - "fintr-logo.tsx"
-Cohesion: 0.23
-Nodes (7): FINTR_LOGO_DARK_SRC, FINTR_LOGO_LIGHT_SRC, FINTR_LOGO_NAVY_SRC, FINTR_LOGO_SPLASH_SRC, FintrLogoProps, LoadingFintrLogoProps, MobileAppSectionProps
+### Community 417 - "detail-push-transition.tsx"
+Cohesion: 0.26
+Nodes (11): DashboardPushChildren(), DETAIL_PUSH_DURATION_SEC, DETAIL_PUSH_EASE, DetailPushExitApi, DetailPushExitContext, DetailPushNavigationProvider(), DetailPushPanel(), DetailPushPhase (+3 more)
 
 ### Community 418 - "Hyperframes Composition Brief: Fintr"
 Cohesion: 0.20
@@ -2456,9 +2477,9 @@ Nodes (4): Transactions, Transactions::Queries, Transactions::Queries::NoteSugge
 Cohesion: 0.33
 Nodes (9): FinancialHealthGauge(), FinancialHealthGaugeProps, gaugeStrokeClass(), easeOutCubic(), getScrollParent(), getVisibilityRootRect(), isElementVisibleInRoot(), useRevealProgress() (+1 more)
 
-### Community 421 - "Admin::Queries::SpacesForFreeSubscriptionQuery"
-Cohesion: 0.22
-Nodes (4): Admin, Admin::Queries, Admin::Queries::SpacesForFreeSubscriptionQuery, Admin::Queries::SpacesForFreeSubscriptionQuery::Contract
+### Community 421 - ".paginate"
+Cohesion: 0.08
+Nodes (11): Admin, Admin::Queries, Admin::Queries::SpacesForFreeSubscriptionQuery, Admin::Queries::SpacesForFreeSubscriptionQuery::Contract, Crm, Crm::Queries, Crm::Queries::FilteredTickets, Crm::Queries::FilteredTickets::Contract (+3 more)
 
 ### Community 422 - "lockedSystemCategories.ts"
 Cohesion: 0.29
@@ -2472,12 +2493,9 @@ Nodes (5): mockClassList, mockCSSStyleDeclaration, safeJsonParse(), SqliteLocalD
 Cohesion: 0.15
 Nodes (12): Accessibility & Inclusion, Brand Commitments, Capabilities and Constraints, Evidence on Hand, Operating Context, Platform, Positioning, Product (+4 more)
 
-### Community 425 - "@tanstack/react-query"
-Cohesion: 0.02
-Nodes (268): pendingOpenTransactionAtom, EditTransactionDialogProps, gbpConvertedExpense, installment5InitialData(), installment5SeriesContext, medicineCategory, {
-  mockCreateTransactionLocalFirst,
-  mockCreateExpenseWithCostShareLocalFirst,
-}, { mockExpenseCategoryOptions } (+260 more)
+### Community 425 - "transactions/create-local-first.ts"
+Cohesion: 0.03
+Nodes (145): TransactionTotalsDisplayProps, rollbackCreateAttachments(), INITIAL_BALANCE_CATEGORY_NAME, isInsightsCalculatedTransaction(), addMonthsToIsoDate(), applyOptimisticLoanCaches(), buildOptimisticLoan(), buildOptimisticLoanIndexTransaction() (+137 more)
 
 ### Community 426 - "Ai::Conversations::MessageRepository"
 Cohesion: 0.24
@@ -2499,13 +2517,13 @@ Nodes (5): Ai, Ai::Operations, Ai::Operations::Embeddings, Ai::Operations::Embed
 Cohesion: 0.17
 Nodes (11): assertCreateTransferForOptimistic(), CreateTransferClient, CreateTransferClientInput, createTransferClientSchema, CreateTransferParams, createTransferParamsSchema, parseCreateTransferClient(), repeatIntervalSchema (+3 more)
 
-### Community 431 - "Achievements::Achievement"
+### Community 431 - "Api::V1::Admin::UserActivityController"
 Cohesion: 0.21
-Nodes (5): Achievements, Achievements::Achievement, Achievements, Achievements::Catalog, SyncAchievementsCatalog
+Nodes (4): Api, Api::V1, Api::V1::Admin, Api::V1::Admin::UserActivityController
 
-### Community 432 - "LoanForm.tsx"
-Cohesion: 0.04
-Nodes (115): CreateTicketForm, CreateTicketFormProps, createTicketSchema, CRMRequestsPage(), TicketDetailPage(), AccountSetupFlow(), STEPS, isAdminAtom (+107 more)
+### Community 432 - "SelectContent"
+Cohesion: 0.07
+Nodes (58): CreateTicketForm, CreateTicketFormProps, createTicketSchema, CRMRequestsPage(), CrmSupportTicketPage(), TicketDetailPage(), isAdminAtom, ImageData (+50 more)
 
 ### Community 433 - "Imports::Operations::PrepareCategories"
 Cohesion: 0.26
@@ -2559,21 +2577,21 @@ Nodes (10): detectCsp(), INLINE_HEADER_SIGNALS, LAYOUT_EXTS, MONOREPO_HELPER_SIG
 Cohesion: 0.22
 Nodes (5): Transactions, Transactions::Operations, Transactions::Operations::Categories, Transactions::Operations::Categories::CreateCategory, Transactions::Operations::Categories::CreateCategory::Contract
 
-### Community 447 - ".index"
-Cohesion: 0.18
-Nodes (6): Api, Api::V1, Api::V1::MonthlyFinancialSummariesController, MonthlyFinancialSummaries, MonthlyFinancialSummaries::Serializers, MonthlyFinancialSummaries::Serializers::MonthlyFinancialSummarySerializer
+### Community 447 - ".create"
+Cohesion: 0.26
+Nodes (3): Api, Api::V1, Api::V1::ReceiptsController
 
-### Community 448 - "embed-prompt.mjs"
-Cohesion: 0.18
-Nodes (7): args, buf, crc32(), crcTable, file, pngChunk(), readMode
+### Community 448 - "Admin::Operations::BuildUserActivityDrilldown"
+Cohesion: 0.23
+Nodes (4): Admin, Admin::Operations, Admin::Operations::BuildUserActivityDrilldown, Admin::Operations::BuildUserActivityDrilldown::Contract
 
 ### Community 449 - "scroll-to-top-on-navigate.ts"
 Cohesion: 0.21
 Nodes (14): applyScrollSnapshot(), buildNavigationKey(), ensurePopstateListener(), readScrollSnapshot(), resetScrollNavigationState(), restoreScrollForKey(), saveScrollForKey(), scrollContainersToTop() (+6 more)
 
-### Community 450 - "loan-create-toast.spec.ts"
+### Community 450 - "Integrations::Marketing::Brevo::ContactNameExtractor"
 Cohesion: 0.29
-Nodes (3): MOCK_USER, mockLoanCreateFlow(), setupAuth()
+Nodes (4): Integrations, Integrations::Marketing, Integrations::Marketing::Brevo, Integrations::Marketing::Brevo::ContactNameExtractor
 
 ### Community 451 - "App.jsx"
 Cohesion: 0.31
@@ -2599,17 +2617,17 @@ Nodes (4): ExchangeRates, ExchangeRates::Operations, ExchangeRates::Operations::
 Cohesion: 0.20
 Nodes (10): 410 recovery path (ties TTL + bootstrap together), Acceptance criteria (bootstrap v2), Bootstrap sync: today vs v2, Bootstrap v2 goal, Option A — Manifest + chunks (recommended), Option B — Single gzip bundle, Parallelism (safe), Staged bootstrap (time-to-interactive) (+2 more)
 
-### Community 457 - "useAnchorTransactionsListToToday.ts"
-Cohesion: 0.38
-Nodes (8): scrollToAnchorDay(), TRANSACTION_DAY_DATA_ATTR, transactionDaySelector(), useAnchorTransactionsListToToday(), UseAnchorTransactionsListToTodayParams, findTransactionsListAnchorDayKey(), isAnchorDayFullyLoaded(), isoDayKeyInInclusiveRange()
+### Community 457 - "Api::V1::Admin::ProductPulseFeedbacksController"
+Cohesion: 0.27
+Nodes (4): Api, Api::V1, Api::V1::Admin, Api::V1::Admin::ProductPulseFeedbacksController
 
 ### Community 458 - "Finance::Operations::Revenuecat::PresentSubscription"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (7): Finance, Finance::Operations, Finance::Operations::Revenuecat, Finance::Operations::Revenuecat::PresentSubscription, Finance::Operations::Revenuecat::PresentSubscription::Contract, Finance, Finance::SubscriptionPlanSerializer
 
 ### Community 459 - "transactions/index.tsx"
 Cohesion: 0.03
-Nodes (156): page(), page(), dateFilterEndDateAtom, dateFilterMonthYearAtom, dateFilterStartDateAtom, dateFilterTypeAtom, dateRangeToMonthYear(), { firstDay, lastDay } (+148 more)
+Nodes (145): page(), page(), categoryOptionsAtom, dashboardDataAtom, dateFilterEndDateAtom, dateFilterMonthYearAtom, dateFilterStartDateAtom, dateFilterTypeAtom (+137 more)
 
 ### Community 460 - "analyzeVisualContrastCandidate"
 Cohesion: 0.24
@@ -2667,9 +2685,9 @@ Nodes (5): measureHiddenTextDOM(), stateOf(), HIDDEN_TEXT_EXCLUDE_TAGS, measureH
 Cohesion: 0.10
 Nodes (9): Onboardings, Onboardings::Operations, Onboardings::Operations::SkipOnboarding, Onboardings::Operations::SkipOnboarding::Contract, Transactions, Transactions::Operations, Transactions::Operations::Accounts, Transactions::Operations::Accounts::CreateAccount (+1 more)
 
-### Community 474 - "Crm::Queries::FilteredTickets"
-Cohesion: 0.23
-Nodes (4): Crm, Crm::Queries, Crm::Queries::FilteredTickets, Crm::Queries::FilteredTickets::Contract
+### Community 474 - "ExchangeRates::Operations::GetCachedApiRate"
+Cohesion: 0.24
+Nodes (4): ExchangeRates, ExchangeRates::Operations, ExchangeRates::Operations::GetCachedApiRate, ExchangeRates::Operations::GetCachedApiRate::Contract
 
 ### Community 476 - "package_skill.py"
 Cohesion: 0.19
@@ -2687,21 +2705,21 @@ Nodes (4): Transactions, Transactions::Queries, Transactions::Queries::LastRecor
 Cohesion: 0.04
 Nodes (25): Transactions, Transactions::Operations, Transactions::Operations::Transfers, Transactions::Operations::Transfers::DeleteAllInSeriesTransfers, Transactions::Operations::Transfers::DeleteAllInSeriesTransfers::Contract, Transactions, Transactions::Operations, Transactions::Operations::Transfers (+17 more)
 
-### Community 480 - "Ai::RagEmbedding"
-Cohesion: 0.20
-Nodes (4): Ai, Ai::RagEmbedding, enqueue_embedding_jobs(), recreate_embeddings_for_space()
+### Community 480 - "Sync::Operations::AllocateSpaceSeq"
+Cohesion: 0.24
+Nodes (4): Sync, Sync::Operations, Sync::Operations::AllocateSpaceSeq, Sync::Operations::AllocateSpaceSeq::Contract
 
-### Community 481 - "Transactions::Operations::Transfers::CalculateBalances"
-Cohesion: 0.08
-Nodes (14): Transactions, Transactions::Operations, Transactions::Operations::Accounts, Transactions::Operations::Accounts::ResolveSignedTransferBalanceEffect, Transactions::Operations::Accounts::ResolveSignedTransferBalanceEffect::Contract, Transactions, Transactions::Operations, Transactions::Operations::Transfers (+6 more)
+### Community 481 - "Transactions::Operations::Transfers::UpdateCalculateBalances"
+Cohesion: 0.05
+Nodes (19): Transactions, Transactions::Operations, Transactions::Operations::Accounts, Transactions::Operations::Accounts::ResolveSignedTransferBalanceEffect, Transactions::Operations::Accounts::ResolveSignedTransferBalanceEffect::Contract, Transactions, Transactions::Operations, Transactions::Operations::Transfers (+11 more)
 
 ### Community 482 - "Achievements::Operations::EvaluateEvent"
 Cohesion: 0.24
 Nodes (4): Achievements, Achievements::Operations, Achievements::Operations::EvaluateEvent, Achievements::Operations::EvaluateEvent::Contract
 
-### Community 483 - "Achievements::Operations::ListUserAchievements"
+### Community 483 - "Sync::Operations::AppendChangeLog"
 Cohesion: 0.24
-Nodes (4): Achievements, Achievements::Operations, Achievements::Operations::ListUserAchievements, Achievements::Operations::ListUserAchievements::Contract
+Nodes (4): Sync, Sync::Operations, Sync::Operations::AppendChangeLog, Sync::Operations::AppendChangeLog::Contract
 
 ### Community 484 - "combine.ts"
 Cohesion: 0.38
@@ -2724,8 +2742,8 @@ Cohesion: 0.13
 Nodes (4): Transactions, Transactions::CategoryAppearance, Transactions, Transactions::Category
 
 ### Community 489 - "useNativeCheckoutGate.ts"
-Cohesion: 0.31
-Nodes (7): getSnapshot(), listeners, NativeCheckoutGate, publish(), refresh(), resetNativeCheckoutGateForTests(), subscribe()
+Cohesion: 0.27
+Nodes (8): getSnapshot(), listeners, NativeCheckoutGate, publish(), refresh(), resetNativeCheckoutGateForTests(), subscribe(), capacitor
 
 ### Community 490 - "Transactions::Queries::Drafts"
 Cohesion: 0.24
@@ -2736,8 +2754,8 @@ Cohesion: 0.21
 Nodes (4): Auth, Auth::Operations, Auth::Operations::ResetPassword, Auth::Operations::ResetPassword::Contract
 
 ### Community 492 - "ExchangeRates::Operations::FetchRatesFromApi"
-Cohesion: 0.14
-Nodes (7): ExchangeRates, ExchangeRates::Operations, ExchangeRates::Operations::FetchRatesFromApi, ExchangeRates::Operations::FetchRatesFromApi::Contract, Integrations, Integrations::ExchangeRates, Integrations::ExchangeRates::Client
+Cohesion: 0.24
+Nodes (4): ExchangeRates, ExchangeRates::Operations, ExchangeRates::Operations::FetchRatesFromApi, ExchangeRates::Operations::FetchRatesFromApi::Contract
 
 ### Community 493 - "toast-behavior.spec.ts"
 Cohesion: 0.24
@@ -2747,9 +2765,9 @@ Nodes (4): triggerE2eToast(), NativeClassOptions, openDashboardForToast(), prime
 Cohesion: 0.24
 Nodes (6): buildInstallmentDetail(), buildInstallmentIndexRow(), InstallmentPayment, MOCK_USER, mockInstallmentStoredRateEditFlow(), setupAuth()
 
-### Community 498 - ".create"
-Cohesion: 0.29
-Nodes (4): Api, Api::V1, Api::V1::Auth, Api::V1::Auth::LoginController
+### Community 498 - "Transactions::Broadcasts::CategoryChange"
+Cohesion: 0.33
+Nodes (3): Transactions, Transactions::Broadcasts, Transactions::Broadcasts::CategoryChange
 
 ### Community 499 - "Ai::Providers::ModelSelector"
 Cohesion: 0.31
@@ -2760,8 +2778,8 @@ Cohesion: 0.18
 Nodes (11): RootLayout(), RootLayoutNav(), unstable_settings, TabLayout(), useClientOnlyValue(), useColorScheme(), expo-font, expo-router (+3 more)
 
 ### Community 501 - ".call"
-Cohesion: 0.13
-Nodes (7): Current, Sync, Sync::Broadcasts, Sync::Broadcasts::PublishChange, Transactions, Transactions::Broadcasts, Transactions::Broadcasts::CategoryChange
+Cohesion: 0.21
+Nodes (4): Current, Sync, Sync::Broadcasts, Sync::Broadcasts::PublishChange
 
 ### Community 502 - "Entities::Operations::SearchEntityPhotos"
 Cohesion: 0.24
@@ -2779,21 +2797,21 @@ Nodes (3): Insights, Insights::Operations, Insights::Operations::ComputeBudgetUs
 Cohesion: 0.21
 Nodes (12): allow(), deny(), done(), isStopEvent(), cloneDefaultConfig(), detectorSection(), hookSection(), readConfig() (+4 more)
 
-### Community 506 - "Api"
-Cohesion: 0.50
-Nodes (3): Api, Api::V1, Api::V1::Finance
+### Community 506 - "Api::V1::Finance::ProAccessController"
+Cohesion: 0.33
+Nodes (4): Api, Api::V1, Api::V1::Finance, Api::V1::Finance::ProAccessController
 
-### Community 507 - ".create"
-Cohesion: 0.29
+### Community 507 - "Api::V1::Finance::ProGrantAcknowledgementsController"
+Cohesion: 0.33
 Nodes (4): Api, Api::V1, Api::V1::Finance, Api::V1::Finance::ProGrantAcknowledgementsController
 
 ### Community 508 - "Entities::Operations::DeleteMerchantAlias"
 Cohesion: 0.24
 Nodes (4): Entities, Entities::Operations, Entities::Operations::DeleteMerchantAlias, Entities::Operations::DeleteMerchantAlias::Contract
 
-### Community 509 - "Api"
-Cohesion: 0.50
-Nodes (3): Api, Api::V1, Api::V1::Finance
+### Community 509 - "Api::V1::Finance::RevenuecatSyncController"
+Cohesion: 0.33
+Nodes (4): Api, Api::V1, Api::V1::Finance, Api::V1::Finance::RevenuecatSyncController
 
 ### Community 510 - "Api"
 Cohesion: 0.50
@@ -2811,13 +2829,13 @@ Nodes (4): Api, Api::V1, Api::V1::Auth, Api::V1::Auth::RefreshController
 Cohesion: 0.29
 Nodes (4): Api, Api::V1, Api::V1::Auth, Api::V1::Auth::TutorialController
 
-### Community 515 - "lucide-react"
-Cohesion: 0.04
-Nodes (133): UserAnalyticsPage(), AdminCachePage(), OnboardingChoice(), CompletionIcon(), OnboardingCompleted(), OnboardingStep1(), OnboardingStep2(), OnboardingStep3() (+125 more)
+### Community 515 - "next"
+Cohesion: 0.05
+Nodes (100): UserAnalyticsPage(), AdminCachePage(), ConsentPage(), SettingsPage(), CreateSubscriptionPage(), WizardStep, OnboardingChoice(), CompletionIcon() (+92 more)
 
 ### Community 516 - "Spaces::Operations::UpdateSpace"
-Cohesion: 0.10
-Nodes (8): SpacesChannel, Spaces, Spaces::Broadcasts, Spaces::Broadcasts::SettingsChange, Spaces, Spaces::Operations, Spaces::Operations::UpdateSpace, Spaces::Operations::UpdateSpace::Contract
+Cohesion: 0.20
+Nodes (4): Spaces, Spaces::Operations, Spaces::Operations::UpdateSpace, Spaces::Operations::UpdateSpace::Contract
 
 ### Community 517 - "supabase.ts"
 Cohesion: 0.22
@@ -2831,21 +2849,21 @@ Nodes (8): Appendix D — Frontend module breakdown, `apply-change.ts` (pseudoco
 Cohesion: 0.44
 Nodes (7): main(), run_playwright_full(), run_playwright_specs(), run_vitest_for_changes(), run_vitest_full(), pre-push-frontend.sh script, strip_fe_prefix()
 
-### Community 521 - ".index"
-Cohesion: 0.29
+### Community 521 - "Api::V1::Achievements::AchievementsController"
+Cohesion: 0.33
 Nodes (4): Api, Api::V1, Api::V1::Achievements, Api::V1::Achievements::AchievementsController
 
 ### Community 522 - "ref_react"
 Cohesion: 0.04
-Nodes (138): SponsorCodesPage(), AdminWeeklyCheckInPage(), AreaList(), formatAreaInline(), ConsentPage(), SettingsPage(), ContactUs(), Waitlist() (+130 more)
+Nodes (171): SponsorCodesPage(), ContactUs(), Waitlist(), AiLlmPriorityPicker(), AiLlmPriorityPickerProps, AreaChartComponent(), BarChartComponent(), ChartComponent() (+163 more)
 
 ### Community 523 - "Ai::Llm::ImageClient"
 Cohesion: 0.25
 Nodes (4): Ai, Ai::Llm, Ai::Llm::ImageClient, Ai::Llm::ImageClient::Error
 
-### Community 524 - ".render_not_found"
-Cohesion: 0.05
-Nodes (16): Api, Api::V1, Api::V1::Admin, Api::V1::Admin::Finance, Api::V1::Admin::Finance::SponsorCodesController, Api, Api::V1, Api::V1::AttachmentsController (+8 more)
+### Community 524 - "Finance::SponsorCode"
+Cohesion: 0.10
+Nodes (7): Api, Api::V1, Api::V1::Admin, Api::V1::Admin::Finance, Api::V1::Admin::Finance::SponsorCodesController, Finance, Finance::SponsorCode
 
 ### Community 525 - "errors.ts"
 Cohesion: 0.33
@@ -2867,17 +2885,17 @@ Nodes (8): Adding a new contract, @fintr/domain, Scripts, Status, Usage (backend
 Cohesion: 0.23
 Nodes (4): Budgets, Budgets::Operations, Budgets::Operations::CreateMonthlyBudget, Budgets::Operations::CreateMonthlyBudget::Contract
 
-### Community 531 - ".render_success"
-Cohesion: 0.04
-Nodes (24): Api, Api::V1, Api::V1::Admin, Api::V1::Admin::CachesController, Api, Api::V1, Api::V1::Admin, Api::V1::Admin::UserActivityController (+16 more)
+### Community 531 - ".render_not_found"
+Cohesion: 0.05
+Nodes (21): Api, Api::V1, Api::V1::AttachmentsController, Api, Api::V1, Api::V1::Crm, Api::V1::Crm::TicketResponsesController, Api (+13 more)
 
 ### Community 532 - "Auth::Operations::HandleGoogleTokens"
 Cohesion: 0.32
 Nodes (3): Auth, Auth::Operations, Auth::Operations::HandleGoogleTokens
 
 ### Community 534 - "transactions/local-cache.ts"
-Cohesion: 0.05
-Nodes (102): { loadCachedTransactionsInRange, loadRecentCachedTransactions }, recentRow, loadEntryTypeFallbackRows(), pagesAreLoaded(), useInfiniteTransactions(), OFFLINE_BOOTSTRAP_END_DATE, OFFLINE_BOOTSTRAP_START_DATE, categoryOptions (+94 more)
+Cohesion: 0.06
+Nodes (91): loadEntryTypeFallbackRows(), pagesAreLoaded(), useInfiniteTransactions(), listSpaceTransactions(), putSpaceTransactions(), OFFLINE_BOOTSTRAP_END_DATE, OFFLINE_BOOTSTRAP_START_DATE, defaultTransactionsQueryKey() (+83 more)
 
 ### Community 535 - "Integrations::Payments::Xendit::Error"
 Cohesion: 0.25
@@ -2887,17 +2905,17 @@ Nodes (4): Integrations, Integrations::Payments, Integrations::Payments::Xendit,
 Cohesion: 0.29
 Nodes (7): Appendix G — Sync coordinator, `applied-seqs.ts`, BroadcastChannel, Cable disconnect wiring, File: `src/services/local-sync/sync-coordinator.ts`, Hook: `useSpaceSync.ts`, Pull lock (multi-tab)
 
-### Community 538 - "Finance::Queries::ListSubscriptionPlans"
-Cohesion: 0.33
-Nodes (3): Finance, Finance::Queries, Finance::Queries::ListSubscriptionPlans
+### Community 538 - "Spaces::Queries::DashboardData"
+Cohesion: 0.27
+Nodes (4): Spaces, Spaces::Queries, Spaces::Queries::DashboardData, Spaces::Queries::DashboardData::Contract
 
 ### Community 540 - "product-pulse-feedbacks.ts"
 Cohesion: 0.43
 Nodes (6): coerceFeedbackAreaIds(), fetchAdminProductPulseFeedbacks(), normalizeProductPulseFeedbackRow(), ProductPulseFeedbackRow, ProductPulseFeedbacksListResponse, readField()
 
-### Community 541 - "dashboard-shell-route.ts"
-Cohesion: 0.62
-Nodes (5): hasEmbeddedHeroHeader(), isDashboardDataLightRoute(), isDashboardSettingsRoute(), isDashboardShellRoute(), resolveDashboardShellPresentation()
+### Community 541 - "Integrations::ExchangeRates::Client"
+Cohesion: 0.31
+Nodes (3): Integrations, Integrations::ExchangeRates, Integrations::ExchangeRates::Client
 
 ### Community 543 - "Ai"
 Cohesion: 0.40
@@ -2919,9 +2937,9 @@ Nodes (6): mcp, Sentry, $schema, oauth, type, url
 Cohesion: 0.33
 Nodes (6): Failure modes to test, Long offline gap (TTL scenario), Required client behavior (`410` contract), The problem you described, v2 improvement: snapshot at trim boundary, What actually holds the data
 
-### Community 550 - "capacitor-app-resume.test.ts"
-Cohesion: 0.40
-Nodes (4): subscribeCapacitorAppResume(), mockAddListener, mockRemove, @capacitor/app
+### Community 550 - "useInfiniteMessages.ts"
+Cohesion: 0.31
+Nodes (8): useInfiniteMessages(), fetchMessagesPage(), ChartData, parseChartData(), parseContentWithCharts(), parseContentWithInlineCharts(), ParsedChart, removeChartBlocks()
 
 ### Community 552 - "Auth::Operations::ExchangeGoogleCode"
 Cohesion: 0.10
@@ -2931,17 +2949,17 @@ Nodes (11): Api, Api::V1, Api::V1::Auth, Api::V1::Auth::GoogleController, Api, A
 Cohesion: 0.40
 Nodes (4): Ai, Ai::Rag, Ai::Rag::Agent, Ai::Rag::Agent::Tools
 
-### Community 554 - "error"
-Cohesion: 0.07
-Nodes (97): cmdResolveModel(), cmdScaffold(), cmdStats(), cmdTodoMatchPhase(), buildNewProjectConfig(), cmdConfigNewProject(), ensureConfigFile(), setConfigValue() (+89 more)
+### Community 554 - "planningDir"
+Cohesion: 0.11
+Nodes (49): setConfigValue(), atomicWriteFileSync(), comparePhaseNum(), escapeRegex(), extractCurrentMilestone(), findPhaseInternal(), getArchivedPhaseDirs(), normalizePhaseName() (+41 more)
 
 ### Community 555 - "Ai"
 Cohesion: 0.40
 Nodes (4): Ai, Ai::Rag, Ai::Rag::Agent, Ai::Rag::Agent::Tools
 
 ### Community 556 - "verify.cjs"
-Cohesion: 0.09
-Nodes (29): CANONICAL_EXACT, CANONICAL_PATTERNS, isCanonicalPlanningFile(), cmdCommitToSubrepo(), execGit(), parseMustHavesBlock(), checkSchemaDrift(), detectSchemaFiles() (+21 more)
+Cohesion: 0.11
+Nodes (22): CANONICAL_EXACT, CANONICAL_PATTERNS, isCanonicalPlanningFile(), CONFIG_DEFAULTS, checkSchemaDrift(), detectSchemaFiles(), ORM_INFO, SCHEMA_PATTERNS (+14 more)
 
 ### Community 557 - "Ai"
 Cohesion: 0.40
@@ -3011,13 +3029,13 @@ Nodes (5): GRAPHIFY_CHANGED, GRAPHIFY_NO_BACKUP, PYTHONHASHSEED, resolve_graphif
 Cohesion: 0.40
 Nodes (3): Api, Api::V1, Api::V1::UsersController
 
-### Community 581 - "ExchangeRates::SyncDailyRatesJob"
-Cohesion: 0.15
-Nodes (6): ExchangeRates, ExchangeRates::SyncDailyRatesJob, ExchangeRates, ExchangeRates::Operations, ExchangeRates::Operations::SyncApiRates, ExchangeRates::Operations::SyncApiRates::Contract
+### Community 581 - "ExchangeRates::Operations::SyncApiRates"
+Cohesion: 0.25
+Nodes (4): ExchangeRates, ExchangeRates::Operations, ExchangeRates::Operations::SyncApiRates, ExchangeRates::Operations::SyncApiRates::Contract
 
-### Community 582 - "initCapacitorBridgeIfNeeded"
-Cohesion: 0.15
-Nodes (19): APPEARANCE_PLUGIN_HEADER, CACHE_CONTROL_PLUGIN_HEADER, CapacitorBridgeCap, ensureFintrNativePluginImplementations(), FILESHARE_PLUGIN_HEADER, FILESYSTEM_PLUGIN_HEADER, FINTR_NATIVE_PLUGIN_HEADERS, initCapacitorBridgeIfNeeded() (+11 more)
+### Community 582 - "in-app-apple-signin.ts"
+Cohesion: 0.21
+Nodes (11): subscribeCapacitorAppResume(), mockAddListener, mockRemove, AppleSignInOptions, generateRandomState(), initiateAppleSignIn(), verifyState(), InAppAppleSignInOptions (+3 more)
 
 ### Community 583 - "Achievements"
 Cohesion: 0.40
@@ -3099,21 +3117,41 @@ Nodes (3): Ai, Ai::Rag, Ai::Rag::CategoryFilter
 Cohesion: 0.60
 Nodes (3): be_changes_present(), main(), pre-commit-backend-rspec.sh script
 
-### Community 612 - "Transactions::Transaction"
-Cohesion: 0.04
-Nodes (23): Transactions, Transactions::Accounts, Transactions::Accounts::CalculatePendingBalancesJob, HasPaymentReferences, Repeatable, Transactions, Transactions::Transaction, Transactions (+15 more)
+### Community 609 - "Api::V1::Auth::UserController"
+Cohesion: 0.22
+Nodes (4): Api, Api::V1, Api::V1::Auth, Api::V1::Auth::UserController
+
+### Community 612 - "Transactions::Operations::Accounts::CalculateBalance"
+Cohesion: 0.07
+Nodes (15): Transactions, Transactions::Accounts, Transactions::Accounts::CalculatePendingBalancesJob, Transactions, Transactions::Operations, Transactions::Operations::Accounts, Transactions::Operations::Accounts::CalculateBalance, Transactions::Operations::Accounts::CalculateBalance::Contract (+7 more)
 
 ### Community 614 - "Api"
 Cohesion: 0.50
 Nodes (3): Api, Api::V1, Api::V1::Transactions
 
+### Community 615 - "Imports::Queries::ListImportRecords"
+Cohesion: 0.31
+Nodes (3): Imports, Imports::Queries, Imports::Queries::ListImportRecords
+
+### Community 616 - "Api::V1::Admin::CachesController"
+Cohesion: 0.25
+Nodes (4): Api, Api::V1, Api::V1::Admin, Api::V1::Admin::CachesController
+
 ### Community 617 - "Entities::Operations::UpdateEntity"
 Cohesion: 0.23
 Nodes (4): Entities, Entities::Operations, Entities::Operations::UpdateEntity, Entities::Operations::UpdateEntity::Contract
 
-### Community 625 - "downloadBlobAsFile"
+### Community 622 - "Api::V1::DashboardsController"
+Cohesion: 0.33
+Nodes (3): Api, Api::V1, Api::V1::DashboardsController
+
+### Community 623 - "Api::V1::Goals::DescriptionsController"
+Cohesion: 0.29
+Nodes (4): Api, Api::V1, Api::V1::Goals, Api::V1::Goals::DescriptionsController
+
+### Community 625 - "initCapacitorBridgeIfNeeded"
 Cohesion: 0.08
-Nodes (24): CacheVersionChecker(), waitForCapacitor(), blobToBase64(), downloadBlobAsFile(), mimeTypeForFilename(), sanitizeFilename(), waitForNativeExportSupport(), AppearancePlugin (+16 more)
+Nodes (27): CacheVersionChecker(), APPEARANCE_PLUGIN_HEADER, CACHE_CONTROL_PLUGIN_HEADER, CapacitorBridgeCap, ensureFintrNativePluginImplementations(), FILESHARE_PLUGIN_HEADER, FILESYSTEM_PLUGIN_HEADER, FINTR_NATIVE_PLUGIN_HEADERS (+19 more)
 
 ### Community 648 - "Fintr"
 Cohesion: 0.50
@@ -3127,13 +3165,45 @@ Nodes (3): migrate_table(), migrate_with_sql(), migrate-staging-to-timescaledb.s
 Cohesion: 0.50
 Nodes (4): How to Get the Apple Key File for Auth0, Apple Sign In Implementation Summary, Apple Sign In Setup Guide, Apple Sign In Troubleshooting: invalid_client Error
 
+### Community 651 - "Api::V1::Achievements::ProfilesController"
+Cohesion: 0.33
+Nodes (4): Api, Api::V1, Api::V1::Achievements, Api::V1::Achievements::ProfilesController
+
+### Community 652 - "Api::V1::Ai::UsagesController"
+Cohesion: 0.33
+Nodes (4): Api, Api::V1, Api::V1::Ai, Api::V1::Ai::UsagesController
+
 ### Community 653 - "Entities::Operations::CreateEntity"
 Cohesion: 0.24
 Nodes (4): Entities, Entities::Operations, Entities::Operations::CreateEntity, Entities::Operations::CreateEntity::Contract
 
-### Community 665 - "offline-loading-screen.spec.ts"
+### Community 656 - "Api::V1::Imports::SampleTemplatesController"
 Cohesion: 0.33
-Nodes (4): primeOfflineSyncComplete(), primeOfflineSyncReady(), installSplashCounter(), primeOfflineLoadingScreenTest()
+Nodes (4): Api, Api::V1, Api::V1::Imports, Api::V1::Imports::SampleTemplatesController
+
+### Community 657 - "Api::V1::Transactions::DraftsController"
+Cohesion: 0.33
+Nodes (4): Api, Api::V1, Api::V1::Transactions, Api::V1::Transactions::DraftsController
+
+### Community 658 - ".show"
+Cohesion: 0.33
+Nodes (3): Transactions, Transactions::Serializers, Transactions::Serializers::TransferSerializer
+
+### Community 659 - ".currency_changed"
+Cohesion: 0.40
+Nodes (3): Spaces, Spaces::Broadcasts, Spaces::Broadcasts::SettingsChange
+
+### Community 660 - "plugins/navigation-info.ts"
+Cohesion: 0.33
+Nodes (3): NavigationInfo, NavigationInfoPlugin, webFallback
+
+### Community 662 - "Ai::Serializers::ConversationSerializer"
+Cohesion: 0.40
+Nodes (3): Ai, Ai::Serializers, Ai::Serializers::ConversationSerializer
+
+### Community 665 - "Api"
+Cohesion: 0.50
+Nodes (3): Api, Api::V1, Api::V1::Transactions
 
 ### Community 738 - "capacitor.config.ts"
 Cohesion: 0.48
@@ -3142,10 +3212,6 @@ Nodes (4): config, NATIVE_APP_START_PATH, toNativeServerUrl(), @capacitor/cli
 ### Community 739 - "Android Icon Update Summary"
 Cohesion: 0.67
 Nodes (3): Creating 512x512px Icon from SVG Logo, Google Play Console App Icon Guide, Android Icon Update Summary
-
-### Community 747 - "Transactions::Broadcasts::TransactionChange"
-Cohesion: 0.08
-Nodes (14): Sync, Sync::Broadcasts, Sync::Broadcasts::PayloadHelper, Transactions, Transactions::Broadcasts, Transactions::Broadcasts::TransactionChange, Transactions, Transactions::Operations (+6 more)
 
 ### Community 748 - "(public)/page.tsx"
 Cohesion: 0.18
@@ -3159,9 +3225,9 @@ Nodes (3): Matplotlib AI Agent Incident by Miko, Matplotlib AI Agent Incident Ex
 Cohesion: 0.22
 Nodes (5): ${workspaceFolder}/apps/fintr-be/bin/sentry-mcp-wrapper.sh, sentry-fintr, sentry-fintr, sentry-fintr, sentry-fintr
 
-### Community 766 - "Api::V1::Finance::SubscriptionsController"
-Cohesion: 0.07
-Nodes (11): Api, Api::V1, Api::V1::Admin, Api::V1::Admin::Finance, Api::V1::Admin::Finance::FreeSubscriptionsController, Api, Api::V1, Api::V1::Finance (+3 more)
+### Community 766 - ".render_error"
+Cohesion: 0.04
+Nodes (23): Api, Api::V1, Api::V1::Admin, Api::V1::Admin::Finance, Api::V1::Admin::Finance::FreeSubscriptionsController, Api, Api::V1, Api::V1::Auth (+15 more)
 
 ### Community 773 - "pick-device-image.ts"
 Cohesion: 0.33
@@ -3183,29 +3249,29 @@ Nodes (8): Current Product Scope Document, Fintr Frontend Dark Mode Design Refer
 Cohesion: 0.50
 Nodes (3): Ai, Ai::Operations, Ai::Operations::Receipts
 
-### Community 925 - "Api::V1::EntitiesController"
-Cohesion: 0.10
-Nodes (9): Api, Api::V1, Api::V1::EntitiesController, Entities, Entities::Serializers, Entities::Serializers::EntityDetailSerializer, Entities, Entities::Serializers (+1 more)
+### Community 925 - "Entities::Serializers::EntityDetailSerializer"
+Cohesion: 0.40
+Nodes (3): Entities, Entities::Serializers, Entities::Serializers::EntityDetailSerializer
 
 ## Knowledge Gaps
-- **2609 isolated node(s):** `NEXT_PUBLIC_APP_BASE_URL`, `NEXT_OUTPUT_MODE`, `NODE_ENV`, `NEXT_PUBLIC_APP_BASE_URL`, `NEXT_OUTPUT_MODE` (+2604 more)
+- **2609 isolated node(s):** `EXPENSE`, `INCOME`, `TRANSFER`, `LOAN_DISBURSEMENT`, `LOAN_PAYMENT` (+2604 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4883 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **237 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **251 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Phase 1 — Transactions` connect `Transactions::Broadcasts::TransactionChange` to `@tanstack/react-query`, `Per-space change log sync (FIN-196)`?**
-  _High betweenness centrality (0.332) - this node is a cross-community bridge._
-- **What connects `NEXT_PUBLIC_APP_BASE_URL`, `NEXT_OUTPUT_MODE`, `NODE_ENV` to the rest of the system?**
+- **Why does `Phase 1 — Transactions` connect `Transactions::Broadcasts::TransactionChange` to `transactions/create-local-first.ts`, `ref_vitest`, `Per-space change log sync (FIN-196)`?**
+  _High betweenness centrality (0.343) - this node is a cross-community bridge._
+- **What connects `EXPENSE`, `INCOME`, `TRANSFER` to the rest of the system?**
   _2609 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `useAuthApi` be split into smaller, more focused modules?**
-  _Cohesion score 0.024759142235574433 - nodes in this community are weakly interconnected._
-- **Why does `upsertLocalIndexTransaction()` connect `@tanstack/react-query` to `axios`, `transactions/delete-local-first.ts`, `loans/local-cache.ts`, `Transactions::Broadcasts::TransactionChange`, `bootstrap-local-data.ts`, `Per-space change log sync (FIN-196)`, `detail-local.ts`, `drain-outbox.ts`, `offline-calculations.ts`, `transactions/local-cache.ts`, `ref_vitest`, `apply-loan-change.ts`?**
-  _High betweenness centrality (0.271) - this node is a cross-community bridge._
+- **Should `space-settings-tab.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.028891703015806014 - nodes in this community are weakly interconnected._
+- **Why does `upsertLocalIndexTransaction()` connect `ref_vitest` to `axios`, `transactions/delete-local-first.ts`, `transactions/create-local-first.ts`, `loans/local-cache.ts`, `bootstrap-v2.ts`, `bootstrap-local-data.ts`, `Per-space change log sync (FIN-196)`, `detail-local.ts`, `drain-outbox.ts`, `offline-calculations.ts`, `transactions/local-cache.ts`, `local-db/index.ts`, `useTransactionsRealtime.ts`, `Transactions::Broadcasts::TransactionChange`?**
+  _High betweenness centrality (0.280) - this node is a cross-community bridge._
 - **Should `axios` be split into smaller, more focused modules?**
-  _Cohesion score 0.03840817816721431 - nodes in this community are weakly interconnected._
-- **Why does `ApplicationRecord` connect `ApplicationRecord` to `Ai::Conversation`, `Sync::Operations::PullChanges`, `UserActivity`, `Auth::User`, `Transactions::Tag`, `.render_not_found`, `Achievements::Operations::UnlockAchievement`, `ExchangeRates::Operations::FetchRate`, `Ai::Interaction`, `Spaces::Space`, `Imports::Import`, `Achievements::Achievement`, `Transactions::Loan`, `ExchangeRates::CurrencyConversion`, `MonthlyFinancialSummary`, `Crm::Ticket`, `Transactions::Operations::Loans::CreateLoan`, `Finance::Operations::PaymentSessions::Webhooks::HandlePaymentSessionSucceeded`, `Finance::SpaceSubscription`, `Entities::Operations::UpsertMerchantAlias`, `ProductPulse::Operations::CreateFeedback`, `Goals::Operations::UpdateGoalDescription`, `Ai::Rag::Agent::Agent`, `Achievements::UserGamificationStat`, `Finance::BillingCycle`, `Finance::Operations::Entitlements::ResolveProAccess`, `Sync::Operations::BootstrapSpace`, `Spaces::SpaceUser`, `Imports::ImportRecord`, `Ai::RagEmbedding`, `Finance::Operations::Subscriptions::ApplySponsorCode`, `Transactions::Category`, `Entities::Entity`, `Finance::SubscriptionPlan`, `Transactions::Operations::BulkRecordTransactionVersions`, `Transactions::Queries::AccountBalanceTimeline`, `Finance::ProGrant`, `Budget`, `Onboarding`?**
-  _High betweenness centrality (0.110) - this node is a cross-community bridge._
-- **Should `account-list.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.1282051282051282 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07892107892107893 - nodes in this community are weakly interconnected._
+- **Why does `FailureHandler` connect `FailureHandler` to `Finance::Operations::Subscriptions::FindOrCreateBillingCycle`, `Finance::SpaceSubscription`, `Finance::Operations::Subscriptions::Webhooks::HandleCycleSucceeded`, `Transactions::Account`, `Finance::Operations::Subscriptions::GetCurrentSubscriptions`, `Onboardings::Operations::AccountsStep`, `Ai::Operations::Receipts::ExtractReceiptDataVision`, `Finance::Operations::Subscriptions::Webhooks::HandleCycleFailed`, `Onboardings::Operations::CurrencyStep`, `Imports::Operations::BulkImportTransactions`, `Transactions::Operations::Accounts::DeleteAccount`, `Ai::Operations::Receipts::CreateDraftFromReceiptResult`, `Finance::Operations::Subscriptions::RemoveFreeSubscription`, `Finance::Operations::Subscriptions::CreateBillingCycle`, `Transactions::Broadcasts::TransactionChange`, `Imports::Operations::Categories::FindOrCreateCategory`, `Finance::Operations::Subscriptions::CalculateProration`, `Finance::Operations::Subscriptions::Webhooks::HandleCycleRetrying`, `Ai::Operations::Receipts::CalculateConfidenceAi`, `Imports::Operations::UpdateImportRecord`, `Transactions::Operations::Accounts::UpdateCalculateBalance`, `Ai::Operations::Receipts::ProcessReceipt`, `Transactions::Operations::Loans::UpdateLoanPayment`, `Imports::Import`, `Finance::Operations::Subscriptions::Webhooks::HandlePlanInactivated`, `Imports::Operations::ImportSingleRecord`, `Transactions::Transaction`, `Imports::Operations::PrepareCategories`, `Transactions::Operations::Loans::CalculateLoanPaymentInterest`, `Transactions::Operations::DeleteAllInSeriesTransactions`, `Transactions::Operations::Loans::CreateLoan`, `Finance::Operations::Subscriptions::FindSpaceSubscriptionByXenditId`, `Transactions::Transfer`, `Finance::Operations::PaymentSessions::Webhooks::HandlePaymentSessionSucceeded`, `Finance::Operations::Subscriptions::UpdateSubscription`, `Finance::Operations::Subscriptions::CreateFreeSubscription`, `Transactions::Operations::UpdateTransaction`, `Finance::Operations::Subscriptions::ForceAttemptCycle`, `Finance::Operations::Subscriptions::SimulateCyclePayment`, `Finance::Operations::Subscriptions::Webhooks::HandleCycleCreated`, `Finance::Operations::Webhooks::HandleWebhook`, `Imports::Operations::GenerateSampleTemplate`, `Transactions::Operations::UpdateAllInSeriesTransactions`, `Transactions::Operations::Transfers::CreateTransfer`, `Finance::Operations::Customers::FindOrCreateCustomerForSpace`, `Ai::Operations::Receipts::FormatResult`, `Onboardings::Operations::SkipOnboarding`, `Transactions::Operations::Accounts::SaveAccount`, `Imports::ImportRecord`, `Transactions::Operations::Transfers::UpdateThisAndFutureTransfers`, `Transactions::Operations::Transfers::UpdateCalculateBalances`, `Transactions::Operations::Accounts::CalculateBalance`, `Finance::Operations::Subscriptions::CancelSubscription`, `Finance::Operations::Subscriptions::FindOrCreatePayment`, `Imports::Operations::ProcessImport`, `Transactions::Operations::Loans::CreateLoanPayment`, `Transactions::Operations::CreateTransaction`, `Transactions::Operations::Transfers::CreateTransferFeeTransaction`, `Transactions::Operations::Transfers::UpdateTransfer`, `Entities::Entity`, `Imports::Operations::RevertImport`, `Finance::Operations::Subscriptions::Webhooks::HandlePlanActivated`, `Transactions::Operations::Accounts::ShowAccounts`, `Finance::Operations::Customers::CreateCustomer`, `Loans::Operations::UpdateLoan`, `Transactions::Operations::Accounts::VerifyBalanceIntegrity`?**
+  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+- **Should `ref_vitest` be split into smaller, more focused modules?**
+  _Cohesion score 0.02137838742054199 - nodes in this community are weakly interconnected._
