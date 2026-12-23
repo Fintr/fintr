@@ -30,6 +30,15 @@ describe("transactionRowTitle", () => {
       }),
     ).toBe("Medicine");
   });
+
+  it("does not crash when description and fallback are null", () => {
+    expect(
+      transactionRowTitle({
+        description: null,
+        fallback: null,
+      }),
+    ).toBe("");
+  });
 });
 
 describe("transactionSecondaryLine", () => {

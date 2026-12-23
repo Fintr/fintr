@@ -4020,8 +4020,8 @@
     "semantic_hash": ""
   },
   "apps/fintr-fe/android/app/capacitor.build.gradle": {
-    "mtime": 1798020232.9153755,
-    "seen": 1798020279.739886,
+    "mtime": 1798020378.9818184,
+    "seen": 1798020552.134758,
     "ast_hash": "831d901008ff731a81fb0dccf23a0531",
     "semantic_hash": "831d901008ff731a81fb0dccf23a0531"
   },
@@ -4098,8 +4098,8 @@
     "semantic_hash": "e09009f426117a6529cb28bef144353f"
   },
   "apps/fintr-fe/android/capacitor.settings.gradle": {
-    "mtime": 1798020232.9152186,
-    "seen": 1798020279.739894,
+    "mtime": 1798020378.981703,
+    "seen": 1798020552.134767,
     "ast_hash": "af12d550c331a19ffa2aa38e585cbdeb",
     "semantic_hash": "af12d550c331a19ffa2aa38e585cbdeb"
   },
@@ -4398,8 +4398,8 @@
     "semantic_hash": "ed66807e751dca6d2bf07949d701381b"
   },
   "apps/fintr-fe/next.config.ts": {
-    "mtime": 1798020221.9261324,
-    "seen": 1798020279.739935,
+    "mtime": 1798020367.2215416,
+    "seen": 1798020552.134808,
     "ast_hash": "bfd53f9579908c7056518ee62ee7d920",
     "semantic_hash": ""
   },
@@ -7614,9 +7614,9 @@
     "semantic_hash": "cb206a6d9c88ea716455f96c290a71c8"
   },
   "apps/fintr-fe/src/types/transactionTypes.ts": {
-    "mtime": 1798020271.770999,
-    "seen": 1798020279.74076,
-    "ast_hash": "48938ab05dff6822fb020adb2ad3d567",
+    "mtime": 1798020279.9955356,
+    "seen": 1798020552.135638,
+    "ast_hash": "7c67e50f99408e0f83edaa7d633cbfb5",
     "semantic_hash": ""
   },
   "apps/fintr-fe/src/utils/accountCategoryIcon.ts": {
@@ -7638,10 +7638,10 @@
     "semantic_hash": "b2d8e08c15e95aaa717f6b5c6e2fcd5f"
   },
   "apps/fintr-fe/src/utils/activityDisplay.ts": {
-    "mtime": 1798020271.7712636,
-    "seen": 1798020279.740766,
-    "ast_hash": "ed5e3a934720f35b5d376ae9607e9a53",
-    "semantic_hash": "ed5e3a934720f35b5d376ae9607e9a53"
+    "mtime": 1798020279.995664,
+    "seen": 1798020552.135645,
+    "ast_hash": "54acfb94772d50869f33f7a4208a4423",
+    "semantic_hash": ""
   },
   "apps/fintr-fe/src/utils/amountPickerTargetCurrency.test.ts": {
     "mtime": 1790246815.5386212,
@@ -10890,10 +10890,10 @@
     "semantic_hash": "3279e23fe241450d96b517cc91efff4d"
   },
   "apps/fintr-fe/src/utils/activityDisplay.test.ts": {
-    "mtime": 1798020271.7711592,
-    "seen": 1798020279.740766,
-    "ast_hash": "36b29049385c7695e971d7da67e301bf",
-    "semantic_hash": "36b29049385c7695e971d7da67e301bf"
+    "mtime": 1798020279.9956093,
+    "seen": 1798020552.135644,
+    "ast_hash": "399dc6eefea1413146b2417063e014b7",
+    "semantic_hash": ""
   },
   "apps/fintr-fe/src/utils/categoryAppearance.test.ts": {
     "mtime": 1790246815.5403197,
@@ -12228,16 +12228,16 @@
     "semantic_hash": "43419d0b46d391e0ce2fc526921e1c8f"
   },
   "apps/fintr-fe/src/utils/transactionDescription.test.ts": {
-    "mtime": 1798020271.7715142,
-    "seen": 1798020279.740818,
-    "ast_hash": "70bc0cb5d570153cb3e763be302611cf",
-    "semantic_hash": "70bc0cb5d570153cb3e763be302611cf"
+    "mtime": 1798020279.9957187,
+    "seen": 1798020552.135697,
+    "ast_hash": "0d77af06a9b70b4e6252106dcaf32f12",
+    "semantic_hash": ""
   },
   "apps/fintr-fe/src/utils/transactionDescription.ts": {
-    "mtime": 1798020271.7716184,
-    "seen": 1798020279.740818,
-    "ast_hash": "e506383156d92b05910a07f50b4b2e11",
-    "semantic_hash": "e506383156d92b05910a07f50b4b2e11"
+    "mtime": 1798020279.9957693,
+    "seen": 1798020552.135697,
+    "ast_hash": "612e22c1186193b43b71753db77623c8",
+    "semantic_hash": ""
   },
   "apps/fintr-fe/src/utils/transactionEditDirty.test.ts": {
     "mtime": 1793479272.6000574,
@@ -12324,10 +12324,10 @@
     "semantic_hash": "1474d5d77b9480a60e98c7c77ef0d75a"
   },
   "apps/fintr-fe/src/components/dashboard/tabs/transactions/list-view.test.tsx": {
-    "mtime": 1798020271.769183,
-    "seen": 1798020279.74018,
-    "ast_hash": "6028131cf8d266887a5ec16e051fd43c",
-    "semantic_hash": "6028131cf8d266887a5ec16e051fd43c"
+    "mtime": 1798020279.9954476,
+    "seen": 1798020552.135055,
+    "ast_hash": "c2eac69ca38926148742135c0c62c289",
+    "semantic_hash": ""
   },
   "apps/fintr-fe/src/hooks/async/useEntitiesMutations.ts": {
     "mtime": 1790246815.4450822,

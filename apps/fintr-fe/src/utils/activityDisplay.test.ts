@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { activityShowsCalculatedIndicator } from "./activityDisplay";
-import { CombinedTransactionTypeEnum } from "@/types/transactionTypes";
+import {
+  activityCategoryLine,
+  activityShowsCalculatedIndicator,
+} from "./activityDisplay";
+import {
+  ActivitiesTypeEnum,
+  CombinedTransactionTypeEnum,
+} from "@/types/transactionTypes";
 
 describe("activityShowsCalculatedIndicator", () => {
   it("returns true for loan activities", () => {
@@ -36,5 +42,16 @@ describe("activityShowsCalculatedIndicator", () => {
         type: CombinedTransactionTypeEnum.EXPENSE,
       }),
     ).toBe(false);
+  });
+});
+
+describe("activityCategoryLine", () => {
+  it("returns an empty string when a transfer has no category", () => {
+    expect(
+      activityCategoryLine({
+        type: ActivitiesTypeEnum.TRANSFER,
+        categoryName: null,
+      }),
+    ).toBe("");
   });
 });
