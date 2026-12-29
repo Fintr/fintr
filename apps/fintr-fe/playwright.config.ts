@@ -25,8 +25,8 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
 
-  /* Balance speed vs memory on GitHub-hosted runners (workers=1 timed out; 4 risked OOM). */
-  workers: process.env.CI ? 2 : undefined,
+  /* Serial on CI: parallel workers share one webServer and cause widespread e2e flakes. */
+  workers: process.env.CI ? 1 : undefined,
 
   /* Reporter to use */
   reporter: "html",
