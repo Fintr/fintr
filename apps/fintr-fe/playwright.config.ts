@@ -121,6 +121,7 @@ export default defineConfig({
       NEXT_PUBLIC_BE_URL: baseURL,
       // Dashboard e2e mocks the API; skip blocking full-screen offline import (sync still runs in background).
       NEXT_PUBLIC_E2E_SKIP_OFFLINE_IMPORT: "true",
+      NEXT_PUBLIC_ERUDA: "false",
     },
   },
 })

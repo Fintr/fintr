@@ -22,6 +22,13 @@ export async function primeFintrE2eSession(
 
   await primeWeeklyFeedbackDismissed(page)
 
+  await page.addInitScript(() => {
+  const style = document.createElement("style")
+  style.textContent =
+    "#eruda, .eruda-container, .eruda-entry-btn { display: none !important; pointer-events: none !important; }"
+  document.documentElement.appendChild(style)
+  })
+
   await page.addInitScript(
     ({ syncVersion, sc, sub, tutorialAt, proAccess }) => {
       window.localStorage.setItem(

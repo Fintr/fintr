@@ -253,7 +253,9 @@ async function openAddTransaction(page: Page) {
 
 async function selectAmountCurrency(page: Page, currencyCode: string) {
   await page.getByRole("button", { name: "Amount currency" }).click()
-  await page.getByPlaceholder("Search by name or code...").fill(currencyCode)
+  const search = page.getByPlaceholder("Search by name or code...")
+  await expect(search).toBeVisible({ timeout: 10_000 })
+  await search.fill(currencyCode)
   await page.getByRole("button", { name: new RegExp(`${currencyCode}\\)`, "i") }).first().click()
 }
 
