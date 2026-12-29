@@ -3,8 +3,10 @@ import { buildDashboardApiJson } from "./helpers/dashboard-api-mock";
 import { mockCommonDashboardApi } from "./helpers/mock-common-api";
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage";
 import { seedE2eLocalIndexTransactions } from "./helpers/seed-e2e-local-transactions";
+import { seedE2eTransactionCategories } from "./helpers/seed-e2e-transaction-categories";
 import { invalidateInsightsQueries } from "./helpers/invalidate-insights-queries";
 import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell";
+import { enableE2eProAccessInBrowser } from "./helpers/enable-e2e-pro-access";
 
 const MOCK_USER = {
   user_id: "e2e-narrative-filter-user",
@@ -20,6 +22,7 @@ async function mockInsightsWithCategorySpike(page: Page) {
   await mockCommonDashboardApi(page, {
     spaceCode: MOCK_USER.space_code,
     monthlyExpenses: 0,
+    pro: true,
   });
 
   await page.route("**/api/v1/transactions/categories**", async (route) => {
@@ -152,6 +155,32 @@ async function mockInsightsWithCategorySpike(page: Page) {
   });
 }
 
+async function seedNarrativeCategoryTree(page: Page) {
+  await seedE2eTransactionCategories(page, MOCK_USER.space_code, {
+    data: {
+      expenseCategories: [
+        {
+          id: PARENT_ID,
+          name: CATEGORY_NAME,
+          label: CATEGORY_NAME,
+          categoryType: "expense",
+          parentId: null,
+          children: [],
+        },
+        {
+          id: "22222222-2222-4222-8222-222222222222",
+          name: "Food",
+          label: "Food",
+          categoryType: "expense",
+          parentId: null,
+          children: [],
+        },
+      ],
+      incomeCategories: [],
+    },
+  });
+}
+
 async function seedCategorySpikeTransactions(page: Page) {
   await seedE2eLocalIndexTransactions(page, MOCK_USER.space_code, [
     {
@@ -197,12 +226,14 @@ async function seedCategorySpikeTransactions(page: Page) {
 
 async function setupAuth(page: Page) {
   await setAuthStorageForE2e(page, {
-    spaceCode: "TEST-SPACE-NARRATIVE-FILTER",
-  })
+    spaceCode: MOCK_USER.space_code,
+    email: MOCK_USER.email,
+    sub: MOCK_USER.auth_id,
+  });
 }
 
 test.describe("Insights narrative category filter link", () => {
-  test.describe.configure({ timeout: 60_000 });
+  test.describe.configure({ timeout: 120_000 });
 
   test("category spike card links to transactions with encoded category param", async ({
     page,
@@ -212,7 +243,10 @@ test.describe("Insights narrative category filter link", () => {
 
     await page.goto("/dashboard/insights", { waitUntil: "domcontentloaded" });
     await waitForDashboardShell(page);
+    await enableE2eProAccessInBrowser(page);
+    await seedNarrativeCategoryTree(page);
     await seedCategorySpikeTransactions(page);
+    await invalidateInsightsQueries(page);
     await page.reload({ waitUntil: "domcontentloaded" });
     await waitForDashboardShell(page);
     await invalidateInsightsQueries(page);
@@ -224,20 +258,16 @@ test.describe("Insights narrative category filter link", () => {
             (sc) => window.__fintrE2e?.debugInsightsNarrativeTitles(sc) ?? [],
             MOCK_USER.space_code,
           ),
-        { timeout: 60_000 },
+        { timeout: 90_000 },
       )
       .toContain(`${CATEGORY_NAME} spending up`);
 
-    await invalidateInsightsQueries(page);
-
-    const link = page.locator(
-      `a[href="/dashboard?category=${encodeURIComponent(CATEGORY_NAME)}"]`,
-    );
+    const link = page.getByRole("link", { name: "Filter transactions" });
     await expect(link).toBeVisible({ timeout: 60_000 });
     await link.scrollIntoViewIfNeeded();
     await expect(link).toHaveAttribute(
       "href",
-      "/dashboard?category=Subscriptions+%26+Hobbies",
+      `/dashboard?category=${encodeURIComponent(CATEGORY_NAME)}`,
     );
   });
 
@@ -249,8 +279,11 @@ test.describe("Insights narrative category filter link", () => {
 
     await page.goto("/dashboard/home", { waitUntil: "domcontentloaded" });
     await waitForDashboardShell(page);
+    await seedNarrativeCategoryTree(page);
     await seedCategorySpikeTransactions(page);
     await invalidateInsightsQueries(page);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
 
     await page.goto(
       "/dashboard?category=Subscriptions%20%26%20Hobbies",

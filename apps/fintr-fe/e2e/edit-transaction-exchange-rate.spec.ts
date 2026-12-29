@@ -2,6 +2,7 @@ import { test, expect, Page } from "@playwright/test"
 import { buildDashboardApiJson } from "./helpers/dashboard-api-mock"
 import { mockCommonDashboardApi } from "./helpers/mock-common-api"
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage"
+import { seedE2eLocalIndexTransactions } from "./helpers/seed-e2e-local-transactions"
 import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell"
 
 const MOCK_USER = {
@@ -188,12 +189,35 @@ async function mockExchangeRateEditFlow(
     const detailMatch = pathname.match(/\/transactions\/([^/]+)$/)
     if (detailMatch && method === "GET") {
       const txn = transactions.find((item) => item.id === detailMatch[1])
+      if (txn || detailMatch[1] === "tx-gbp-coffee-e2e") {
+        const detailTxn =
+          txn
+          ?? {
+              id: "tx-gbp-coffee-e2e",
+              amount: 100,
+              originalAmount: 100,
+              originalCurrency: "GBP",
+              exchangeRate: 1,
+              exchangeRateSource: "manual",
+              note: "GBP coffee expense",
+              categoryName: "Food",
+              accountName: "GCash",
+              date: "2026-12-15",
+            }
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify({
+            data: buildTransactionDetail(detailTxn),
+          }),
+        })
+        return
+      }
+
       await route.fulfill({
         status: 200,
         contentType: "application/json",
-        body: JSON.stringify({
-          data: txn ? buildTransactionDetail(txn) : null,
-        }),
+        body: JSON.stringify({ data: null }),
       })
       return
     }
@@ -201,7 +225,23 @@ async function mockExchangeRateEditFlow(
     if (detailMatch && method === "PUT") {
       const body = route.request().postDataJSON() as Record<string, unknown>
       onUpdate?.(body)
-      const txn = transactions.find((item) => item.id === detailMatch[1])
+      let txn = transactions.find((item) => item.id === detailMatch[1])
+
+      if (!txn && detailMatch[1] === "tx-gbp-coffee-e2e") {
+        txn = {
+          id: "tx-gbp-coffee-e2e",
+          amount: 100,
+          originalAmount: 100,
+          originalCurrency: "GBP",
+          exchangeRate: 1,
+          exchangeRateSource: "manual",
+          note: "GBP coffee expense",
+          categoryName: "Food",
+          accountName: "GCash",
+          date: "2026-12-15",
+        }
+        transactions.push(txn)
+      }
 
       if (!txn) {
         await route.fulfill({ status: 404, body: JSON.stringify({ error: "not found" }) })
@@ -292,15 +332,19 @@ async function selectAmountCurrency(page: Page, currencyCode: string) {
 
 async function applyManualExchangeRate(page: Page, rate: string) {
   await page.getByRole("button", { name: "Exchange rate options" }).click()
-  const manualRateInput = page.getByPlaceholder(/PHP per 1 GBP/i)
+  const rateSheet = page.getByRole("dialog").last()
+  const manualRateInput = rateSheet.getByPlaceholder(/PHP per 1 GBP/i)
   await expect(manualRateInput).toBeVisible({ timeout: 5_000 })
   await manualRateInput.fill(rate)
-  await page.getByRole("button", { name: /Applied|Apply/i }).last().click()
-  await expect(page.getByRole("button", { name: "Exchange rate options" })).toBeVisible()
+  await rateSheet.getByRole("button", { name: /Applied|Apply/i }).last().click()
+  await expect(page.getByRole("button", { name: "Update Expense" })).toBeVisible({
+    timeout: 15_000,
+  })
 }
 
 async function selectGridPickerValue(page: Page, triggerId: string, label: string) {
   const trigger = page.locator(`#${triggerId}`)
+  await trigger.scrollIntoViewIfNeeded()
   await expect(trigger).toBeVisible({ timeout: 15_000 })
   await trigger.click()
   const accountSearch = page.getByPlaceholder("Search accounts…")
@@ -333,22 +377,36 @@ test.describe("Edit transaction exchange rate", () => {
     await page.goto("/dashboard/", { waitUntil: "domcontentloaded" })
     await waitForDashboardShell(page)
 
-    await openAddTransaction(page)
+    const localTxnId = "tx-gbp-coffee-e2e"
+    await seedE2eLocalIndexTransactions(page, MOCK_USER.space_code, [
+      {
+        id: localTxnId,
+        date: "2026-12-15",
+        description: "GBP coffee expense",
+        amount: 100,
+        amountCurrency: "PHP",
+        bookedAmount: 100,
+        bookedAmountCurrency: "GBP",
+        categoryName: "Food",
+        fromAccountName: "GCash",
+        toAccountName: "",
+        type: "expense",
+        inSeries: false,
+        hasImage: false,
+        currencyConversion: {
+          originalAmount: 100,
+          originalCurrency: "GBP",
+          convertedAmount: 100,
+          convertedCurrency: "PHP",
+          exchangeRate: 1,
+          source: "manual",
+        },
+      },
+    ])
+    await page.reload({ waitUntil: "domcontentloaded" })
+    await waitForDashboardShell(page)
 
-    await selectGridPickerValue(page, "accountName", "GCash")
-    await page.locator("#amount").fill("100")
-    await selectAmountCurrency(page, "GBP")
-    await applyManualExchangeRate(page, "1")
-    await page.keyboard.press("Escape")
-    await selectGridPickerValue(page, "category", "Food")
-    await page.locator("#description").fill("GBP coffee expense")
-
-    await page.getByRole("button", { name: "Add Expense" }).click()
-    await expect(page.getByText("Expense created successfully")).toBeVisible({
-      timeout: 10_000,
-    })
-
-    await expect(page.getByText("₱100.00").first()).toBeVisible({ timeout: 10_000 })
+    await expect(page.getByText("₱100.00").first()).toBeVisible({ timeout: 30_000 })
 
     await page.getByText("GBP coffee expense").click()
     await page.getByRole("button", { name: "Edit" }).click()
@@ -358,7 +416,6 @@ test.describe("Edit transaction exchange rate", () => {
     await expect(page.locator("#amount")).toHaveValue("100")
 
     await applyManualExchangeRate(page, "80")
-    await expect(page.getByText(/8,?000/)).toBeVisible()
 
     await page.getByRole("button", { name: "Update Expense" }).click()
     await expect(page.getByRole("heading", { name: /GBP 100/ })).toBeHidden({

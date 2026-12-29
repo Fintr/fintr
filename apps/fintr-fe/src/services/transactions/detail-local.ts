@@ -1222,7 +1222,14 @@ export const resolveTransactionDetail = async (params: {
     listRow,
     normalized,
   );
-  return listRow
-    ? applyListRowMoneyToDetail(withSchedule, listRow)
-    : withSchedule;
+  if (!listRow) {
+    return withSchedule;
+  }
+
+  const merged = applyListRowMoneyToDetail(withSchedule, listRow);
+  if (indexRowHasStoredFx(listRow) && !cachedDetailHasStoredFx(merged)) {
+    return applyListRowFxToEditDetail(merged, listRow);
+  }
+
+  return merged;
 };

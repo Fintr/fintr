@@ -110,7 +110,10 @@ async function mockInstallmentStoredRateEditFlow(
     },
   ];
 
-  await mockCommonDashboardApi(page, { monthlyExpenses: 0 });
+  await mockCommonDashboardApi(page, {
+    monthlyExpenses: 0,
+    spaceCode: MOCK_USER.space_code,
+  });
 
   await page.route("**/api/v1/entities**", async (route) => {
     if (route.request().method() !== "GET") {
@@ -365,6 +368,9 @@ test.describe("Installment edit stored exchange rate", () => {
     await page.reload({ waitUntil: "domcontentloaded" });
     await waitForDashboardShell(page);
 
+    await expect(page.getByText(payment.description).first()).toBeVisible({
+      timeout: 30_000,
+    });
     await openInstallmentEditDialog(page, payment.description);
     await expectPlanTotalInGbp(page);
     await expectStoredRateVisible(page);

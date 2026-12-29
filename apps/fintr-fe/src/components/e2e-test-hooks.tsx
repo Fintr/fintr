@@ -10,6 +10,7 @@ import {
   loadCachedTransactionsInRange,
   upsertLocalIndexTransaction,
 } from "@/services/transactions/local-cache";
+import { cacheTransactionCategoriesResponse } from "@/services/transactions/categories/local-cache";
 import { getCurrentMonthDates } from "@/utils/dateUtils";
 import type { IndexTransaction } from "@/types/transactionTypes";
 
@@ -24,6 +25,10 @@ declare global {
       setProAccess: (pro: boolean) => void;
       invalidateInsightsQueries: () => Promise<void>;
       debugInsightsNarrativeTitles: (spaceCode: string) => Promise<string[]>;
+      seedTransactionCategories: (
+        spaceCode: string,
+        payload: unknown,
+      ) => Promise<void>;
     };
   }
 }
@@ -74,6 +79,12 @@ export function E2eTestHooks() {
       invalidateInsightsQueries: async () => {
         await queryClient.invalidateQueries({
           queryKey: ["insights"],
+        });
+      },
+      seedTransactionCategories: async (spaceCode, payload) => {
+        await cacheTransactionCategoriesResponse(spaceCode, payload);
+        await queryClient.invalidateQueries({
+          queryKey: ["transactionCategories"],
         });
       },
       debugInsightsNarrativeTitles: async (spaceCode: string) => {
