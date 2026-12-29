@@ -2,7 +2,7 @@ import "fake-indexeddb/auto";
 
 import { QueryClient } from "@tanstack/react-query";
 import type { AxiosInstance } from "axios";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { resetLocalDbForTests } from "@/lib/local-db";
 import type { DashboardData } from "@/types/spaceTypes";
@@ -31,7 +31,15 @@ import {
 import { loadCachedBudgetsResponse } from "@/services/budgets/local-cache";
 import { loadCachedDashboardResponse } from "@/services/spaces/local-cache";
 import { loadCachedGamificationProfile } from "@/services/achievements/local-cache";
+import * as dateUtils from "@/utils/dateUtils";
 import { getCurrentMonthDates } from "@/utils/dateUtils";
+
+const mockAugust2026CurrentMonth = (): void => {
+  vi.spyOn(dateUtils, "getCurrentMonthDates").mockReturnValue({
+    firstDay: "2026-08-01",
+    lastDay: "2026-08-31",
+  });
+};
 
 const sampleDashboard = (): DashboardData => ({
   id: "dash-1",
@@ -184,6 +192,7 @@ describe("bootstrap-local-data", () => {
   });
 
   it("seeds React Query from IndexedDB snapshots", async () => {
+    mockAugust2026CurrentMonth();
     const queryClient = new QueryClient();
     const api = createApiMock();
     const params = {
@@ -442,6 +451,7 @@ describe("bootstrap-local-data", () => {
   });
 
   it("refreshOnlineLocalCaches pulls the active workspace and invalidates queries", async () => {
+    mockAugust2026CurrentMonth();
     const queryClient = new QueryClient();
     const api = createApiMock();
     const { firstDay, lastDay } = getCurrentMonthDates();

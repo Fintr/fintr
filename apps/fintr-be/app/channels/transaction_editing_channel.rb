@@ -83,7 +83,7 @@ class TransactionEditingChannel < ApplicationCable::Channel
       stream_name,
       {
         type: "editors",
-        editors:,
+        editors:
       },
     )
   end

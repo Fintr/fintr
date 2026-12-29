@@ -3,13 +3,14 @@
 require "rails_helper"
 
 RSpec.describe Entities::MerchantImageFinder do
+  # rubocop:disable RSpec/SubjectStub -- stubs isolate Wikipedia HTTP, not behavior under test
   subject(:finder) { described_class.new(merchant_name: "Jollibee") }
 
   let(:image_payload) do
     {
       bytes: "image-bytes",
       content_type: "image/jpeg",
-      filename: "merchant-photo.jpg",
+      filename: "merchant-photo.jpg"
     }
   end
 
@@ -17,7 +18,7 @@ RSpec.describe Entities::MerchantImageFinder do
     {
       thumbnail_url: "https://upload.wikimedia.org/wikipedia/en/thumb/j/jollibee.png",
       title: "Jollibee",
-      source_url: "https://en.wikipedia.org/wiki/Jollibee",
+      source_url: "https://en.wikipedia.org/wiki/Jollibee"
     }
   end
 
@@ -53,4 +54,5 @@ RSpec.describe Entities::MerchantImageFinder do
 
     expect(finder.find_all).to eq([candidate])
   end
+  # rubocop:enable RSpec/SubjectStub
 end

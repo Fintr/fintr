@@ -70,7 +70,7 @@ module Transactions
           category_type: category.category_type,
           parent_id: category.parent_id,
           icon: category.icon,
-          color: category.color,
+          color: category.color
         }
       end
     end

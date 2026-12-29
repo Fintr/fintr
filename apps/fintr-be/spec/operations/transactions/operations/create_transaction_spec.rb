@@ -605,7 +605,7 @@ RSpec.describe Transactions::Operations::CreateTransaction do
           account_name: account.name,
           schedule_type: "repeat",
           repeat_interval: "every_week",
-          tag_ids: [tag.id],
+          tag_ids: [tag.id]
         }
       end
 
@@ -638,7 +638,7 @@ RSpec.describe Transactions::Operations::CreateTransaction do
           account_name: account.name,
           schedule_type: "installment",
           installment_period: 12,
-          tag_ids: [tag.id],
+          tag_ids: [tag.id]
         }
       end
 
@@ -666,7 +666,7 @@ RSpec.describe Transactions::Operations::CreateTransaction do
           installment_period: 24,
           original_currency: "GBP",
           exchange_rate: 70.0,
-          exchange_rate_source: "manual",
+          exchange_rate_source: "manual"
         }
       end
 
@@ -1061,7 +1061,7 @@ RSpec.describe Transactions::Operations::CreateTransaction do
           category_name: expense_category.name,
           account_name: account.name,
           schedule_type: "one_time",
-          client_mutation_id: mutation_id,
+          client_mutation_id: mutation_id
         }
       end
 

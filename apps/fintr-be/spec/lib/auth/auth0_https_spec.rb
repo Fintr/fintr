@@ -19,8 +19,8 @@ RSpec.describe Auth::Auth0Https do
             "AF_INET",
             0,
             "tenant.example.auth0.com",
-            "1.2.3.4",
-          ],
+            "1.2.3.4"
+          ]
         ]
       )
     end

@@ -41,7 +41,7 @@ class CreateAchievementsTables < ActiveRecord::Migration[8.0]
     end
 
     add_index :user_achievements,
-              [ :user_id, :achievement_id ],
+              [:user_id, :achievement_id],
               unique: true,
               name: "index_user_achievements_on_user_and_achievement"
     add_index :user_achievements, :earned_at

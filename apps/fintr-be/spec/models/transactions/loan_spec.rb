@@ -523,7 +523,7 @@ RSpec.describe Transactions::Loan, type: :model do
       it 'marks the late payment against that due date' do
         schedule = loan.generate_amortization_schedule
 
-        expect(schedule.first[:is_actual]).to eq(true)
+        expect(schedule.first[:is_actual]).to be(true)
       end
 
       it 'does not move the next due date to one month after the cash date' do

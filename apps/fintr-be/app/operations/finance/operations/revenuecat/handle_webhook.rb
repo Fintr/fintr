@@ -21,7 +21,7 @@ module Finance
           provided = authorization.to_s
           candidates = [
             provided,
-            provided.delete_prefix("Bearer ").strip,
+            provided.delete_prefix("Bearer ").strip
           ]
           allowed = candidates.any? { |candidate| secure_match?(candidate, expected) }
           return Failure(unauthorized: true) unless allowed

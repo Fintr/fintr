@@ -9,38 +9,38 @@ module Finance
         key: "dashboard_insights",
         name: "Dashboard Insights",
         description: "Insights, Financial Health Score, expense breakdown, and weekly spending.",
-        available: true,
+        available: true
       },
       {
         key: "ai_receipt_scanning",
         name: "AI receipt scanning",
         description: "Scan a receipt and record the transaction.",
-        available: true,
+        available: true
       },
       {
         key: "ai_chat",
         name: "AI chat",
         description: "Ask questions about your money. 30 chats per month.",
-        available: true,
+        available: true
       },
       {
         key: "bulk_ai_receipt_scanning",
         name: "Bulk AI receipt scanning",
         description: "Scan many receipts in one pass.",
-        available: false,
+        available: false
       },
       {
         key: "tag_images",
         name: "Tag images",
         description: "Sample styles and generated images for tags.",
-        available: true,
+        available: true
       },
       {
         key: "split_with_people",
         name: "Split with people",
         description: "Split a bill and track what each person owes you.",
-        available: true,
-      },
+        available: true
+      }
     ].freeze
 
     def self.description

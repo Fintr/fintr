@@ -11,7 +11,7 @@ RSpec.describe Ai::Operations::Usages::CreateUsage, type: :operation do
     {
       user_id: user.id,
       space_id: space.id,
-      ai_type: "pure_ai_ocr",
+      ai_type: "pure_ai_ocr"
     }
   end
 
@@ -289,7 +289,6 @@ RSpec.describe Ai::Operations::Usages::CreateUsage, type: :operation do
 
         expect(usage.ai_type).to eq("pure_ai_ocr")
       end
-
     end
 
     describe "#transform_result" do

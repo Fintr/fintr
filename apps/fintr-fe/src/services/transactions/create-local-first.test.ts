@@ -227,19 +227,23 @@ describe("createTransactionLocalFirst", () => {
       new Error("Failed to create transaction"),
     );
 
-    const result = await createTransactionLocalFirst({} as never, {
-      spaceId: "space-a",
-      data: {
-        amount: 100,
-        description: "Rent",
-        transactionType: "expense",
-        categoryName: "Home",
-        accountName: "Cash",
-        date: "2026-06-08",
-        scheduleType: ScheduleTypeEnum.REPEAT,
-        repeatInterval: "every_month",
+    const result = await createTransactionLocalFirst(
+      {} as never,
+      {
+        spaceId: "space-a",
+        data: {
+          amount: 100,
+          description: "Rent",
+          transactionType: "expense",
+          categoryName: "Home",
+          accountName: "Cash",
+          date: "2026-06-08",
+          scheduleType: ScheduleTypeEnum.REPEAT,
+          repeatInterval: "every_month",
+        },
       },
-    });
+      { today: "2026-09-30" },
+    );
 
     expect(result.pendingSync).toBe(true);
     expect(result.localSeriesTransactions.length).toBeGreaterThan(1);
@@ -250,7 +254,7 @@ describe("createTransactionLocalFirst", () => {
     const rows = await loadCachedTransactionsInRange(
       "space-a",
       "2026-06-01",
-      "2026-09-30",
+      "2026-10-31",
     );
     expect(rows.length).toBe(result.localSeriesTransactions.length);
     expect(rows.map((row) => row.date).sort()).toEqual(

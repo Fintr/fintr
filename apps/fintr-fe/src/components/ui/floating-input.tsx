@@ -17,8 +17,8 @@ const FloatingInput = React.forwardRef<HTMLInputElement, FloatingInputProps>(
           id={inputId}
           ref={ref}
           className={cn(
-            "block px-2.5 pb-2.5 pt-4 w-full text-sm text-primary bg-transparent rounded-lg border border-input appearance-none",
-            "focus:outline-none focus:ring-0 focus:border-primary peer",
+            "block px-2.5 pb-2.5 pt-4 w-full text-sm text-foreground bg-transparent rounded-lg border border-input appearance-none",
+            "focus:outline-none focus:ring-0 focus:border-primary dark:focus:border-primary-dark-mode peer",
             "transition-colors duration-200",
             className
           )}

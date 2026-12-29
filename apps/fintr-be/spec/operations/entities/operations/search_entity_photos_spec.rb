@@ -13,13 +13,13 @@ RSpec.describe Entities::Operations::SearchEntityPhotos do
       {
         thumbnail_url: "https://upload.wikimedia.org/wikipedia/en/thumb/j/jollibee.png",
         title: "Jollibee",
-        source_url: "https://en.wikipedia.org/wiki/Jollibee",
+        source_url: "https://en.wikipedia.org/wiki/Jollibee"
       },
       {
         thumbnail_url: "https://upload.wikimedia.org/wikipedia/en/thumb/s/starbucks.png",
         title: "Starbucks",
-        source_url: "https://en.wikipedia.org/wiki/Starbucks",
-      },
+        source_url: "https://en.wikipedia.org/wiki/Starbucks"
+      }
     ]
   end
 

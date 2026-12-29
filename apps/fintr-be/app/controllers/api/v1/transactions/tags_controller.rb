@@ -34,7 +34,7 @@ module Api
             data: {
               id: operation.value!.id,
               name: operation.value!.name,
-              color: operation.value!.color,
+              color: operation.value!.color
             },
             message: "Tag updated successfully"
           )

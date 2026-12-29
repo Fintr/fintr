@@ -56,7 +56,7 @@ module Finance
               price_cents: 0,
               price_currency: "PHP",
               interval: "year",
-              active: true,
+              active: true
             },
             billing_cycles: [
               {
@@ -64,9 +64,9 @@ module Finance
                 cycle_number: 1,
                 status: "paid",
                 started_at: grant.created_at&.iso8601,
-                ends_at: grant.expires_at.iso8601,
-              },
-            ],
+                ends_at: grant.expires_at.iso8601
+              }
+            ]
           }
         end
       end

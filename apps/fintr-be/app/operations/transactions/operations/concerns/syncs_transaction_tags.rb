@@ -9,15 +9,15 @@ module Transactions
         def sync_transaction_tags(transaction:, params:, apply_default: false)
           tag_ids = if params.key?(:tag_ids)
                       params[:tag_ids] || []
-                    elsif apply_default
+          elsif apply_default
                       default_tag = Transactions::Tag.find_by(
                         space_id: params[:space_id],
                         is_default: true,
                       )
                       default_tag ? [default_tag.id] : []
-                    else
+          else
                       return Success(transaction)
-                    end
+          end
 
           tags = step Transactions::Operations::ResolveTagAssignment.new.call(
             space_id: params[:space_id],

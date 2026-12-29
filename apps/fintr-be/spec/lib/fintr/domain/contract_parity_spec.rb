@@ -2,7 +2,9 @@
 
 require "json"
 
-RSpec.describe "Fintr domain contract parity (FIN-197)" do
+# rubocop:disable RSpec/SpecFilePathFormat -- documents FIN-197 parity across @fintr/domain fixtures
+RSpec.describe Fintr::Domain do
+  # rubocop:enable RSpec/SpecFilePathFormat
   def fixtures_root
     Rails.root.join("..", "..", "packages", "fintr-domain", "fixtures")
   end

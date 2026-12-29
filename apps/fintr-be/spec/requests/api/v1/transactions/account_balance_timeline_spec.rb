@@ -28,7 +28,7 @@ RSpec.describe "Account balance timeline", type: :request do
   let(:date_params) do
     {
       start_date: "1996-01-01",
-      end_date: "2099-12-31",
+      end_date: "2099-12-31"
     }
   end
 

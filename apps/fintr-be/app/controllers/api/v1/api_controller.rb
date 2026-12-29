@@ -34,7 +34,7 @@ module Api
         ActiveStorage::Current.url_options = {
           host: request.host,
           protocol: request.scheme,
-          port: request.optional_port,
+          port: request.optional_port
         }.compact
       end
     end

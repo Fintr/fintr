@@ -26,7 +26,7 @@ module Achievements
         image_key: "penny_pioneer",
         unlock_event: "transaction_created",
         unlock_threshold: { "min_count" => 1 },
-        active: true,
+        active: true
       },
       {
         key: "habit_hacker",
@@ -40,7 +40,7 @@ module Achievements
         image_key: "habit_hacker",
         unlock_event: "transaction_created",
         unlock_threshold: { "min_count" => 10 },
-        active: true,
+        active: true
       },
       {
         key: "ledger_climber",
@@ -54,7 +54,7 @@ module Achievements
         image_key: "ledger_climber",
         unlock_event: "transaction_created",
         unlock_threshold: { "min_count" => 20 },
-        active: true,
+        active: true
       },
       {
         key: "fifty_strong",
@@ -68,7 +68,7 @@ module Achievements
         image_key: "fifty_strong",
         unlock_event: "transaction_created",
         unlock_threshold: { "min_count" => 50 },
-        active: true,
+        active: true
       },
       {
         key: "century_chronicler",
@@ -82,7 +82,7 @@ module Achievements
         image_key: "century_chronicler",
         unlock_event: "transaction_created",
         unlock_threshold: { "min_count" => 100 },
-        active: true,
+        active: true
       },
       {
         key: "double_century",
@@ -96,7 +96,7 @@ module Achievements
         image_key: "double_century",
         unlock_event: "transaction_created",
         unlock_threshold: { "min_count" => 200 },
-        active: true,
+        active: true
       },
       {
         key: "triple_tracker",
@@ -110,7 +110,7 @@ module Achievements
         image_key: "triple_tracker",
         unlock_event: "transaction_created",
         unlock_threshold: { "min_count" => 300 },
-        active: true,
+        active: true
       },
       {
         key: "half_grand_historian",
@@ -124,7 +124,7 @@ module Achievements
         image_key: "half_grand_historian",
         unlock_event: "transaction_created",
         unlock_threshold: { "min_count" => 500 },
-        active: true,
+        active: true
       },
       {
         key: "thousand_tales",
@@ -138,7 +138,7 @@ module Achievements
         image_key: "thousand_tales",
         unlock_event: "transaction_created",
         unlock_threshold: { "min_count" => 1000 },
-        active: true,
+        active: true
       },
       {
         key: "budget_beast",
@@ -152,7 +152,7 @@ module Achievements
         image_key: "budget_beast",
         unlock_event: "budget_created",
         unlock_threshold: {},
-        active: true,
+        active: true
       },
       {
         key: "crew_caller",
@@ -166,7 +166,7 @@ module Achievements
         image_key: "crew_caller",
         unlock_event: "access_granted",
         unlock_threshold: {},
-        active: true,
+        active: true
       },
       {
         key: "first_lien",
@@ -180,7 +180,7 @@ module Achievements
         image_key: "first_lien",
         unlock_event: "loan_created",
         unlock_threshold: { "min_count" => 1 },
-        active: true,
+        active: true
       },
       {
         key: "loan_stacker",
@@ -194,7 +194,7 @@ module Achievements
         image_key: "loan_stacker",
         unlock_event: "loan_created",
         unlock_threshold: { "min_count" => 5 },
-        active: true,
+        active: true
       },
       {
         key: "debt_dynamo",
@@ -208,7 +208,7 @@ module Achievements
         image_key: "debt_dynamo",
         unlock_event: "loan_created",
         unlock_threshold: { "min_count" => 10 },
-        active: true,
+        active: true
       },
       {
         key: "payback_starter",
@@ -222,7 +222,7 @@ module Achievements
         image_key: "payback_starter",
         unlock_event: "loan_payment_created",
         unlock_threshold: { "min_count" => 1 },
-        active: true,
+        active: true
       },
       {
         key: "installment_ace",
@@ -236,7 +236,7 @@ module Achievements
         image_key: "installment_ace",
         unlock_event: "loan_payment_created",
         unlock_threshold: { "min_count" => 5 },
-        active: true,
+        active: true
       },
       {
         key: "repayment_pro",
@@ -250,7 +250,7 @@ module Achievements
         image_key: "repayment_pro",
         unlock_event: "loan_payment_created",
         unlock_threshold: { "min_count" => 10 },
-        active: true,
+        active: true
       },
       {
         key: "hop_starter",
@@ -264,7 +264,7 @@ module Achievements
         image_key: "hop_starter",
         unlock_event: "transfer_created",
         unlock_threshold: { "min_count" => 1 },
-        active: true,
+        active: true
       },
       {
         key: "account_hopper",
@@ -278,7 +278,7 @@ module Achievements
         image_key: "account_hopper",
         unlock_event: "transfer_created",
         unlock_threshold: { "min_count" => 3 },
-        active: true,
+        active: true
       },
       {
         key: "transfer_titan",
@@ -292,7 +292,7 @@ module Achievements
         image_key: "transfer_titan",
         unlock_event: "transfer_created",
         unlock_threshold: { "min_count" => 5 },
-        active: true,
+        active: true
       },
       {
         key: "wire_wizard",
@@ -306,8 +306,8 @@ module Achievements
         image_key: "wire_wizard",
         unlock_event: "transfer_created",
         unlock_threshold: { "min_count" => 10 },
-        active: true,
-      },
+        active: true
+      }
     ].freeze
 
     module_function

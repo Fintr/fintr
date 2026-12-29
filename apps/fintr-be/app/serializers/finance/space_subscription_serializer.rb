@@ -82,7 +82,7 @@ module Finance
           currentCycle: current_cycle ? {
             cycleNumber: current_cycle.cycle_number,
             startedAt: current_cycle.started_at,
-            endsAt: current_cycle.ends_at,
+            endsAt: current_cycle.ends_at
           } : nil,
           totalCycles: subscription.billing_cycles.paid.count,
           autoRenews: true

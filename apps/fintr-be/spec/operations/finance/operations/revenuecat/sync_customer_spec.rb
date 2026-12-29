@@ -20,9 +20,9 @@ RSpec.describe Finance::Operations::Revenuecat::SyncCustomer, type: :operation d
         "items" => [
           {
             "entitlement_id" => "ent_pro",
-            "expires_at" => 2.months.from_now.to_i * 1000,
-          },
-        ],
+            "expires_at" => 2.months.from_now.to_i * 1000
+          }
+        ]
       },
     )
     ENV["REVENUECAT_PRO_ENTITLEMENT_ID"] = "ent_pro"
@@ -64,13 +64,13 @@ RSpec.describe Finance::Operations::Revenuecat::SyncCustomer, type: :operation d
                 "products" => {
                   "items" => [
                     { "id" => "prod_monthly", "store_identifier" => "pro_monthly" },
-                    { "id" => "prod_yearly", "store_identifier" => "pro_yearly" },
-                  ],
-                },
-              },
-            ],
-          },
-        },
+                    { "id" => "prod_yearly", "store_identifier" => "pro_yearly" }
+                  ]
+                }
+              }
+            ]
+          }
+        }
       ],
     )
 
@@ -102,8 +102,8 @@ RSpec.describe Finance::Operations::Revenuecat::SyncCustomer, type: :operation d
           "gives_access" => true,
           "auto_renewal_status" => "will_renew",
           "status" => "active",
-          "entitlements" => { "items" => [] },
-        },
+          "entitlements" => { "items" => [] }
+        }
       ],
     )
     allow(client).to receive(:get_product).with(product_id: "prod_monthly").and_return(

@@ -57,8 +57,8 @@ module Ai
             output_format: "png",
             n: 1,
             provider: {
-              sort: "latency",
-            },
+              sort: "latency"
+            }
           }
         end
 

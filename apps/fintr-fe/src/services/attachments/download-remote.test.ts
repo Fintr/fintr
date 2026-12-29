@@ -178,6 +178,8 @@ describe("fetchAttachmentBlob", () => {
 
     expect(result).toBe(blob);
     expect(api.get).toHaveBeenCalledOnce();
-    expect(fetchMock).toHaveBeenCalledWith(fileUrl);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://storage.googleapis.com/fintr-development/a.jpg",
+    );
   });
 });

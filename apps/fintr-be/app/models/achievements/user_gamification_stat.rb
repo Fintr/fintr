@@ -13,7 +13,7 @@ module Achievements
     validates :user_id, uniqueness: true
 
     def self.level_for_xp(xp:)
-      [ (xp / XP_PER_LEVEL).floor + 1, 1 ].max
+      [(xp / XP_PER_LEVEL).floor + 1, 1].max
     end
 
     def xp_into_level

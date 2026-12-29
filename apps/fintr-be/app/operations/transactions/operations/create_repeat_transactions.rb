@@ -190,7 +190,7 @@ module Transactions
           tag_ids.map do |tag_id|
             {
               transaction_id: record.id,
-              tag_id:,
+              tag_id:
             }
           end
         end

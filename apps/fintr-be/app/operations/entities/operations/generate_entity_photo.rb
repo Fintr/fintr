@@ -34,7 +34,7 @@ module Entities
 
         {
           entity: updated_entity.reload,
-          photo_source: image[:source],
+          photo_source: image[:source]
         }
       end
 

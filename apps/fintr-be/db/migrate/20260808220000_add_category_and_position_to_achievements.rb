@@ -13,6 +13,6 @@ class AddCategoryAndPositionToAchievements < ActiveRecord::Migration[8.0]
                null: false,
                default: 0
 
-    add_index :achievements, [ :category, :position ]
+    add_index :achievements, [:category, :position]
   end
 end

@@ -12,7 +12,7 @@ module Achievements
           title: profile[:title],
           titles: profile[:titles],
           featured: profile[:featured].map { |row| achievement_row(row) },
-          achievements: profile[:achievements].map { |row| achievement_row(row) },
+          achievements: profile[:achievements].map { |row| achievement_row(row) }
         }
       end
 
@@ -31,7 +31,7 @@ module Achievements
           unlock_event: achievement.unlock_event,
           earned: row[:earned],
           earned_at: row[:earned_at],
-          space_id: row[:space_id],
+          space_id: row[:space_id]
         }
       end
       private_class_method :achievement_row

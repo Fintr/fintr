@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { TransactionsPage } from "@/types/transactionTypes";
 import { CombinedTransactionTypeEnum } from "@/types/transactionTypes";
@@ -10,6 +10,15 @@ import {
 } from "./offline-bootstrap-dates";
 
 describe("offline-bootstrap-dates", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-08-15T12:00:00.000Z"));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it("finds the earliest transaction date across pages", () => {
     const pages: TransactionsPage[] = [
       {

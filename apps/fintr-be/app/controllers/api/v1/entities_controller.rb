@@ -72,7 +72,7 @@ module Api
         render_success(
           data: {
             entity: serializer,
-            photo_source: payload[:photo_source],
+            photo_source: payload[:photo_source]
           },
         )
       end

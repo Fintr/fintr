@@ -41,9 +41,9 @@ module Transactions
       "Travel & Vacations" => { icon: "plane", color: "#00897B" },
       "Shopping" => { icon: "shopping-bag", color: "#C2185B" },
       "Transfer Fee" => { icon: "arrow-left-right", color: "#6D4C41" },
-  "Expense Adjustment" => { icon: "scale", color: "#F9A825" },
-  "Loan" => { icon: "landmark", color: "#3949AB" },
-  "Loan payment" => { icon: "landmark", color: "#3949AB" },
+      "Expense Adjustment" => { icon: "scale", color: "#F9A825" },
+      "Loan" => { icon: "landmark", color: "#3949AB" },
+      "Loan payment" => { icon: "landmark", color: "#3949AB" }
 }.freeze
 
     module_function
@@ -53,7 +53,7 @@ module Transactions
 
       {
         icon: normalize_icon(icon) || defaults[:icon],
-        color: normalize_color(color) || defaults[:color],
+        color: normalize_color(color) || defaults[:color]
       }
     end
 
@@ -75,7 +75,7 @@ module Transactions
       seed = "#{category_type}:#{name}".bytes.sum
       {
         icon: DEFAULT_ICON,
-        color: PALETTE[seed % PALETTE.length],
+        color: PALETTE[seed % PALETTE.length]
       }
     end
   end

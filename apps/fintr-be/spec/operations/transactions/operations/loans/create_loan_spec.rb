@@ -1034,7 +1034,7 @@ RSpec.describe Transactions::Operations::Loans::CreateLoan do
     end
   end
 
-  describe "#call" do
+  describe "#call idempotency" do
     context "with client_mutation_id idempotency" do
       let(:mutation_id) { SecureRandom.uuid }
       let(:create_params) do

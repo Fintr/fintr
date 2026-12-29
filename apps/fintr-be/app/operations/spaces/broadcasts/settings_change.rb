@@ -31,7 +31,7 @@ module Spaces
 
         payload = {
           currency: currency.to_s.upcase,
-          space_id: space.id.to_s,
+          space_id: space.id.to_s
         }
         if default_transaction_currency.present?
           payload[:default_transaction_currency] = default_transaction_currency.to_s.upcase

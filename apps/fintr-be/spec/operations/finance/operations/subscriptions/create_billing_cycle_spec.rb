@@ -182,7 +182,6 @@ RSpec.describe Finance::Operations::Subscriptions::CreateBillingCycle, type: :op
         expect(billing_cycle.started_at).to eq(started_at.beginning_of_day)
         expect(billing_cycle.ends_at).to eq((started_at.beginning_of_day + 1.month - 1.day).end_of_day)
       end
-
     end
 
     context "when extracting cycle_number" do

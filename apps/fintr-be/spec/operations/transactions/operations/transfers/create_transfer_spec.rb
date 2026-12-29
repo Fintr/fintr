@@ -219,7 +219,7 @@ RSpec.describe Transactions::Operations::Transfers::CreateTransfer do
             balance_state: "calculated",
             date_start: (past_date + 1.day).to_datetime,
             date_end: Time.zone.today,
-            suppress_actor_toast: true,
+            suppress_actor_toast: true
           }
         )
       end
@@ -238,7 +238,7 @@ RSpec.describe Transactions::Operations::Transfers::CreateTransfer do
             balance_state: "pending",
             date_start: Time.zone.tomorrow,
             date_end: Time.zone.today + 1.month,
-            suppress_actor_toast: true,
+            suppress_actor_toast: true
           }
         )
       end
@@ -827,7 +827,7 @@ RSpec.describe Transactions::Operations::Transfers::CreateTransfer do
             balance_state: "calculated",
             date_start: (transfer.date + 1.day).to_datetime,
             date_end: Time.zone.today,
-            suppress_actor_toast: true,
+            suppress_actor_toast: true
           }
         )
       end
@@ -874,7 +874,7 @@ RSpec.describe Transactions::Operations::Transfers::CreateTransfer do
             balance_state: "pending",
             date_start: Time.zone.tomorrow,
             date_end: Time.zone.today + 1.month,
-            suppress_actor_toast: true,
+            suppress_actor_toast: true
           }
         )
       end

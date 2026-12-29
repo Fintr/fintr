@@ -28,11 +28,12 @@ RSpec.describe Transactions::Operations::Tags::CreateTag do
     end
 
     context "with a client-provided id" do
-      let(:client_id) { SecureRandom.uuid }
-
       subject(:call_operation) do
         operation.call(space_id: space.id, name: "Offline Tag", id: client_id)
       end
+
+      let(:client_id) { SecureRandom.uuid }
+
 
       it { is_expected.to be_success }
 
@@ -42,6 +43,14 @@ RSpec.describe Transactions::Operations::Tags::CreateTag do
     end
 
     context "with a style preset key and a paid subscription" do
+      subject(:call_operation) do
+        operation.call(
+          space_id: space.id,
+          name: "Japan 2026",
+          style_preset_key: "japan-vacation",
+        )
+      end
+
       let!(:subscription_plan) { create(:subscription_plan, slug: "premium-#{SecureRandom.hex(4)}") }
       let!(:space_subscription) do
         create(
@@ -53,13 +62,6 @@ RSpec.describe Transactions::Operations::Tags::CreateTag do
         )
       end
 
-      subject(:call_operation) do
-        operation.call(
-          space_id: space.id,
-          name: "Japan 2026",
-          style_preset_key: "japan-vacation",
-        )
-      end
 
       it { is_expected.to be_success }
 

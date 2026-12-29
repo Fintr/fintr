@@ -209,7 +209,7 @@ RSpec.describe Ai::Operations::Receipts::FormatResult, type: :operation do
           account_name: "Credit Card",
           description: "Whole Foods", # Matches current app logic
           schedule_type: "one_time",
-          receipt_merchant_detected: "Whole Foods",
+          receipt_merchant_detected: "Whole Foods"
         }
 
         expected_final_result = {

@@ -42,7 +42,7 @@ module Transactions
 
         {
           points: downsample(points, max_points: normalized_max_points(params)),
-          currency: @account.balance_currency.to_s,
+          currency: @account.balance_currency.to_s
         }
       end
 
@@ -68,8 +68,8 @@ module Transactions
                 date: params[:start_date].to_date.iso8601,
                 occurred_at: params[:start_date].to_time.beginning_of_day.iso8601(3),
                 balance: current_balance.round(2).to_f,
-                change: nil,
-              },
+                change: nil
+              }
             ],
           )
         end
@@ -102,7 +102,7 @@ module Transactions
             date: start_date.iso8601,
             occurred_at: opening_occurred_at.iso8601(3),
             balance: opening_balance.round(2).to_f,
-            change: nil,
+            change: nil
           }
         end
 
@@ -113,7 +113,7 @@ module Transactions
             date: activity.date.to_date.iso8601,
             occurred_at: activity.created_at.iso8601(3),
             balance: running.round(2).to_f,
-            change: signed.round(2).to_f,
+            change: signed.round(2).to_f
           }
         end
 

@@ -166,7 +166,7 @@ RSpec.describe Transactions::Broadcasts::TransactionChange do
                 id: expense_two.id,
                 description: "Snack",
                 type: "expense",
-              ),
+              )
             ],
           ),
           actor: hash_including(
@@ -228,7 +228,7 @@ RSpec.describe Transactions::Broadcasts::TransactionChange do
                 id: expense.id,
                 description: "Lunch",
                 type: "expense",
-              ),
+              )
             ],
           ),
           actor: hash_including(

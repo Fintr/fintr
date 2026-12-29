@@ -83,7 +83,7 @@ module Repeatable
     def records_in_series_tree(root_id:, extra_ids: [])
       seed_ids = [
         root_id,
-        *Array(extra_ids),
+        *Array(extra_ids)
       ].compact.uniq
       return none if seed_ids.empty?
 

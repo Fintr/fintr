@@ -68,9 +68,9 @@ module Finance
                 cycle_number: current_cycle_count(record:, plan:),
                 status: "paid",
                 started_at: record.starts_at&.iso8601,
-                ends_at: ends_at&.iso8601,
-              },
-            ],
+                ends_at: ends_at&.iso8601
+              }
+            ]
           }
         end
 

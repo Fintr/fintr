@@ -54,6 +54,18 @@ export async function fetchAttachmentBlob(
     }
   }
 
+  try {
+    const response = await fetch(storageUrl);
+    if (response.ok) {
+      const blob = await response.blob();
+      if (blob.size > 0 && !blobLooksLikeJsonError(blob)) {
+        return blob;
+      }
+    }
+  } catch {
+    // Fall through to authenticated proxy below.
+  }
+
   const backendUrl = getPublicBackendUrl() ?? process.env.NEXT_PUBLIC_BE_URL;
   const token = AuthStorage.getAccessToken();
   const spaceCode =

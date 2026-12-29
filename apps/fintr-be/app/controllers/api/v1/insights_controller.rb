@@ -112,7 +112,7 @@ module Api
         "health_scores" => "Financial Health Score",
         "expense_breakdown" => "Expense Breakdown",
         "weekly_spending" => "Weekly Spending",
-        "account_breakdown" => "Dashboard Insights",
+        "account_breakdown" => "Dashboard Insights"
       }.freeze
 
       def require_pro_access

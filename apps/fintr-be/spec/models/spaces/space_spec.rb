@@ -83,7 +83,6 @@ RSpec.describe Spaces::Space, type: :model do
         end
       end
     end
-
   end
 
   describe 'factory' do
@@ -256,6 +255,5 @@ RSpec.describe Spaces::Space, type: :model do
         expect(space.space_subscriptions).to include(space_subscription)
       end
     end
-
   end
 end

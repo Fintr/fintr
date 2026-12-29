@@ -21,9 +21,9 @@ RSpec.describe Sync::Operations::PullChanges do
         "transactions" => [
           {
             "id" => SecureRandom.uuid,
-            "description" => "Peer change seq #{seq}",
-          },
-        ],
+            "description" => "Peer change seq #{seq}"
+          }
+        ]
       },
       created_at:,
       updated_at: created_at,
