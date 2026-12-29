@@ -1,6 +1,7 @@
 import { test, expect, Page } from "@playwright/test";
 import { mockCommonDashboardApi } from "./helpers/mock-common-api";
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage";
+import { seedE2eLocalIndexTransactions } from "./helpers/seed-e2e-local-transactions";
 import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell";
 
 const MOCK_USER = {
@@ -43,10 +44,28 @@ const mockExpenseBreakdown = [
   },
 ];
 
+async function seedExpenseBreakdownTransactions(page: Page) {
+  const rows = mockExpenseBreakdown.map((slice, index) => ({
+    id: `e2e-expense-slice-${index}`,
+    date: "2026-12-15",
+    description: slice.categoryName,
+    amount: Number.parseFloat(slice.amount),
+    categoryName: slice.categoryName,
+    fromAccountName: "Cash",
+    toAccountName: "",
+    type: "expense" as const,
+    inSeries: false,
+    hasImage: false,
+  }));
+
+  await seedE2eLocalIndexTransactions(page, MOCK_USER.space_code, rows);
+}
+
 async function mockInsightsWithExpenseBreakdown(page: Page) {
   await mockCommonDashboardApi(page, {
     spaceCode: MOCK_USER.space_code,
     monthlyExpenses: 140_567.74,
+    pro: true,
   });
 
   await page.route("**/api/v1/insights**", async (route) => {
@@ -132,10 +151,13 @@ test.describe("Expense breakdown donut center label", () => {
 
     await page.goto("/dashboard/insights", { waitUntil: "domcontentloaded" });
     await waitForDashboardShell(page);
+    await seedExpenseBreakdownTransactions(page);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
 
     const breakdownCard = page.getByTestId("expense-breakdown");
     await breakdownCard.scrollIntoViewIfNeeded();
-    await expect(breakdownCard.getByText("Expense Breakdown")).toBeVisible({
+    await expect(breakdownCard.getByText("Expense Breakdown", { exact: true })).toBeVisible({
       timeout: 30_000,
     });
 

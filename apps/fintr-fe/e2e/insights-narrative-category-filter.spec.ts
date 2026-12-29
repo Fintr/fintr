@@ -2,6 +2,8 @@ import { test, expect, Page } from "@playwright/test";
 import { buildDashboardApiJson } from "./helpers/dashboard-api-mock";
 import { mockCommonDashboardApi } from "./helpers/mock-common-api";
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage";
+import { seedE2eLocalIndexTransactions } from "./helpers/seed-e2e-local-transactions";
+import { invalidateInsightsQueries } from "./helpers/invalidate-insights-queries";
 import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell";
 
 const MOCK_USER = {
@@ -12,11 +14,35 @@ const MOCK_USER = {
 };
 
 const PARENT_ID = "11111111-1111-4111-8111-111111111111";
+const CATEGORY_NAME = "Subscriptions & Hobbies";
 
 async function mockInsightsWithCategorySpike(page: Page) {
   await mockCommonDashboardApi(page, {
     spaceCode: MOCK_USER.space_code,
     monthlyExpenses: 0,
+  });
+
+  await page.route("**/api/v1/transactions/categories**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: {
+          expenseCategories: [
+            {
+              id: PARENT_ID,
+              name: CATEGORY_NAME,
+              label: CATEGORY_NAME,
+              categoryType: "expense",
+              parentId: null,
+              children: [],
+            },
+          ],
+          incomeCategories: [],
+        },
+      }),
+    });
   });
 
   await page.route("**/api/v1/dashboard*", async (route) => {
@@ -126,6 +152,49 @@ async function mockInsightsWithCategorySpike(page: Page) {
   });
 }
 
+async function seedCategorySpikeTransactions(page: Page) {
+  await seedE2eLocalIndexTransactions(page, MOCK_USER.space_code, [
+    {
+      id: "e2e-sub-hobby-nov",
+      date: "2026-11-10",
+      description: "Nov subscription",
+      amount: 10_000,
+      categoryName: CATEGORY_NAME,
+      categoryId: PARENT_ID,
+      fromAccountName: "Cash",
+      toAccountName: "",
+      type: "expense",
+      inSeries: false,
+      hasImage: false,
+    },
+    {
+      id: "e2e-sub-hobby-dec",
+      date: "2026-12-10",
+      description: "Dec subscription",
+      amount: 15_000,
+      categoryName: CATEGORY_NAME,
+      categoryId: PARENT_ID,
+      fromAccountName: "Cash",
+      toAccountName: "",
+      type: "expense",
+      inSeries: false,
+      hasImage: false,
+    },
+    {
+      id: "e2e-food-dec",
+      date: "2026-12-12",
+      description: "Dec lunch",
+      amount: 500,
+      categoryName: "Food",
+      fromAccountName: "Cash",
+      toAccountName: "",
+      type: "expense",
+      inSeries: false,
+      hasImage: false,
+    },
+  ]);
+}
+
 async function setupAuth(page: Page) {
   await setAuthStorageForE2e(page, {
     spaceCode: "TEST-SPACE-NARRATIVE-FILTER",
@@ -143,12 +212,29 @@ test.describe("Insights narrative category filter link", () => {
 
     await page.goto("/dashboard/insights", { waitUntil: "domcontentloaded" });
     await waitForDashboardShell(page);
+    await seedCategorySpikeTransactions(page);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
+    await invalidateInsightsQueries(page);
 
-    const insightTitle = page.getByText("Subscriptions & Hobbies spending up");
-    await insightTitle.scrollIntoViewIfNeeded();
-    await expect(insightTitle).toBeVisible({ timeout: 30_000 });
+    await expect
+      .poll(
+        async () =>
+          page.evaluate(
+            (sc) => window.__fintrE2e?.debugInsightsNarrativeTitles(sc) ?? [],
+            MOCK_USER.space_code,
+          ),
+        { timeout: 60_000 },
+      )
+      .toContain(`${CATEGORY_NAME} spending up`);
 
-    const link = page.getByRole("link", { name: "Filter transactions" });
+    await invalidateInsightsQueries(page);
+
+    const link = page.locator(
+      `a[href="/dashboard?category=${encodeURIComponent(CATEGORY_NAME)}"]`,
+    );
+    await expect(link).toBeVisible({ timeout: 60_000 });
+    await link.scrollIntoViewIfNeeded();
     await expect(link).toHaveAttribute(
       "href",
       "/dashboard?category=Subscriptions+%26+Hobbies",
@@ -161,43 +247,10 @@ test.describe("Insights narrative category filter link", () => {
     await mockInsightsWithCategorySpike(page);
     await setupAuth(page);
 
-    let filteredTransactionsUrl = "";
-
-    await page.route("**/api/v1/transactions**", async (route) => {
-      if (route.request().method() !== "GET") {
-        await route.continue();
-        return;
-      }
-
-      const requestUrl = route.request().url();
-      if (
-        !requestUrl.includes("/categories")
-        && requestUrl.includes(PARENT_ID)
-      ) {
-        filteredTransactionsUrl = requestUrl;
-      }
-
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify({
-          data: {
-            transactions: [],
-            pagination: { page: 1, limit: 50, totalPages: 1, totalCount: 0 },
-            totals: null,
-          },
-        }),
-      });
-    });
-
-    const filteredTransactionsResponse = page.waitForResponse(
-      (response) =>
-        response.request().method() === "GET"
-        && response.url().includes("/api/v1/transactions")
-        && !response.url().includes("/categories")
-        && response.url().includes(PARENT_ID),
-      { timeout: 30_000 },
-    );
+    await page.goto("/dashboard/home", { waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
+    await seedCategorySpikeTransactions(page);
+    await invalidateInsightsQueries(page);
 
     await page.goto(
       "/dashboard?category=Subscriptions%20%26%20Hobbies",
@@ -205,14 +258,16 @@ test.describe("Insights narrative category filter link", () => {
     );
     await waitForDashboardShell(page);
 
-    await expect(page.getByRole("tabpanel", { name: "Transactions" })).toBeVisible({
+    await expect(page.getByRole("tab", { name: "Transactions", selected: true })).toBeVisible({
+      timeout: 30_000,
+    });
+    await expect(page.getByText("All Transactions")).toBeVisible({
       timeout: 30_000,
     });
 
-    await filteredTransactionsResponse;
-
-    await expect
-      .poll(() => filteredTransactionsUrl, { timeout: 5_000 })
-      .toContain(PARENT_ID);
+    await expect(page.getByText("Dec subscription")).toBeVisible({
+      timeout: 30_000,
+    });
+    await expect(page.getByText("Dec lunch")).toHaveCount(0);
   });
 });

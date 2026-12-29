@@ -237,7 +237,7 @@ export const buildOfflineNarratives = async (params: {
     Boolean(categoryId || subcategoryId || categoryName?.trim())
     || tagIds.length > 0;
 
-  const needsTransactionHistory =
+  const needsLookbackTransactionHistory =
     useFilteredSummary || isBusiness;
 
   const [
@@ -251,10 +251,8 @@ export const buildOfflineNarratives = async (params: {
   ] = await Promise.all([
     loadCachedMonthlyFinancialSummaries(spaceCode),
     loadCachedTransactionsInRange(spaceCode, startDate, endDate),
-    needsTransactionHistory
-      ? loadCachedTransactionsInRange(spaceCode, priorStart, priorEnd)
-      : Promise.resolve([] as IndexTransaction[]),
-    needsTransactionHistory
+    loadCachedTransactionsInRange(spaceCode, priorStart, priorEnd),
+    needsLookbackTransactionHistory
       ? loadCachedTransactionsInRange(spaceCode, lookbackStart, endDate)
       : Promise.resolve([] as IndexTransaction[]),
     loadLocalBudgetsForRange(spaceCode, startDate, endDate),

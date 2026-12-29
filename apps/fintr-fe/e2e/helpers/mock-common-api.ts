@@ -10,6 +10,7 @@ import {
   DEFAULT_E2E_SPACE_CODE,
   defaultE2eAccountsApiBody,
   defaultProAccessBody,
+  e2eProAccessBody,
   minimalBootstrapPayload,
 } from "./e2e-bootstrap-payload"
 import { primeFintrE2eSession } from "./prime-fintr-e2e-session"
@@ -23,11 +24,12 @@ const emptyListResponse = {
 
 export async function mockCommonDashboardApi(
   page: Page,
-  overrides?: DashboardMockOverrides & { spaceCode?: string },
+  overrides?: DashboardMockOverrides & { spaceCode?: string; pro?: boolean },
 ): Promise<void> {
   const spaceCode = overrides?.spaceCode ?? DEFAULT_E2E_SPACE_CODE
+  const proEnabled = overrides?.pro === true
 
-  await primeFintrE2eSession(page, { spaceCode })
+  await primeFintrE2eSession(page, { spaceCode, pro: proEnabled })
 
   await page.route("**/api/v1/**", async (route) => {
     await route.fulfill({
@@ -132,7 +134,7 @@ export async function mockCommonDashboardApi(
     await route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify(defaultProAccessBody()),
+      body: JSON.stringify(proEnabled ? e2eProAccessBody() : defaultProAccessBody()),
     })
   })
 

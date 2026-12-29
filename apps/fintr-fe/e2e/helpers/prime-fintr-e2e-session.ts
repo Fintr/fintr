@@ -14,19 +14,30 @@ export async function primeFintrE2eSession(
   options?: {
     spaceCode?: string
     userSub?: string
+    pro?: boolean
   },
 ): Promise<void> {
   const spaceCode = options?.spaceCode ?? "test-space"
   const userSub = options?.userSub ?? DEFAULT_E2E_SUB
   const tutorialCompletedAt = "2020-01-01T00:00:00.000Z"
+  const proEnabled = options?.pro === true
 
   await primeWeeklyFeedbackDismissed(page)
 
   await page.addInitScript(() => {
-  const style = document.createElement("style")
-  style.textContent =
-    "#eruda, .eruda-container, .eruda-entry-btn { display: none !important; pointer-events: none !important; }"
-  document.documentElement.appendChild(style)
+    const blockEruda = () => {
+      document.querySelectorAll("#eruda, .eruda-container, .eruda-entry-btn").forEach((node) => {
+        const element = node as HTMLElement
+        element.style.setProperty("display", "none", "important")
+        element.style.setProperty("pointer-events", "none", "important")
+      })
+    }
+
+    blockEruda()
+    new MutationObserver(blockEruda).observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+    })
   })
 
   await page.addInitScript(
@@ -51,16 +62,27 @@ export async function primeFintrE2eSession(
       sc: spaceCode,
       sub: userSub,
       tutorialAt: tutorialCompletedAt,
-      proAccess: {
-        pro: false,
-        source: "none",
-        appUserId: null,
-        trialEndsAt: null,
-        trialDaysRemaining: 0,
-        proExpiresAt: null,
-        grantNotice: null,
-        features: [],
-      },
+      proAccess: proEnabled
+        ? {
+            pro: true,
+            source: "admin",
+            appUserId: "e2e-pro",
+            trialEndsAt: null,
+            trialDaysRemaining: 0,
+            proExpiresAt: null,
+            grantNotice: null,
+            features: [],
+          }
+        : {
+            pro: false,
+            source: "none",
+            appUserId: null,
+            trialEndsAt: null,
+            trialDaysRemaining: 0,
+            proExpiresAt: null,
+            grantNotice: null,
+            features: [],
+          },
     },
   )
 }

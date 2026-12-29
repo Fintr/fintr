@@ -100,11 +100,18 @@ async function openAddTransaction(page: Page) {
 
 async function selectGridPickerValue(page: Page, triggerId: string, label: string) {
   await page.locator(`#${triggerId}`).click()
-  await page.getByRole("button", { name: label, exact: true }).click()
+  await expect(page.getByPlaceholder("Search accounts…")).toBeVisible({
+    timeout: 15_000,
+  })
+  await page
+    .getByRole("button", { name: new RegExp(`^${label}\\b`) })
+    .first()
+    .click()
 }
 
 async function selectEntity(page: Page, entityName: string) {
-  await page.getByRole("button", { name: "+ Add New Lender" }).click()
+  await page.getByRole("button", { name: "Select lender" }).click()
+  await page.getByRole("button", { name: "Add lender" }).first().click()
   await page.locator("#new-entity-name").fill(entityName)
   await page.getByRole("button", { name: "Save", exact: true }).click()
 }

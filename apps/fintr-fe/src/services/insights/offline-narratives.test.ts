@@ -130,7 +130,7 @@ describe("buildOfflineNarratives", () => {
     expect(narratives.dataQuality.transactionCount).toBe(2);
   });
 
-  it("uses monthly buckets for prior-period and lookback metrics without loading those ranges", async () => {
+  it("loads prior-period transactions for category trends while skipping lookback for personal spaces", async () => {
     vi.mocked(loadCachedMonthlyFinancialSummaries).mockResolvedValue([
       {
         id: "sum-2026-07",
@@ -181,6 +181,10 @@ describe("buildOfflineNarratives", () => {
           ];
         }
 
+        if (start === "2026-07-01" && end === "2026-07-31") {
+          return [];
+        }
+
         return [];
       },
     );
@@ -207,10 +211,12 @@ describe("buildOfflineNarratives", () => {
       vi.mocked(loadCachedTransactionsInRange).mock.calls.some(
         ([, start, end]) => start === "2026-07-01" && end === "2026-07-31",
       ),
-    ).toBe(false);
+    ).toBe(true);
     expect(
       vi.mocked(loadCachedTransactionsInRange).mock.calls.some(
-        ([, start]) => start !== "2026-08-01",
+        ([, start]) => {
+          return start !== "2026-08-01" && start !== "2026-07-01";
+        },
       ),
     ).toBe(false);
   });

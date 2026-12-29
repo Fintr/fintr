@@ -29,6 +29,20 @@ export const defaultProAccessBody = () => ({
   },
 })
 
+export const e2eProAccessBody = () => ({
+  success: true,
+  data: {
+    pro: true,
+    source: "admin" as const,
+    appUserId: "e2e-pro",
+    trialEndsAt: null,
+    trialDaysRemaining: 0,
+    proExpiresAt: null,
+    grantNotice: null,
+    features: [],
+  },
+})
+
 export function buildE2eSpaceRecord(spaceCode: string) {
   return {
     id: "space-1",

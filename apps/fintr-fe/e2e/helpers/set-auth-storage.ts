@@ -3,6 +3,24 @@ import type { Page } from "@playwright/test"
 import { buildTestJwt } from "./build-test-jwt"
 import { auth0LocalStorageKeySuffix } from "./auth0-storage-suffix"
 
+async function installErudaBlocker(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const blockEruda = () => {
+      document.querySelectorAll("#eruda, .eruda-container, .eruda-entry-btn").forEach((node) => {
+        const element = node as HTMLElement
+        element.style.setProperty("display", "none", "important")
+        element.style.setProperty("pointer-events", "none", "important")
+      })
+    }
+
+    blockEruda()
+    new MutationObserver(blockEruda).observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+    })
+  })
+}
+
 export async function setAuthStorageForE2e(
   page: Page,
   options?: {
@@ -12,6 +30,8 @@ export async function setAuthStorageForE2e(
     sub?: string
   },
 ): Promise<void> {
+  await installErudaBlocker(page)
+
   const domainSuffix = auth0LocalStorageKeySuffix()
   const email = options?.email ?? "test@example.com"
   const spaceCode = options?.spaceCode ?? "test-space"

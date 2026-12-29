@@ -82,8 +82,9 @@ test.describe("Expense form field alignment", () => {
     expect(noteWidth).toBeGreaterThan(formWidth * 0.9)
 
     await expect(page.locator("#scheduleType")).toBeVisible()
-    await expect(page.getByRole("radio", { name: "One-Time" })).toBeVisible()
-    await expect(page.getByRole("radio", { name: "Recurring" })).toBeVisible()
+    const scheduleTypeGroup = page.getByRole("radiogroup", { name: "Schedule type" })
+    await expect(scheduleTypeGroup.getByRole("radio", { name: "One-Time" })).toBeVisible()
+    await expect(scheduleTypeGroup.getByRole("radio", { name: "Recurring" })).toBeVisible()
 
     for (const [locator, name] of [
       [dateButton, "Date"],

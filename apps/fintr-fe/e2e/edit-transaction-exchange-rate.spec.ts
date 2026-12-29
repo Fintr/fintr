@@ -84,7 +84,33 @@ async function mockExchangeRateEditFlow(
     },
   ]
 
-  await mockCommonDashboardApi(page, { monthlyExpenses: 0 })
+  await mockCommonDashboardApi(page, {
+    monthlyExpenses: 0,
+    spaceCode: MOCK_USER.space_code,
+  })
+
+  await page.route("**/api/v1/transactions/categories**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: {
+          expenseCategories: [
+            {
+              id: "cat-food",
+              name: "Food",
+              label: "Food",
+              categoryType: "expense",
+              parentId: null,
+              children: [],
+            },
+          ],
+          incomeCategories: [],
+        },
+      }),
+    })
+  })
 
   await page.route("**/api/v1/dashboard*", async (route) => {
     await route.fulfill({
@@ -252,11 +278,16 @@ async function openAddTransaction(page: Page) {
 }
 
 async function selectAmountCurrency(page: Page, currencyCode: string) {
-  await page.getByRole("button", { name: "Amount currency" }).click()
-  const search = page.getByPlaceholder("Search by name or code...")
-  await expect(search).toBeVisible({ timeout: 10_000 })
+  const trigger = page.locator('button[aria-label="Amount currency"]')
+  await expect(trigger).toBeVisible({ timeout: 15_000 })
+  await trigger.click()
+  const search = page.getByPlaceholder("Search currency")
+  await expect(search).toBeVisible({ timeout: 15_000 })
   await search.fill(currencyCode)
-  await page.getByRole("button", { name: new RegExp(`${currencyCode}\\)`, "i") }).first().click()
+  await page
+    .getByRole("button", { name: new RegExp(`^${currencyCode}\\b`, "i") })
+    .first()
+    .click()
 }
 
 async function applyManualExchangeRate(page: Page, rate: string) {
@@ -264,13 +295,26 @@ async function applyManualExchangeRate(page: Page, rate: string) {
   const manualRateInput = page.getByPlaceholder(/PHP per 1 GBP/i)
   await expect(manualRateInput).toBeVisible({ timeout: 5_000 })
   await manualRateInput.fill(rate)
-  await page.getByRole("button", { name: /Applied|Apply/ }).click()
-  await expect(page.getByRole("button", { name: "Applied" })).toBeVisible()
+  await page.getByRole("button", { name: /Applied|Apply/i }).last().click()
+  await expect(page.getByRole("button", { name: "Exchange rate options" })).toBeVisible()
 }
 
 async function selectGridPickerValue(page: Page, triggerId: string, label: string) {
-  await page.locator(`#${triggerId}`).click()
-  await page.getByRole("button", { name: label, exact: true }).click()
+  const trigger = page.locator(`#${triggerId}`)
+  await expect(trigger).toBeVisible({ timeout: 15_000 })
+  await trigger.click()
+  const accountSearch = page.getByPlaceholder("Search accounts…")
+  const categorySearch = page.getByPlaceholder("Search categories…")
+  if (await accountSearch.isVisible().catch(() => false)) {
+    await expect(accountSearch).toBeVisible({ timeout: 15_000 })
+  } else if (await categorySearch.isVisible().catch(() => false)) {
+    await expect(categorySearch).toBeVisible({ timeout: 15_000 })
+    await categorySearch.fill(label)
+  }
+  await page
+    .getByRole("button", { name: new RegExp(`^${label}\\b`) })
+    .first()
+    .click()
 }
 
 test.describe("Edit transaction exchange rate", () => {
@@ -295,6 +339,7 @@ test.describe("Edit transaction exchange rate", () => {
     await page.locator("#amount").fill("100")
     await selectAmountCurrency(page, "GBP")
     await applyManualExchangeRate(page, "1")
+    await page.keyboard.press("Escape")
     await selectGridPickerValue(page, "category", "Food")
     await page.locator("#description").fill("GBP coffee expense")
 
