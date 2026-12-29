@@ -732,10 +732,10 @@
     "semantic_hash": "df3e321d2f44e8f07879ee9e066724f5"
   },
   "apps/fintr-be/app/controllers/api/v1/spaces/users_controller.rb": {
-    "mtime": 1778070730.3189204,
-    "seen": 1797834107.35475,
-    "ast_hash": "63c3790ef01165e6444a9a20a9bdf946",
-    "semantic_hash": "63c3790ef01165e6444a9a20a9bdf946"
+    "mtime": 1798563094.2736142,
+    "seen": 1798563130.351688,
+    "ast_hash": "a7e6043c672711e9be92d5f6ee59b345",
+    "semantic_hash": ""
   },
   "apps/fintr-be/app/controllers/api/v1/spaces_controller.rb": {
     "mtime": 1778070730.3191133,
@@ -798,10 +798,10 @@
     "semantic_hash": "dc030c0fa0b48b65df094e12b34ead9e"
   },
   "apps/fintr-be/app/controllers/concerns/api_responses.rb": {
-    "mtime": 1778070730.3205044,
-    "seen": 1797834107.354771,
-    "ast_hash": "f643350c39bd9af25ec17b6787f81918",
-    "semantic_hash": "f643350c39bd9af25ec17b6787f81918"
+    "mtime": 1798563093.753625,
+    "seen": 1798563130.3516958,
+    "ast_hash": "a517e31f34f0c0ad4d42efc822ff5254",
+    "semantic_hash": ""
   },
   "apps/fintr-be/app/controllers/concerns/current_space.rb": {
     "mtime": 1778070730.3206038,
@@ -4014,8 +4014,8 @@
     "semantic_hash": "2fc4c7f7d9425166d43c0b9cc424fa85"
   },
   "apps/fintr-fe/android/app/build.gradle": {
-    "mtime": 1798020265.5030446,
-    "seen": 1798020279.739885,
+    "mtime": 1798020610.053183,
+    "seen": 1798563130.352134,
     "ast_hash": "cce17666becb1d5147fa78e3edd9b57b",
     "semantic_hash": ""
   },
@@ -7614,8 +7614,8 @@
     "semantic_hash": "cb206a6d9c88ea716455f96c290a71c8"
   },
   "apps/fintr-fe/src/types/transactionTypes.ts": {
-    "mtime": 1798020279.9955356,
-    "seen": 1798020552.135638,
+    "mtime": 1798020610.054241,
+    "seen": 1798563130.3530052,
     "ast_hash": "7c67e50f99408e0f83edaa7d633cbfb5",
     "semantic_hash": ""
   },
@@ -7638,8 +7638,8 @@
     "semantic_hash": "b2d8e08c15e95aaa717f6b5c6e2fcd5f"
   },
   "apps/fintr-fe/src/utils/activityDisplay.ts": {
-    "mtime": 1798020279.995664,
-    "seen": 1798020552.135645,
+    "mtime": 1798020610.055019,
+    "seen": 1798563130.353011,
     "ast_hash": "54acfb94772d50869f33f7a4208a4423",
     "semantic_hash": ""
   },
@@ -10890,8 +10890,8 @@
     "semantic_hash": "3279e23fe241450d96b517cc91efff4d"
   },
   "apps/fintr-fe/src/utils/activityDisplay.test.ts": {
-    "mtime": 1798020279.9956093,
-    "seen": 1798020552.135644,
+    "mtime": 1798020610.0547853,
+    "seen": 1798563130.353011,
     "ast_hash": "399dc6eefea1413146b2417063e014b7",
     "semantic_hash": ""
   },
@@ -12228,14 +12228,14 @@
     "semantic_hash": "43419d0b46d391e0ce2fc526921e1c8f"
   },
   "apps/fintr-fe/src/utils/transactionDescription.test.ts": {
-    "mtime": 1798020279.9957187,
-    "seen": 1798020552.135697,
+    "mtime": 1798020610.0552027,
+    "seen": 1798563130.3530629,
     "ast_hash": "0d77af06a9b70b4e6252106dcaf32f12",
     "semantic_hash": ""
   },
   "apps/fintr-fe/src/utils/transactionDescription.ts": {
-    "mtime": 1798020279.9957693,
-    "seen": 1798020552.135697,
+    "mtime": 1798020610.0553734,
+    "seen": 1798563130.3530629,
     "ast_hash": "612e22c1186193b43b71753db77623c8",
     "semantic_hash": ""
   },
@@ -12324,8 +12324,8 @@
     "semantic_hash": "1474d5d77b9480a60e98c7c77ef0d75a"
   },
   "apps/fintr-fe/src/components/dashboard/tabs/transactions/list-view.test.tsx": {
-    "mtime": 1798020279.9954476,
-    "seen": 1798020552.135055,
+    "mtime": 1798020610.0538948,
+    "seen": 1798563130.352427,
     "ast_hash": "c2eac69ca38926148742135c0c62c289",
     "semantic_hash": ""
   },
