@@ -27,7 +27,12 @@ module Api
           operation = ::Spaces::Operations::GrantAccess.new.call(
             with_current_params(grant_access_params)
           )
-          return render_unprocessable_content(details: operation.failure) unless operation.success?
+          unless operation.success?
+            return render_unprocessable_content(
+              message: grant_access_failure_message(operation.failure),
+              details: operation.failure,
+            )
+          end
 
           render_success(data: operation.value!)
         end
@@ -49,6 +54,23 @@ module Api
 
         def grant_access_params
           params.permit(:email, :role)
+        end
+
+        def grant_access_failure_message(failure)
+          return failure if failure.is_a?(String)
+          return "Unprocessable Entity" unless failure.is_a?(Hash)
+
+          nested_errors = failure[:errors] || failure["errors"]
+          source = nested_errors.presence || failure
+          first_message =
+            case source
+            when Hash
+              source.values.flatten.find { |value| value.is_a?(String) }
+            when Array
+              source.find { |value| value.is_a?(String) }
+            end
+
+          first_message.presence || "Unprocessable Entity"
         end
 
         def remove_params

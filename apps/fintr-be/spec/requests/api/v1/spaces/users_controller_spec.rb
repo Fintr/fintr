@@ -69,6 +69,16 @@ RSpec.describe Api::V1::Spaces::UsersController, type: :request do
       expect(response).to have_http_status(:unprocessable_content)
     end
 
+    it "returns the missing-account error message for existing clients" do
+      invalid_params = { email: "nonexistent@example.com", role: "member" }
+
+      post "/api/v1/spaces/#{space.code}/users/grant_access", params: invalid_params, headers: admin_auth[:headers]
+
+      expect(JSON.parse(response.body)["message"]).to eq(
+        "User not found. User must have an account first.",
+      )
+    end
+
     context "when as non-admin user" do
       it "returns 403 for non-admin" do
         post "/api/v1/spaces/#{space.code}/users/grant_access", params: grant_params, headers: member_auth[:headers]
