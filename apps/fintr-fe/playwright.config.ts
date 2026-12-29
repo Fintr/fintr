@@ -25,8 +25,8 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
 
-  /* Ubuntu CI runners have enough CPU for limited parallelism (workers=1 exceeded job timeout). */
-  workers: process.env.CI ? 4 : undefined,
+  /* Balance speed vs memory on GitHub-hosted runners (workers=1 timed out; 4 risked OOM). */
+  workers: process.env.CI ? 2 : undefined,
 
   /* Reporter to use */
   reporter: "html",
