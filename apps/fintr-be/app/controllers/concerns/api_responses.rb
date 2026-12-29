@@ -35,7 +35,11 @@ module ApiResponses
     error_payload[:details] = details if details.present?
     transformed_data = Transformers::LowerCamelKeys.transform(error_payload)
 
-    render json: { success: false, error: transformed_data }, status: status
+    render json: {
+      success: false,
+      message:,
+      error: transformed_data,
+    }, status: status
   end
 
   # Specific error helpers
