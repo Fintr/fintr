@@ -1,8 +1,8 @@
 import { test, expect, Page } from "@playwright/test"
 import { buildDashboardApiJson } from "./helpers/dashboard-api-mock"
 import { mockCommonDashboardApi } from "./helpers/mock-common-api"
-import { primeWeeklyFeedbackDismissed } from "./helpers/prime-weekly-feedback-dismissed"
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage"
+import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell"
 
 const MOCK_USER = {
   space_code: "TEST-SPACE-FX-EDIT",
@@ -226,7 +226,6 @@ async function mockExchangeRateEditFlow(
 
 async function setupAuth(page: Page) {
   await setAuthStorageForE2e(page, { spaceCode: MOCK_USER.space_code })
-  await primeWeeklyFeedbackDismissed(page)
 }
 
 async function openAddTransaction(page: Page) {
@@ -286,6 +285,7 @@ test.describe("Edit transaction exchange rate", () => {
 
     await setupAuth(page)
     await page.goto("/dashboard/", { waitUntil: "domcontentloaded" })
+    await waitForDashboardShell(page)
 
     await openAddTransaction(page)
 

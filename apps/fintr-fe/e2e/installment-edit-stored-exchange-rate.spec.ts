@@ -1,8 +1,8 @@
 import { test, expect, Page } from "@playwright/test";
 import { buildDashboardApiJson } from "./helpers/dashboard-api-mock";
 import { mockCommonDashboardApi } from "./helpers/mock-common-api";
-import { primeWeeklyFeedbackDismissed } from "./helpers/prime-weekly-feedback-dismissed";
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage";
+import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell";
 
 const MOCK_USER = {
   space_code: "TEST-SPACE-INSTALL-FX",
@@ -222,7 +222,6 @@ async function mockInstallmentStoredRateEditFlow(
 
 async function setupAuth(page: Page) {
   await setAuthStorageForE2e(page, { spaceCode: MOCK_USER.space_code });
-  await primeWeeklyFeedbackDismissed(page);
 }
 
 async function openInstallmentEditDialog(page: Page, description: string) {
@@ -273,6 +272,7 @@ test.describe("Installment edit stored exchange rate", () => {
     });
     await setupAuth(page);
     await page.goto("/dashboard/", { waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
 
     await openInstallmentEditDialog(page, payment.description);
     await expectPlanTotalInGbp(page);
@@ -293,6 +293,7 @@ test.describe("Installment edit stored exchange rate", () => {
     await mockInstallmentStoredRateEditFlow(page, payment);
     await setupAuth(page);
     await page.goto("/dashboard/", { waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
 
     await openInstallmentEditDialog(page, payment.description);
     await expectPlanTotalInGbp(page);
@@ -309,6 +310,7 @@ test.describe("Installment edit stored exchange rate", () => {
     });
     await setupAuth(page);
     await page.goto("/dashboard/", { waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
 
     await openInstallmentEditDialog(page, payment.description);
     await expectPlanTotalInGbp(page);

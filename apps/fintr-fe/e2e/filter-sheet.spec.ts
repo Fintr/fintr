@@ -1,18 +1,17 @@
 import { test, expect } from "@playwright/test"
 import { mockCommonDashboardApi } from "./helpers/mock-common-api"
-import { primeWeeklyFeedbackDismissed } from "./helpers/prime-weekly-feedback-dismissed"
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage"
+import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell"
 
 test.describe("Filter sheet", () => {
   test("opens transactions filter sheet with visible panel and controls", async ({
     page,
   }) => {
     await setAuthStorageForE2e(page)
-    await primeWeeklyFeedbackDismissed(page)
     await mockCommonDashboardApi(page)
     await page.goto("/dashboard/")
     await page.waitForLoadState("domcontentloaded")
-    await page.waitForTimeout(2000)
+    await waitForDashboardShell(page)
 
     const filterButton = page.getByRole("button", { name: "Open transaction filters" })
     await expect(filterButton).toBeVisible({ timeout: 10000 })
@@ -36,11 +35,10 @@ test.describe("Filter sheet", () => {
 
   test("closes filter sheet from Apply", async ({ page }) => {
     await setAuthStorageForE2e(page)
-    await primeWeeklyFeedbackDismissed(page)
     await mockCommonDashboardApi(page)
     await page.goto("/dashboard/")
     await page.waitForLoadState("domcontentloaded")
-    await page.waitForTimeout(2000)
+    await waitForDashboardShell(page)
 
     const filterButton = page.getByRole("button", { name: "Open transaction filters" })
     await expect(filterButton).toBeVisible({ timeout: 10000 })

@@ -2,6 +2,7 @@ import { test, expect, Page } from "@playwright/test"
 import { buildTestJwt } from "./helpers/build-test-jwt"
 import { mockCommonDashboardApi } from "./helpers/mock-common-api"
 import { routeOnboardingApi } from "./helpers/onboarding-api-mock"
+import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell"
 import { primeWeeklyFeedbackDismissed } from "./helpers/prime-weekly-feedback-dismissed"
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage"
 
@@ -69,12 +70,12 @@ test.describe("Returning user login should skip first-time setup", () => {
 
     await expect(page).toHaveURL(/\/dashboard\/home/, { timeout: 15000 })
     await expectNoSetupScreens(page)
+    await waitForDashboardShell(page)
     await expectDashboardReadyWithinThreeSeconds(page)
   })
 
   test("direct dashboard visit for completed users never shows setup screens", async ({ page }) => {
     await primeReturningUserAuth(page)
-    await primeWeeklyFeedbackDismissed(page)
     await routeOnboardingApi(page, { onboardingStep: "completed" })
     await mockCommonDashboardApi(page)
 
@@ -83,6 +84,7 @@ test.describe("Returning user login should skip first-time setup", () => {
 
     await expect(page).toHaveURL(/\/dashboard/, { timeout: 15000 })
     await expectNoSetupScreens(page)
+    await waitForDashboardShell(page)
     await expectDashboardReadyWithinThreeSeconds(page)
   })
 

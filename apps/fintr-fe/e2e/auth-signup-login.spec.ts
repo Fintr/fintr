@@ -92,7 +92,9 @@ test.describe("Username/password auth API contract", () => {
     await page.locator("#login-password, input[name='password']").fill("wrong-password");
     await page.getByRole("button", { name: "Continue", exact: true }).click();
 
-    await expect(page.getByText("Invalid credentials")).toBeVisible();
+    await expect(page.getByTestId("login-form-error")).toHaveText(
+      "Invalid credentials",
+    );
     await expect(page.getByText("[object Object]")).toHaveCount(0);
   });
 

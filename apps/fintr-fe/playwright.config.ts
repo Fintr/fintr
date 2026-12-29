@@ -117,6 +117,10 @@ export default defineConfig({
     env: {
       ...process.env,
       NEXT_PUBLIC_RACK_MINI_PROFILER: "false",
+      // Keep API on the dev server origin so Playwright `page.route` mocks intercept fetch.
+      NEXT_PUBLIC_BE_URL: baseURL,
+      // Dashboard e2e mocks the API; skip blocking full-screen offline import (sync still runs in background).
+      NEXT_PUBLIC_E2E_SKIP_OFFLINE_IMPORT: "true",
     },
   },
 })

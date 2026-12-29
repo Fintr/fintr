@@ -138,8 +138,9 @@ export const collectExchangeRatePairs = (
   const amountCurrencies = collectExchangeRateCurrencies(params);
   const ledgerCurrencies = new Set(
     extractAccountsFromResponse(params.accounts)
-      .map((account) => normalizeCurrency(account.balanceCurrency))
-      .filter(Boolean),
+      .map((account) => account.balanceCurrency)
+      .filter((code): code is string => typeof code === "string" && Boolean(code.trim()))
+      .map((code) => normalizeCurrency(code)),
   );
 
   if (ledgerCurrencies.size === 0) {

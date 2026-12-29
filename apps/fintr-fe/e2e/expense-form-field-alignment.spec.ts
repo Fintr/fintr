@@ -1,7 +1,7 @@
 import { test, expect, Page, Locator } from "@playwright/test"
 import { mockCommonDashboardApi } from "./helpers/mock-common-api"
-import { primeWeeklyFeedbackDismissed } from "./helpers/prime-weekly-feedback-dismissed"
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage"
+import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell"
 
 /** Tailwind h-10 / min-h-10 (40px) — shared form control height */
 const EXPECTED_CONTROL_HEIGHT_PX = 40
@@ -10,11 +10,10 @@ const TOP_ALIGN_TOLERANCE_PX = 1
 
 async function openExpenseForm(page: Page) {
   await setAuthStorageForE2e(page)
-  await primeWeeklyFeedbackDismissed(page)
   await mockCommonDashboardApi(page)
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/dashboard/", { waitUntil: "domcontentloaded", timeout: 60000 })
-  await page.waitForLoadState("domcontentloaded")
+  await waitForDashboardShell(page)
 
   const addButton = page.locator('[data-tutorial-target="add-transaction-button"]')
   await expect(addButton).toBeVisible({ timeout: 15000 })

@@ -1,7 +1,8 @@
 import { test, expect, Page } from "@playwright/test";
 import { buildDashboardApiJson } from "./helpers/dashboard-api-mock";
-import { primeWeeklyFeedbackDismissed } from "./helpers/prime-weekly-feedback-dismissed";
+import { mockCommonDashboardApi } from "./helpers/mock-common-api";
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage";
+import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell";
 
 const MOCK_USER = {
   user_id: "e2e-narrative-filter-user",
@@ -13,64 +14,9 @@ const MOCK_USER = {
 const PARENT_ID = "11111111-1111-4111-8111-111111111111";
 
 async function mockInsightsWithCategorySpike(page: Page) {
-  await page.route("**/api/v1/e2e/setup", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        user_id: MOCK_USER.user_id,
-        email: MOCK_USER.email,
-        auth_id: MOCK_USER.auth_id,
-        space_code: MOCK_USER.space_code,
-      }),
-    });
-  });
-
-  await page.route("**/api/v1/e2e/reset", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ message: "Test data reset" }),
-    });
-  });
-
-  await page.route("**/api/v1/auth/private", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        data: {
-          spaceCode: MOCK_USER.space_code,
-          isAdmin: false,
-          onboardingStep: "completed",
-          desktopTutorial: true,
-          mobileTutorial: true,
-        },
-      }),
-    });
-  });
-
-  await page.route("**/api/v1/spaces/**", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        spaces: [
-          {
-            id: "space-narrative-1",
-            name: "Test Space",
-            code: MOCK_USER.space_code,
-            is_organization: false,
-          },
-        ],
-        current_space: {
-          id: "space-narrative-1",
-          name: "Test Space",
-          code: MOCK_USER.space_code,
-          currency: "PHP",
-        },
-      }),
-    });
+  await mockCommonDashboardApi(page, {
+    spaceCode: MOCK_USER.space_code,
+    monthlyExpenses: 0,
   });
 
   await page.route("**/api/v1/dashboard*", async (route) => {
@@ -184,7 +130,6 @@ async function setupAuth(page: Page) {
   await setAuthStorageForE2e(page, {
     spaceCode: "TEST-SPACE-NARRATIVE-FILTER",
   })
-  await primeWeeklyFeedbackDismissed(page)
 }
 
 test.describe("Insights narrative category filter link", () => {
@@ -197,6 +142,7 @@ test.describe("Insights narrative category filter link", () => {
     await setupAuth(page);
 
     await page.goto("/dashboard/insights", { waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
 
     const insightTitle = page.getByText("Subscriptions & Hobbies spending up");
     await insightTitle.scrollIntoViewIfNeeded();
@@ -257,6 +203,7 @@ test.describe("Insights narrative category filter link", () => {
       "/dashboard?category=Subscriptions%20%26%20Hobbies",
       { waitUntil: "domcontentloaded" },
     );
+    await waitForDashboardShell(page);
 
     await expect(page.getByRole("tabpanel", { name: "Transactions" })).toBeVisible({
       timeout: 30_000,

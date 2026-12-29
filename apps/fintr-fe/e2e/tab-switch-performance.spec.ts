@@ -1,30 +1,22 @@
 import { test, expect } from "@playwright/test";
 
 import { mockOfflineNavigationApi } from "./helpers/mock-offline-navigation-api";
-import { primeWeeklyFeedbackDismissed } from "./helpers/prime-weekly-feedback-dismissed";
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage";
 
 const SPACE_CODE = "test-space";
 
-async function waitForDashboardShell(page: import("@playwright/test").Page) {
-  const loadingScreen = page.getByTestId("app-loading-screen");
-  const offlineSyncScreen = page.getByTestId("offline-sync-screen");
-
-  await expect(offlineSyncScreen.or(loadingScreen)).toBeHidden({
-    timeout: 60000,
-  });
-
-  // Bottom navigation should be present.
-  await expect(page.getByRole("link", { name: "Transactions" })).toBeVisible({
-    timeout: 30000,
-  });
-}
+import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell";
 
 async function primeOfflineNavigationTest(page: import("@playwright/test").Page) {
   await mockOfflineNavigationApi(page, SPACE_CODE);
   await setAuthStorageForE2e(page, { spaceCode: SPACE_CODE });
-  await primeWeeklyFeedbackDismissed(page);
 }
+
+const mobileNavTestId: Record<string, string> = {
+  Transactions: "mobile-nav-transactions",
+  Dashboard: "mobile-nav-dashboard",
+  Menu: "mobile-nav-menu",
+};
 
 type MeasureResult = {
   label: string;
@@ -41,8 +33,13 @@ async function measureTabSwitch(params: {
 }): Promise<MeasureResult> {
   const { page, label, clickName, destinationUrlRegex, contentText } = params;
 
+  const navTestId = mobileNavTestId[clickName];
+  const navTarget = navTestId
+    ? page.getByTestId(navTestId)
+    : page.getByRole("link", { name: clickName, exact: true });
+
   const startMs = Date.now();
-  await page.getByRole("link", { name: clickName }).click();
+  await navTarget.click();
 
   await page.waitForURL(destinationUrlRegex);
   const urlMs = Date.now() - startMs;

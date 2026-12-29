@@ -123,9 +123,20 @@ export type OfflineSyncBootstrapState = {
  * Decide whether the user must see the full offline import screen.
  * Clears a stale localStorage ready-hint when IndexedDB was wiped manually.
  */
+const e2eSkipOfflineImportScreen = (): boolean =>
+  process.env.NEXT_PUBLIC_E2E_SKIP_OFFLINE_IMPORT === "true";
+
 export const resolveOfflineSyncBootstrapState = async (
   spaceCode?: string,
 ): Promise<OfflineSyncBootstrapState> => {
+  if (e2eSkipOfflineImportScreen()) {
+    return {
+      needsFullSync: false,
+      spaceCacheComplete: true,
+      requiresReimport: false,
+    };
+  }
+
   const needsFullSync = await shouldRunFullOfflineSync();
   const spaceCacheComplete = spaceCode
     ? await isOfflineSpaceCacheComplete(spaceCode)
