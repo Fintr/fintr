@@ -2,6 +2,7 @@ import type { Page } from "@playwright/test"
 
 import { OFFLINE_SYNC_VERSION } from "../../src/lib/local-db/sync-state"
 import { primeWeeklyFeedbackDismissed } from "./prime-weekly-feedback-dismissed"
+import { installE2eOverlayBlocker } from "./install-e2e-overlay-blocker"
 
 const DEFAULT_E2E_SUB = "auth0|e2e-user"
 
@@ -24,21 +25,7 @@ export async function primeFintrE2eSession(
 
   await primeWeeklyFeedbackDismissed(page)
 
-  await page.addInitScript(() => {
-    const blockEruda = () => {
-      document.querySelectorAll("#eruda, .eruda-container, .eruda-entry-btn").forEach((node) => {
-        const element = node as HTMLElement
-        element.style.setProperty("display", "none", "important")
-        element.style.setProperty("pointer-events", "none", "important")
-      })
-    }
-
-    blockEruda()
-    new MutationObserver(blockEruda).observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-    })
-  })
+  await installE2eOverlayBlocker(page)
 
   await page.addInitScript(
     ({ syncVersion, sc, sub, tutorialAt, proAccess }) => {

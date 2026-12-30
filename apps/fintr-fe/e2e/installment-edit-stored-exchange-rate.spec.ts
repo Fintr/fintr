@@ -364,7 +364,7 @@ test.describe("Installment edit stored exchange rate", () => {
     await setupAuth(page);
     await page.goto("/dashboard/", { waitUntil: "domcontentloaded" });
     await waitForDashboardShell(page);
-    await seedInstallmentPaymentOnDevice(page, payment);
+    await seedInstallmentPaymentOnDevice(page, payment, { omitBookedLeg: true });
     await page.reload({ waitUntil: "domcontentloaded" });
     await waitForDashboardShell(page);
 

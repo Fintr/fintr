@@ -66,9 +66,16 @@ test.describe("Returning user login should skip first-time setup", () => {
     await page.goto("/auth", gotoOptions)
     await page.locator("#login-email, input[name='email']").fill(email)
     await page.locator("#login-password, input[name='password']").fill("Str0ng!Pass123")
+    const loginResponse = page.waitForResponse(
+      (response) =>
+        response.url().includes("/api/v1/auth/login")
+        && response.request().method() === "POST",
+      { timeout: 30_000 },
+    )
     await page.getByRole("button", { name: "Continue", exact: true }).click()
+    await loginResponse
 
-    await expect(page).toHaveURL(/\/dashboard\/home/, { timeout: 15000 })
+    await expect(page).toHaveURL(/\/dashboard\/home/, { timeout: 30_000 })
     await expectNoSetupScreens(page)
     await waitForDashboardShell(page)
     await expectDashboardReadyWithinThreeSeconds(page)

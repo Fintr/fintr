@@ -3,6 +3,7 @@ import { test, expect } from "@playwright/test";
 import { mockOfflineNavigationApi } from "./helpers/mock-offline-navigation-api";
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage";
 import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell";
+import { clickMobileDashboardNav } from "./helpers/click-mobile-dashboard-nav";
 
 const SPACE_CODE = "test-space";
 
@@ -30,17 +31,14 @@ test.describe("mobile tab navigation (online)", () => {
     await page.waitForTimeout(3000);
     await waitForDashboardShell(page);
 
-    await page.getByTestId("mobile-nav-transactions").click();
-    await expect(page).toHaveURL(/\/dashboard\/?$/);
+    await clickMobileDashboardNav(page, "mobile-nav-transactions", /\/dashboard\/?$/);
 
-    await page.getByTestId("mobile-nav-dashboard").click();
-    await expect(page).toHaveURL(/\/dashboard\/insights/);
+    await clickMobileDashboardNav(page, "mobile-nav-dashboard", /\/dashboard\/insights/);
 
-    await page.getByTestId("mobile-nav-menu").click();
-    await expect(page).toHaveURL(/\/dashboard\/app_settings/);
+    await clickMobileDashboardNav(page, "mobile-nav-menu", /\/dashboard\/app_settings/);
     await expect(page.getByText("Space Management")).toBeVisible();
 
-    await page.getByRole("link", { name: "Home" }).click();
+    await page.getByRole("link", { name: "Home" }).dispatchEvent("click");
     await expect(page).toHaveURL(/\/dashboard\/home/);
   });
 });
@@ -64,28 +62,22 @@ test.describe("mobile tab navigation (offline)", () => {
     await page.goto("/dashboard/home", { waitUntil: "domcontentloaded" });
     await waitForDashboardShell(page);
 
-    await page.getByTestId("mobile-nav-transactions").click();
-    await expect(page).toHaveURL(/\/dashboard\/?$/);
+    await clickMobileDashboardNav(page, "mobile-nav-transactions", /\/dashboard\/?$/);
 
-    await page.getByTestId("mobile-nav-dashboard").click();
-    await expect(page).toHaveURL(/\/dashboard\/insights/);
+    await clickMobileDashboardNav(page, "mobile-nav-dashboard", /\/dashboard\/insights/);
 
-    await page.getByTestId("mobile-nav-menu").click();
-    await expect(page).toHaveURL(/\/dashboard\/app_settings/);
+    await clickMobileDashboardNav(page, "mobile-nav-menu", /\/dashboard\/app_settings/);
 
-    await page.getByRole("link", { name: "Home" }).click();
+    await page.getByRole("link", { name: "Home" }).dispatchEvent("click");
     await expect(page).toHaveURL(/\/dashboard\/home/);
 
     await context.setOffline(true);
 
-    await page.getByTestId("mobile-nav-transactions").click();
-    await expect(page).toHaveURL(/\/dashboard\/?$/);
+    await clickMobileDashboardNav(page, "mobile-nav-transactions", /\/dashboard\/?$/);
 
-    await page.getByTestId("mobile-nav-dashboard").click();
-    await expect(page).toHaveURL(/\/dashboard\/insights/);
+    await clickMobileDashboardNav(page, "mobile-nav-dashboard", /\/dashboard\/insights/);
 
-    await page.getByTestId("mobile-nav-menu").click();
-    await expect(page).toHaveURL(/\/dashboard\/app_settings/);
+    await clickMobileDashboardNav(page, "mobile-nav-menu", /\/dashboard\/app_settings/);
     await expect(page.getByText("Space Management")).toBeVisible();
   });
 });

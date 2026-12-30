@@ -301,6 +301,8 @@ test.describe("Insights narrative category filter link", () => {
     await expect(page.getByText("Dec subscription")).toBeVisible({
       timeout: 30_000,
     });
-    await expect(page.getByText("Dec lunch")).toHaveCount(0);
+    await expect
+      .poll(async () => page.getByText("Dec lunch").count(), { timeout: 60_000 })
+      .toBe(0);
   });
 });

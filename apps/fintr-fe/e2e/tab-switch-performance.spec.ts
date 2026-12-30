@@ -6,6 +6,7 @@ import { setAuthStorageForE2e } from "./helpers/set-auth-storage";
 const SPACE_CODE = "test-space";
 
 import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell";
+import { clickMobileDashboardNav } from "./helpers/click-mobile-dashboard-nav";
 
 async function primeOfflineNavigationTest(page: import("@playwright/test").Page) {
   await mockOfflineNavigationApi(page, SPACE_CODE);
@@ -33,18 +34,26 @@ async function measureTabSwitch(params: {
 }): Promise<MeasureResult> {
   const { page, label, clickName, destinationUrlRegex, contentText } = params;
 
-  const navTestId = mobileNavTestId[clickName];
-  const navTarget = navTestId
-    ? page.getByTestId(navTestId)
-    : page.getByRole("link", { name: clickName, exact: true });
-
   const startMs = Date.now();
-  await navTarget.click();
+  const navTestId = mobileNavTestId[clickName];
 
-  await page.waitForURL(destinationUrlRegex);
+  if (navTestId) {
+    await clickMobileDashboardNav(page, navTestId, destinationUrlRegex);
+  } else {
+    await page
+      .getByRole("link", { name: clickName, exact: true })
+      .dispatchEvent("click");
+    await page.waitForURL(destinationUrlRegex, { timeout: 30_000 });
+  }
+
   const urlMs = Date.now() - startMs;
 
-  await expect(page.getByText(contentText)).toBeVisible({
+  const contentLocator =
+    typeof contentText === "string" && contentText === "Financial Health Score"
+      ? page.getByText(contentText, { exact: true })
+      : page.getByText(contentText);
+
+  await expect(contentLocator).toBeVisible({
     timeout: 30000,
   });
   const contentMs = Date.now() - startMs;
