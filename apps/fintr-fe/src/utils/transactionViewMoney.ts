@@ -289,12 +289,40 @@ export function moneyFieldsFromDetailPayload(
       || amountCurrency;
   }
 
-  const currencyConversion = conversionHasFx(conversion)
+  let currencyConversion = conversionHasFx(conversion)
     ? reconcileFxConversion(conversion, {
         amount: bookedAmount,
         currency: bookedAmountCurrency,
       })
     : conversion;
+
+  if (
+    !conversionHasFx(currencyConversion)
+    && bookedAmount != null
+    && bookedAmountCurrency
+    && amountCurrency
+    && !sameCurrency(bookedAmountCurrency, amountCurrency)
+    && Number.isFinite(bookedAmount)
+    && bookedAmount > 0
+    && Number.isFinite(amount)
+    && amount > 0
+    && !nearlyEqualMoney(amount, bookedAmount)
+  ) {
+    currencyConversion = reconcileFxConversion(
+      {
+        originalAmount: bookedAmount,
+        originalCurrency: bookedAmountCurrency,
+        convertedAmount: amount,
+        convertedCurrency: amountCurrency,
+        exchangeRate: amount / bookedAmount,
+        source: "manual",
+      },
+      {
+        amount: bookedAmount,
+        currency: bookedAmountCurrency,
+      },
+    );
+  }
 
   return {
     amount,
