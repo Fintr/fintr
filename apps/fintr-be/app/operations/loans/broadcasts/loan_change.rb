@@ -97,7 +97,7 @@ module Loans
           space_id:,
           payload: {
             loan_payment_id: loan_payment_id.to_s,
-            loan_id: loan_id.to_s,
+            loan_id: loan_id.to_s
           },
           entity_id: loan_payment_id,
           actor:,

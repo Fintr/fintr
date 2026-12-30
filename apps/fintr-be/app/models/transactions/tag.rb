@@ -19,19 +19,19 @@ module Transactions
     validates :style_preset_key,
               inclusion: {
                 in: TagStylePresets::KEYS,
-                message: "is not a valid sample style",
+                message: "is not a valid sample style"
               },
               allow_nil: true
     validates :name,
               uniqueness: {
                 scope: :space_id,
-                message: "already exists for this space",
+                message: "already exists for this space"
               }
     validates :color,
               presence: true,
               format: {
                 with: CategoryAppearance::COLOR_FORMAT,
-                message: "must be a valid hex color",
+                message: "must be a valid hex color"
               }
 
     before_validation :assign_default_color, on: :create

@@ -12,7 +12,7 @@ class CreateSyncClientMutations < ActiveRecord::Migration[8.1]
     end
 
     add_index :sync_client_mutations,
-              [ :space_id, :client_mutation_id ],
+              [:space_id, :client_mutation_id],
               unique: true,
               name: "index_sync_client_mutations_on_space_and_client_mutation"
     add_index :sync_client_mutations, :resource_id

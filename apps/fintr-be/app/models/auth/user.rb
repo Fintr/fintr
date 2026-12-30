@@ -72,7 +72,7 @@ module Auth
         auth_id: claims["sub"],
         email: claims["email"],
         full_name: claims["full_name"].presence || claims["name"].presence,
-        photo_url: claims["picture"].presence || claims["photo_url"].presence,
+        photo_url: claims["picture"].presence || claims["photo_url"].presence
       }
     end
 

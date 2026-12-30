@@ -501,6 +501,9 @@ export const useInsightsQueries = (params: UseInsightsQueriesParams = {}) => {
       bucketSummary?.summary.totalIncome ?? 0,
       bucketSummary?.summary.totalExpenses ?? 0,
       bucketSummary?.summary.netSavings ?? 0,
+      transactionBundleQuery.data?.summary.totalExpenses ?? 0,
+      transactionBundleQuery.data?.summary.totalIncome ?? 0,
+      transactionBundleQuery.dataUpdatedAt ?? 0,
     ],
     queryFn: async () => {
       const resolvedCategoryOptions = await resolveInsightsCategoryOptions(
@@ -508,7 +511,8 @@ export const useInsightsQueries = (params: UseInsightsQueriesParams = {}) => {
         categoryOptions,
       );
       const summary =
-        bucketSummary?.summary
+        transactionBundleQuery.data?.summary
+        ?? bucketSummary?.summary
         ?? bundle?.summary;
 
       if (!summary) {

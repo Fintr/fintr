@@ -41,7 +41,7 @@ module Sync
             transactions: transactions.length,
             loans: loans.length,
             budget_months: budgets_by_month.length,
-            truncated: false,
+            truncated: false
           },
           space: space_payload,
           dashboard_shell:,
@@ -52,7 +52,7 @@ module Sync
           transactions:,
           monthly_financial_summaries: summaries,
           loans:,
-          budgets_by_month:,
+          budgets_by_month:
         }
       end
 
@@ -136,7 +136,7 @@ module Sync
             space_code: space.code,
             start_date: BOOTSTRAP_START_DATE,
             end_date: BOOTSTRAP_END_DATE,
-            paginate: false,
+            paginate: false
           },
         )
         return query if query.failure?
@@ -237,7 +237,7 @@ module Sync
         while current <= last
           ranges << {
             start_date: current,
-            end_date: current.end_of_month,
+            end_date: current.end_of_month
           }
           current = current.next_month
         end

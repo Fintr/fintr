@@ -10,7 +10,7 @@ module Transactions
         "loans" => %w[
           Transactions::Loan
           Transactions::LoanPayment
-        ],
+        ]
       }.freeze
 
       RECURRING_ENTRY_TYPE = "recurring"

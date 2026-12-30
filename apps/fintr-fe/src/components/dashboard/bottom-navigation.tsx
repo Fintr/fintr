@@ -325,14 +325,6 @@ export default function BottomNavigation() {
             href="/dashboard/app_settings"
             scroll={false}
             onPointerDown={() => setPendingTab("menu")}
-            onPointerUp={() => {
-              setPendingTab("menu");
-              if (!usesDashboardClientNavigation) {
-                return;
-              }
-
-              commitDashboardClientNavigation("/dashboard/app_settings");
-            }}
             onClick={onTabClick("/dashboard/app_settings")}
             data-tutorial-target="mobile-menu-button"
             data-testid="mobile-nav-menu"

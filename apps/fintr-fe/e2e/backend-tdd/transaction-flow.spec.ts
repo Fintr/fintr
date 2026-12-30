@@ -1,7 +1,8 @@
 import { test, expect, Page } from "@playwright/test"
 import { buildDashboardApiJson } from "../helpers/dashboard-api-mock"
-import { primeWeeklyFeedbackDismissed } from "../helpers/prime-weekly-feedback-dismissed"
+import { mockCommonDashboardApi } from "../helpers/mock-common-api"
 import { setAuthStorageForE2e } from "../helpers/set-auth-storage"
+import { waitForDashboardShell } from "../helpers/wait-for-dashboard-shell"
 
 /**
  * Backend TDD E2E Test: Transaction Creation Flow
@@ -31,6 +32,11 @@ async function mockApiCalls(page: Page, transactions: Array<{
   account: string
   date: string
 }> = []) {
+  await mockCommonDashboardApi(page, {
+    spaceCode: MOCK_USER.space_code,
+    monthlyExpenses: 0,
+  })
+
   await page.route("**/api/v1/e2e/setup", async (route) => {
     await route.fulfill({
       status: 200,
@@ -49,33 +55,6 @@ async function mockApiCalls(page: Page, transactions: Array<{
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({ message: "Test data reset" }),
-    })
-  })
-
-  await page.route("**/api/v1/auth/private", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        data: {
-          spaceCode: MOCK_USER.space_code,
-          isAdmin: false,
-          onboardingStep: "completed",
-          desktopTutorial: true,
-          mobileTutorial: true,
-        },
-      }),
-    })
-  })
-
-  await page.route("**/api/v1/spaces**", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        spaces: [{ id: "space-1", name: "Test Space", code: MOCK_USER.space_code, is_organization: false }],
-        current_space: { id: "space-1", name: "Test Space", code: MOCK_USER.space_code },
-      }),
     })
   })
 
@@ -141,8 +120,20 @@ async function mockApiCalls(page: Page, transactions: Array<{
       contentType: "application/json",
       body: JSON.stringify({
         data: [
-          { id: "acc1", name: "Cash", currency: "PHP", type: "cash" },
-          { id: "acc2", name: "Bank", currency: "PHP", type: "bank" },
+          {
+            id: "acc1",
+            name: "Cash",
+            balance: "1000",
+            balanceCurrency: "PHP",
+            accountCategory: "cash",
+          },
+          {
+            id: "acc2",
+            name: "Bank",
+            balance: "5000",
+            balanceCurrency: "PHP",
+            accountCategory: "checking",
+          },
         ],
       }),
     })
@@ -153,7 +144,6 @@ async function setupAuth(page: Page) {
   await setAuthStorageForE2e(page, {
     spaceCode: MOCK_USER.space_code,
   })
-  await primeWeeklyFeedbackDismissed(page)
 }
 
 async function openAddTransactionEntry(page: Page) {
@@ -178,17 +168,7 @@ async function openAddTransactionEntry(page: Page) {
 
 async function waitForDashboardAddTransaction(page: Page) {
   await page.waitForLoadState("domcontentloaded")
-  const viewport = page.viewportSize()
-  const useMobileEntry = viewport != null && viewport.width < 768
-  const mobileFab = page.locator('[data-tutorial-target="mobile-add-button"]')
-  const desktopAdd = page.locator('[data-tutorial-target="add-transaction-button"]')
-
-  if (useMobileEntry) {
-    await expect(mobileFab).toBeVisible({ timeout: 30_000 })
-    return
-  }
-
-  await expect(desktopAdd).toBeVisible({ timeout: 30_000 })
+  await waitForDashboardShell(page)
 }
 
 test.describe("Transaction Creation Flow", () => {
@@ -249,7 +229,14 @@ test.describe("Transaction Creation Flow", () => {
         }
       }
 
-      const submitButton = page.locator("button[type='submit'], button:has-text('Save'), button:has-text('Add')").last()
+      const addTransactionModal = page
+        .getByRole("dialog")
+        .filter({
+          has: page.getByRole("heading", { name: "Add Transaction" }),
+        })
+      const submitButton = addTransactionModal.getByRole("button", {
+        name: /Add Expense/,
+      })
       if (await submitButton.isVisible({ timeout: 3000 }).catch(() => false)) {
         await submitButton.click()
         await page.waitForTimeout(1500)
@@ -292,7 +279,14 @@ test.describe("Transaction Creation Flow", () => {
         await noteInput.fill("Electric bill")
       }
 
-      const submitButton = page.locator("button[type='submit'], button:has-text('Save'), button:has-text('Add')").last()
+      const addTransactionModal = page
+        .getByRole("dialog")
+        .filter({
+          has: page.getByRole("heading", { name: "Add Transaction" }),
+        })
+      const submitButton = addTransactionModal.getByRole("button", {
+        name: /Add Expense/,
+      })
       if (await submitButton.isVisible({ timeout: 3000 }).catch(() => false)) {
         await submitButton.click()
         await page.waitForTimeout(1500)

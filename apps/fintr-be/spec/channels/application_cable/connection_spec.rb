@@ -11,7 +11,7 @@ RSpec.describe ApplicationCable::Connection, type: :channel do
       "sub" => auth_id,
       "email" => user.email,
       "full_name" => user.full_name,
-      "picture" => "https://example.com/avatar.jpg",
+      "picture" => "https://example.com/avatar.jpg"
     }
   end
   let(:decoded_token) { Auth::Token.new([token_data]) }

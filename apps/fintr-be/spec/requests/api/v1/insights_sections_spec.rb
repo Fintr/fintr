@@ -71,7 +71,7 @@ RSpec.describe "Api::V1::Insights sections", type: :request do
         start_date: Date.new(2024, 1, 1),
         end_date: Date.new(2024, 1, 31),
         period_days: 31,
-        category_filtered: false,
+        category_filtered: false
       }
     end
 

@@ -11,7 +11,7 @@ module Entities
     validates :scanned_name,
               uniqueness: {
                 scope: :space_id,
-                message: "already mapped for this space",
+                message: "already mapped for this space"
               }
 
     before_validation :normalize_scanned_name

@@ -36,13 +36,13 @@ module Transactions
     validates :icon,
               format: {
                 with: CategoryAppearance::ICON_FORMAT,
-                message: "must be a valid icon name",
+                message: "must be a valid icon name"
               },
               allow_nil: true
     validates :color,
               format: {
                 with: CategoryAppearance::COLOR_FORMAT,
-                message: "must be a valid hex color",
+                message: "must be a valid hex color"
               },
               allow_nil: true
 

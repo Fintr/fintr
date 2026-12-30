@@ -47,7 +47,7 @@ RSpec.describe Transactions::Operations::UpdateTransaction, type: :operation do
         expect(updated_transaction.category).to eq(new_category)
       end
 
-      it "broadcasts transaction_updated on the space transactions channel" do
+      it "broadcasts sync_change transaction.updated on the space transactions channel" do
         expect do
           described_class.new.call(
             id: transaction.id,
@@ -65,12 +65,15 @@ RSpec.describe Transactions::Operations::UpdateTransaction, type: :operation do
           "transactions:#{space.id}",
         ).with(
           hash_including(
-            type: "transaction_updated",
+            type: "sync_change",
+            op: "transaction.updated",
             spaceId: space.id.to_s,
-            transaction: hash_including(
-              id: transaction.id,
-              description: "Updated description",
-              type: "expense",
+            payload: hash_including(
+              transaction: hash_including(
+                id: transaction.id,
+                description: "Updated description",
+                type: "expense",
+              ),
             ),
           ),
         )
@@ -636,7 +639,7 @@ RSpec.describe Transactions::Operations::UpdateTransaction, type: :operation do
           date: [
             Date.new(2027, 10, 1),
             Date.new(2027, 11, 1),
-            Date.new(2027, 12, 1),
+            Date.new(2027, 12, 1)
           ],
         ).order(:date)
 
@@ -644,7 +647,7 @@ RSpec.describe Transactions::Operations::UpdateTransaction, type: :operation do
           [
             BigDecimal("20000"),
             BigDecimal("20000"),
-            BigDecimal("20000"),
+            BigDecimal("20000")
           ],
         )
         expect(

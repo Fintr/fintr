@@ -170,4 +170,23 @@ describe("moneyFieldsFromDetailPayload", () => {
     expect(money.amountCurrency).toBe("PHP");
     expect(money.currencyConversion?.originalAmount).toBe(200);
   });
+
+  it("infers currency conversion from booked and amount legs when snapshot is omitted", () => {
+    const money = moneyFieldsFromDetailPayload({
+      amount: 10_000,
+      amountCurrency: "PHP",
+      bookedAmount: 100,
+      bookedAmountCurrency: "GBP",
+      originalDisplayAmount: 100,
+      originalDisplayCurrency: "GBP",
+    });
+
+    expect(money.currencyConversion).toMatchObject({
+      originalAmount: 100,
+      originalCurrency: "GBP",
+      convertedAmount: 10_000,
+      convertedCurrency: "PHP",
+      exchangeRate: 100,
+    });
+  });
 });

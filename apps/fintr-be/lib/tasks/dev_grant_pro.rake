@@ -45,7 +45,7 @@ namespace :dev do
         metadata: {
           dev_grant: true,
           granted_at: Time.zone.now.iso8601,
-          granted_to: email,
+          granted_to: email
         },
         xendit_plan_id: "dev-grant-#{SecureRandom.uuid}",
         xendit_customer_id: "dev-grant-#{SecureRandom.uuid}",

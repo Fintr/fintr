@@ -15,7 +15,7 @@ RSpec.describe "Api::V1::Spaces::Sync", type: :request do
     [
       { seq: 5000, description: "Retained peer change day 91" },
       { seq: 5001, description: "Retained peer change day 95" },
-      { seq: 5002, description: "Retained peer change day 100" },
+      { seq: 5002, description: "Retained peer change day 100" }
     ].each do |row|
       Sync::ChangeLogEntry.create!(
         space_id: space.id,
@@ -33,9 +33,9 @@ RSpec.describe "Api::V1::Spaces::Sync", type: :request do
               from_account_name: "Cash",
               to_account_name: "",
               in_series: false,
-              has_image: false,
-            },
-          ],
+              has_image: false
+            }
+          ]
         },
       )
     end
@@ -68,7 +68,7 @@ RSpec.describe "Api::V1::Spaces::Sync", type: :request do
       end
     end
 
-    context "after bootstrap-equivalent pull from oldestAvailableSeq" do
+    context "when bootstrap-equivalent pull runs from oldestAvailableSeq" do
       before { seed_retained_change_log! }
 
       it "returns retained changes when since matches oldest available seq" do

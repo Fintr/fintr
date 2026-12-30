@@ -212,6 +212,15 @@ RSpec.describe Budgets::Operations::BuildMonthlyBudgetRows do
   end
 
   context "when expenses are booked in a foreign currency" do
+    subject(:row) do
+      operation.call(
+        budgets: [parent_budget],
+        space_id: space.id,
+        start_date:,
+        end_date:
+      ).value!.first
+    end
+
     let(:account) { create(:account, space:) }
     let(:expense_date) { Date.new(2025, 5, 10) }
     let!(:parent_budget) do
@@ -254,14 +263,6 @@ RSpec.describe Budgets::Operations::BuildMonthlyBudgetRows do
       )
     end
 
-    subject(:row) do
-      operation.call(
-        budgets: [parent_budget],
-        space_id: space.id,
-        start_date:,
-        end_date:
-      ).value!.first
-    end
 
     it "converts the foreign expense into the space currency before totaling spent" do
       expect(row[:total_spent]).to eq(5635)

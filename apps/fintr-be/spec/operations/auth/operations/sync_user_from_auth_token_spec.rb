@@ -62,7 +62,7 @@ RSpec.describe Auth::Operations::SyncUserFromAuthToken do
           auth_id: user.auth_id,
           email: user.email,
           full_name: user.full_name,
-          photo_url: nil,
+          photo_url: nil
         }
       end
 

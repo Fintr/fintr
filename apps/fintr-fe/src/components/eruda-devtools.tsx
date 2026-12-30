@@ -16,8 +16,10 @@ export default function ErudaDevTools() {
       !!(window as unknown as { Capacitor?: unknown }).Capacitor;
     const erudaFlag = process.env.NEXT_PUBLIC_ERUDA === "true";
     const devOnDevice = process.env.NODE_ENV === "development" && isCapacitor;
+    const playwrightE2e =
+      process.env.NEXT_PUBLIC_E2E_SKIP_OFFLINE_IMPORT === "true";
 
-    if (!erudaFlag && !devOnDevice) return;
+    if (playwrightE2e || (!erudaFlag && !devOnDevice)) return;
 
     import("eruda").then((mod) => {
       mod.default.init();

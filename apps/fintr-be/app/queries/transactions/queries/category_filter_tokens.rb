@@ -8,7 +8,7 @@ module Transactions
 
       KIND_TOKENS = [
         EXPENSE_KIND_TOKEN,
-        INCOME_KIND_TOKEN,
+        INCOME_KIND_TOKEN
       ].freeze
 
       module_function

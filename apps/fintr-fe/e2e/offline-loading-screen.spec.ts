@@ -4,6 +4,7 @@ import { mockOfflineNavigationApi } from "./helpers/mock-offline-navigation-api"
 import { primeWeeklyFeedbackDismissed } from "./helpers/prime-weekly-feedback-dismissed";
 import { primeOfflineSyncReady } from "./helpers/prime-offline-sync-ready";
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage";
+import { clickMobileDashboardNav } from "./helpers/click-mobile-dashboard-nav";
 
 const SPACE_CODE = "test-space";
 
@@ -102,10 +103,16 @@ test.describe("online navigation without full-screen splash", () => {
     const splashAfterBootstrap = await readSplashCount(page);
 
     const navClicks = [
-      () => page.getByTestId("mobile-nav-transactions").click(),
-      () => page.getByTestId("mobile-nav-dashboard").click(),
-      () => page.getByTestId("mobile-nav-menu").click(),
-      () => page.getByRole("link", { name: "Home" }).click(),
+      () =>
+        clickMobileDashboardNav(page, "mobile-nav-transactions", /\/dashboard\/?$/),
+      () =>
+        clickMobileDashboardNav(page, "mobile-nav-dashboard", /\/dashboard\/insights/),
+      () =>
+        clickMobileDashboardNav(page, "mobile-nav-menu", /\/dashboard\/app_settings/),
+      async () => {
+        await page.getByRole("link", { name: "Home" }).dispatchEvent("click");
+        await page.waitForURL(/\/dashboard\/home/, { timeout: 30_000 });
+      },
     ] as const;
 
     for (const clickNav of navClicks) {

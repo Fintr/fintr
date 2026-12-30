@@ -14,7 +14,7 @@ RSpec.describe Entities::Operations::ShowEntity do
   let(:valid_params) do
     {
       space_id: space.id.to_s,
-      id: entity.id.to_s,
+      id: entity.id.to_s
     }
   end
 
@@ -61,7 +61,7 @@ RSpec.describe Entities::Operations::ShowEntity do
       let(:valid_params) do
         {
           space_id: space.id.to_s,
-          id: loan_entity.id.to_s,
+          id: loan_entity.id.to_s
         }
       end
 

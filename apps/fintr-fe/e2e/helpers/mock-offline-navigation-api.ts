@@ -1,6 +1,15 @@
 import type { Page } from "@playwright/test";
 
 import { buildDashboardApiJson } from "./dashboard-api-mock";
+import {
+  buildE2eSpaceContext,
+  buildE2eSpaceRecord,
+  defaultE2eAccountsApiBody,
+  defaultProAccessBody,
+  minimalBootstrapPayload,
+} from "./e2e-bootstrap-payload";
+import { primeFintrE2eSession } from "./prime-fintr-e2e-session";
+import { routeExchangeRatesApi } from "./route-exchange-rates-api";
 
 const emptyListResponse = {
   status: 200 as const,
@@ -17,43 +26,18 @@ const MOCK_MERCHANT = {
 
 export const OFFLINE_NAV_MOCK_MERCHANT_NAME = MOCK_MERCHANT.fullName;
 
-const minimalBootstrapPayload = (spaceCode: string) => ({
-  spaceId: spaceCode,
-  latestSeq: 1,
-  snapshotId: "e2e-bootstrap",
-  generatedAt: "2020-01-01T00:00:00.000Z",
-  totals: {
-    transactions: 0,
-    loans: 0,
-    budgetMonths: 0,
-    truncated: false,
-  },
-  space: {
-    id: "space-1",
-    name: "Test Space",
-    code: spaceCode,
-  },
-  dashboardShell: buildDashboardApiJson().data.dashboard,
-  accounts: [],
-  categories: [],
-  tags: [],
+const minimalOfflineBootstrapPayload = (spaceCode: string) => ({
+  ...minimalBootstrapPayload(spaceCode),
   entities: [MOCK_MERCHANT],
-  transactions: [],
-  monthlyFinancialSummaries: [],
-  loans: [],
-  budgetsByMonth: {},
 });
 
 export async function mockOfflineNavigationApi(
   page: Page,
   spaceCode = "test-space",
 ): Promise<void> {
-  await page.route("**/api/v1/**", async (route) => {
-    if (route.request().method() !== "GET") {
-      await route.continue();
-      return;
-    }
+  await primeFintrE2eSession(page, { spaceCode });
 
+  await page.route("**/api/v1/**", async (route) => {
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -66,6 +50,7 @@ export async function mockOfflineNavigationApi(
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({
+        success: true,
         data: {
           spaceCode,
           isAdmin: false,
@@ -79,6 +64,21 @@ export async function mockOfflineNavigationApi(
 
   await page.route("**/api/v1/spaces**", async (route) => {
     const url = route.request().url();
+    const pathname = new URL(url).pathname;
+
+    if (/\/spaces\/[^/]+$/.test(pathname) && !url.includes("/sync/")) {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          success: true,
+          data: {
+            space: buildE2eSpaceContext(spaceCode),
+          },
+        }),
+      });
+      return;
+    }
 
     if (url.includes("/sync/bootstrap")) {
       await route.fulfill({
@@ -86,7 +86,7 @@ export async function mockOfflineNavigationApi(
         contentType: "application/json",
         body: JSON.stringify({
           success: true,
-          data: minimalBootstrapPayload(spaceCode),
+          data: minimalOfflineBootstrapPayload(spaceCode),
         }),
       });
       return;
@@ -114,19 +114,8 @@ export async function mockOfflineNavigationApi(
       body: JSON.stringify({
         success: true,
         data: {
-          spaces: [
-            {
-              id: "space-1",
-              name: "Test Space",
-              code: spaceCode,
-              is_organization: false,
-            },
-          ],
-          current_space: {
-            id: "space-1",
-            name: "Test Space",
-            code: spaceCode,
-          },
+          spaces: [buildE2eSpaceRecord(spaceCode)],
+          current_space: buildE2eSpaceRecord(spaceCode),
         },
       }),
     });
@@ -134,7 +123,11 @@ export async function mockOfflineNavigationApi(
 
   await page.route("**/api/v1/entities**", async (route) => {
     if (route.request().method() !== "GET") {
-      await route.continue();
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ success: true, data: {} }),
+      });
       return;
     }
 
@@ -148,6 +141,57 @@ export async function mockOfflineNavigationApi(
     });
   });
 
+  await page.route("**/api/v1/transactions/categories**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: [],
+      }),
+    });
+  });
+
+  await page.route("**/api/v1/transactions/tags**", async (route) => {
+    await route.fulfill(emptyListResponse);
+  });
+
+  await page.route("**/api/v1/loans**", async (route) => {
+    if (route.request().method() !== "GET") {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ success: true, data: {} }),
+      });
+      return;
+    }
+
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: {
+          loans: [],
+          pagination: {
+            page: 1,
+            limit: 20,
+            totalPages: 0,
+            totalCount: 0,
+          },
+        },
+      }),
+    });
+  });
+
+  await page.route("**/api/v1/transactions/accounts**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(defaultE2eAccountsApiBody()),
+    });
+  });
+
   await page.route("**/api/v1/dashboard*", async (route) => {
     await route.fulfill({
       status: 200,
@@ -157,8 +201,27 @@ export async function mockOfflineNavigationApi(
   });
 
   await page.route("**/api/v1/monthly_financial_summaries**", async (route) => {
-    await route.fulfill(emptyListResponse);
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: {
+          monthlyFinancialSummaries: [],
+        },
+      }),
+    });
   });
+
+  await page.route("**/api/v1/finance/pro_access**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(defaultProAccessBody()),
+    });
+  });
+
+  await routeExchangeRatesApi(page);
 
   await page.route("**/api/v1/insights**", async (route) => {
     if (route.request().method() !== "GET") {

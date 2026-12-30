@@ -66,7 +66,7 @@ module Api
             materialized_count: records.length,
             transactions: ::Transactions::Broadcasts::TransactionChange.serialize_index_rows(
               transactions: records,
-            ),
+            )
           },
         )
       end

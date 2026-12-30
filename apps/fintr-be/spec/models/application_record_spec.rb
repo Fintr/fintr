@@ -25,7 +25,7 @@ RSpec.describe ApplicationRecord do
           entity_type: "loan",
         )
 
-        expect(ApplicationRecord.valid_uuid?(entity.id)).to be(true)
+        expect(described_class.valid_uuid?(entity.id)).to be(true)
       end
     end
 
@@ -72,11 +72,11 @@ RSpec.describe ApplicationRecord do
 
   describe ".valid_uuid?" do
     it "returns true for a valid UUID" do
-      expect(ApplicationRecord.valid_uuid?(SecureRandom.uuid)).to be(true)
+      expect(described_class.valid_uuid?(SecureRandom.uuid)).to be(true)
     end
 
     it "returns false for a local-prefixed id" do
-      expect(ApplicationRecord.valid_uuid?("local:abc")).to be(false)
+      expect(described_class.valid_uuid?("local:abc")).to be(false)
     end
   end
 end

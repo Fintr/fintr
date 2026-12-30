@@ -21,19 +21,19 @@ module Finance
         slug: "pro_monthly",
         name: "Pro Monthly",
         price_cents: 10_000,
-        interval: "month",
+        interval: "month"
       },
       {
         slug: "pro_yearly",
         name: "Pro Yearly",
         price_cents: 100_000,
-        interval: "year",
-      },
+        interval: "year"
+      }
     ].freeze
 
     LEGACY_SLUGS = {
       "pro" => "pro_monthly",
-      "pro-yearly" => "pro_yearly",
+      "pro-yearly" => "pro_yearly"
     }.freeze
 
     scope :active, -> { where(active: true) }

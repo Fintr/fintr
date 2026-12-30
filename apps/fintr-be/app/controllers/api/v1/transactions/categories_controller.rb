@@ -30,7 +30,7 @@ module Api
               id: operation.value!.id,
               name: operation.value!.name,
               icon: operation.value!.icon,
-              color: operation.value!.color,
+              color: operation.value!.color
             },
             message: "Category updated successfully"
           )

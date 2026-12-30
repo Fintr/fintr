@@ -23,7 +23,7 @@ module Entities
           transactions:,
           loans:,
           loan_payments:,
-          identifiers:,
+          identifiers:
         }
       end
 

@@ -16,6 +16,9 @@ const webServerHealthUrl = new URL(
 export default defineConfig({
   testDir: "./e2e",
 
+  /* Fail the whole shard before the Actions runner drops offline (~60m wall clock). */
+  globalTimeout: process.env.CI ? 50 * 60 * 1000 : undefined,
+
   /* Run tests in files in parallel */
   fullyParallel: true,
 
@@ -25,7 +28,7 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
 
-  /* Opt out of parallel tests on CI */
+  /* Serial on CI: parallel workers share one webServer and cause widespread e2e flakes. */
   workers: process.env.CI ? 1 : undefined,
 
   /* Reporter to use */
@@ -117,6 +120,11 @@ export default defineConfig({
     env: {
       ...process.env,
       NEXT_PUBLIC_RACK_MINI_PROFILER: "false",
+      // Keep API on the dev server origin so Playwright `page.route` mocks intercept fetch.
+      NEXT_PUBLIC_BE_URL: baseURL,
+      // Dashboard e2e mocks the API; skip blocking full-screen offline import (sync still runs in background).
+      NEXT_PUBLIC_E2E_SKIP_OFFLINE_IMPORT: "true",
+      NEXT_PUBLIC_ERUDA: "false",
     },
   },
 })

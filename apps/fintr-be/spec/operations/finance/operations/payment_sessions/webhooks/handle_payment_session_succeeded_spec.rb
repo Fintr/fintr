@@ -188,7 +188,6 @@ RSpec.describe Finance::Operations::PaymentSessions::Webhooks::HandlePaymentSess
 
         operation.call(valid_params)
       end
-
     end
 
     context "with valid parameters and pending plan change without cycle" do

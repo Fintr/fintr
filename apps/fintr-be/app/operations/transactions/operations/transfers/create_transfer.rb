@@ -263,7 +263,7 @@ module Transactions
             balance_state: "calculated",
             date_start: (transfer.date + 1.day).to_datetime, # NOTE: somehow need .to_datetime to avoid errors
             date_end: Time.zone.today,
-            suppress_actor_toast: true,
+            suppress_actor_toast: true
           })
         end
 
@@ -276,7 +276,7 @@ module Transactions
             balance_state: "pending",
             date_start: Time.zone.tomorrow,
             date_end: Time.zone.today + 1.month,
-            suppress_actor_toast: true,
+            suppress_actor_toast: true
           })
         end
 

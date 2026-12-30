@@ -54,6 +54,7 @@ const UnifiedAuthPage = ({
     lastName: "",
   });
   const [registerError, setRegisterError] = useState<string | null>(null);
+  const [loginError, setLoginError] = useState<string | null>(null);
   const [authMode, setAuthMode] = useState<"login" | "signup">(
     isLogin ? "login" : "signup",
   );
@@ -186,6 +187,9 @@ const UnifiedAuthPage = ({
   const handleLoginChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setLoginData((prev) => ({ ...prev, [name]: value }));
+    if (loginError) {
+      setLoginError(null);
+    }
   };
 
   const handleRegisterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -198,6 +202,7 @@ const UnifiedAuthPage = ({
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setLoginError(null);
     setIsLoading(true);
 
     try {
@@ -206,8 +211,13 @@ const UnifiedAuthPage = ({
         password: loginData.password,
       });
       toast.success("Welcome back to Fintr!");
-    } catch (error: any) {
-      toast.error(error.message || "Please check your credentials and try again.");
+    } catch (error: unknown) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Please check your credentials and try again.";
+      setLoginError(message);
+      toast.error(message);
     } finally {
       setIsLoading(false);
     }
@@ -410,6 +420,15 @@ const UnifiedAuthPage = ({
       {!isSignupView ? (
         <div>
           <form onSubmit={handleLoginSubmit} className="space-y-4">
+            {loginError ? (
+              <div
+                role="alert"
+                data-testid="login-form-error"
+                className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+              >
+                {loginError}
+              </div>
+            ) : null}
             <div className="space-y-2">
               <Label htmlFor="login-email" className="text-sm font-medium text-gray-700">
                 Email address*

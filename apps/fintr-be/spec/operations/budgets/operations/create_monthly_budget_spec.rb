@@ -101,7 +101,7 @@ RSpec.describe Budgets::Operations::CreateMonthlyBudget do
         expect(result.first.amount_cents).to eq(10_000)
       end
 
-      context "and the previous month has additional budgets" do
+      context "when the previous month has additional budgets" do
         before do
           create(
             :budget,

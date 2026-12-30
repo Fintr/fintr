@@ -117,7 +117,7 @@ module Transactions
               user_id: params[:user_id] || loan.user_id,
               space_id: loan.space_id,
               loan_payment_id: loan_payment.id,
-              skip_broadcast: true,
+              skip_broadcast: true
             }
 
             operation = ::Transactions::Operations::Loans::DeleteLoanPayment.new.call(delete_params)

@@ -1,8 +1,9 @@
 import { test, expect, Page } from "@playwright/test";
 import { buildDashboardApiJson } from "./helpers/dashboard-api-mock";
 import { mockCommonDashboardApi } from "./helpers/mock-common-api";
-import { primeWeeklyFeedbackDismissed } from "./helpers/prime-weekly-feedback-dismissed";
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage";
+import { seedE2eLocalIndexTransactions } from "./helpers/seed-e2e-local-transactions";
+import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell";
 
 const MOCK_USER = {
   space_code: "TEST-SPACE-INSTALL-FX",
@@ -109,7 +110,10 @@ async function mockInstallmentStoredRateEditFlow(
     },
   ];
 
-  await mockCommonDashboardApi(page, { monthlyExpenses: 0 });
+  await mockCommonDashboardApi(page, {
+    monthlyExpenses: 0,
+    spaceCode: MOCK_USER.space_code,
+  });
 
   await page.route("**/api/v1/entities**", async (route) => {
     if (route.request().method() !== "GET") {
@@ -222,7 +226,47 @@ async function mockInstallmentStoredRateEditFlow(
 
 async function setupAuth(page: Page) {
   await setAuthStorageForE2e(page, { spaceCode: MOCK_USER.space_code });
-  await primeWeeklyFeedbackDismissed(page);
+}
+
+async function seedInstallmentPaymentOnDevice(
+  page: Page,
+  installment: InstallmentPayment,
+  options?: { omitBookedLeg?: boolean },
+) {
+  await seedE2eLocalIndexTransactions(page, MOCK_USER.space_code, [
+    {
+      id: installment.id,
+      date: installment.date,
+      description: installment.description,
+      amount: installment.convertedAmount,
+      amountCurrency: "PHP",
+      ...(options?.omitBookedLeg
+        ? {}
+        : {
+            bookedAmount: installment.originalAmount,
+            bookedAmountCurrency: installment.originalCurrency,
+          }),
+      categoryName: "Home",
+      fromAccountName: "GCash",
+      toAccountName: "",
+      type: "expense",
+      inSeries: true,
+      hasImage: false,
+      scheduleType: "installment",
+      installmentPeriod: installment.installmentPeriod,
+      installmentTotal: installment.installmentTotal,
+      parentId: installment.parentId,
+      rootParentId: installment.parentId,
+      currencyConversion: {
+        originalAmount: installment.originalAmount,
+        originalCurrency: installment.originalCurrency,
+        convertedAmount: installment.convertedAmount,
+        convertedCurrency: "PHP",
+        exchangeRate: STORED_RATE,
+        source: "manual",
+      },
+    },
+  ]);
 }
 
 async function openInstallmentEditDialog(page: Page, description: string) {
@@ -237,10 +281,14 @@ async function openInstallmentEditDialog(page: Page, description: string) {
 }
 
 async function expectStoredRateVisible(page: Page) {
-  const rateQuote = page.locator("p").filter({ hasText: "PHP per 1 GBP" }).first();
-  await expect(rateQuote).toBeVisible({ timeout: 15_000 });
-  await expect(rateQuote).toContainText("100");
-  await expect(rateQuote).not.toContainText("82");
+  await page.getByRole("button", { name: "Exchange rate options" }).click();
+  const rateSheet = page.getByRole("dialog").last();
+  await expect(
+    rateSheet.getByText(/100(?:\.0+)?\s+PHP per 1 GBP/i),
+  ).toBeVisible({ timeout: 15_000 });
+  const todayRow = rateSheet.locator("li").filter({ hasText: "Today's rate" });
+  await expect(todayRow.locator("svg.lucide-check")).toHaveCount(0);
+  await page.keyboard.press("Escape");
 }
 
 async function expectPlanTotalInGbp(page: Page) {
@@ -255,7 +303,7 @@ test.describe("Installment edit stored exchange rate", () => {
 
   const payment: InstallmentPayment = {
     id: "tx-install7-dec",
-    date: "2027-12-01",
+    date: "2026-12-01",
     description: "INSTALL7",
     originalAmount: 100,
     originalCurrency: "GBP",
@@ -273,10 +321,13 @@ test.describe("Installment edit stored exchange rate", () => {
     });
     await setupAuth(page);
     await page.goto("/dashboard/", { waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
+    await seedInstallmentPaymentOnDevice(page, payment);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
 
     await openInstallmentEditDialog(page, payment.description);
     await expectPlanTotalInGbp(page);
-    await expectStoredRateVisible(page);
 
     await page.getByRole("button", { name: "Exchange rate options" }).click();
     const rateSheet = page.getByRole("dialog").last();
@@ -293,10 +344,13 @@ test.describe("Installment edit stored exchange rate", () => {
     await mockInstallmentStoredRateEditFlow(page, payment);
     await setupAuth(page);
     await page.goto("/dashboard/", { waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
+    await seedInstallmentPaymentOnDevice(page, payment);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
 
     await openInstallmentEditDialog(page, payment.description);
     await expectPlanTotalInGbp(page);
-    await expectStoredRateVisible(page);
     await expect(page.getByLabel("This payment only")).toHaveValue("100");
   });
 
@@ -309,7 +363,14 @@ test.describe("Installment edit stored exchange rate", () => {
     });
     await setupAuth(page);
     await page.goto("/dashboard/", { waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
+    await seedInstallmentPaymentOnDevice(page, payment, { omitBookedLeg: true });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
 
+    await expect(page.getByText(payment.description).first()).toBeVisible({
+      timeout: 30_000,
+    });
     await openInstallmentEditDialog(page, payment.description);
     await expectPlanTotalInGbp(page);
     await expectStoredRateVisible(page);

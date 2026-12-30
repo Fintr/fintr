@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe Finance::SpaceSubscription, type: :model do
   let(:space) { create(:space) }
-  let(:subscription_plan) { create(:subscription_plan}
+  let(:subscription_plan) { create(:subscription_plan) }
   let(:subscription) do
     create(
       :space_subscription,

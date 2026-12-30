@@ -23,7 +23,7 @@ module TransactionEditing
           "authId" => fresh_user.auth_id.to_s,
           "fullName" => fresh_user.full_name.presence || fresh_user.email.to_s,
           "photoUrl" => fresh_user.photo_url,
-          "startedAt" => Time.current.iso8601,
+          "startedAt" => Time.current.iso8601
         }
 
         @mutex.synchronize do

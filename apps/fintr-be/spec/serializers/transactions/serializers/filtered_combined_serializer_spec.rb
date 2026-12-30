@@ -236,7 +236,7 @@ RSpec.describe Transactions::Serializers::FilteredCombinedSerializer do
       :check_number,
       :check_bank,
       :check_date,
-      :reference_number,
+      :reference_number
     ]
     # Re-initialize record for this specific test to ensure all fields are present
     # This is because the :type field tests redefine 'record' with only transactable_type

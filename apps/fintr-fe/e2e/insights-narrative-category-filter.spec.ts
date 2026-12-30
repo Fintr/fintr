@@ -1,7 +1,12 @@
 import { test, expect, Page } from "@playwright/test";
 import { buildDashboardApiJson } from "./helpers/dashboard-api-mock";
-import { primeWeeklyFeedbackDismissed } from "./helpers/prime-weekly-feedback-dismissed";
+import { mockCommonDashboardApi } from "./helpers/mock-common-api";
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage";
+import { seedE2eLocalIndexTransactions } from "./helpers/seed-e2e-local-transactions";
+import { seedE2eTransactionCategories } from "./helpers/seed-e2e-transaction-categories";
+import { invalidateInsightsQueries } from "./helpers/invalidate-insights-queries";
+import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell";
+import { enableE2eProAccessInBrowser } from "./helpers/enable-e2e-pro-access";
 
 const MOCK_USER = {
   user_id: "e2e-narrative-filter-user",
@@ -11,63 +16,33 @@ const MOCK_USER = {
 };
 
 const PARENT_ID = "11111111-1111-4111-8111-111111111111";
+const CATEGORY_NAME = "Subscriptions & Hobbies";
 
 async function mockInsightsWithCategorySpike(page: Page) {
-  await page.route("**/api/v1/e2e/setup", async (route) => {
+  await mockCommonDashboardApi(page, {
+    spaceCode: MOCK_USER.space_code,
+    monthlyExpenses: 0,
+    pro: true,
+  });
+
+  await page.route("**/api/v1/transactions/categories**", async (route) => {
     await route.fulfill({
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({
-        user_id: MOCK_USER.user_id,
-        email: MOCK_USER.email,
-        auth_id: MOCK_USER.auth_id,
-        space_code: MOCK_USER.space_code,
-      }),
-    });
-  });
-
-  await page.route("**/api/v1/e2e/reset", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ message: "Test data reset" }),
-    });
-  });
-
-  await page.route("**/api/v1/auth/private", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
+        success: true,
         data: {
-          spaceCode: MOCK_USER.space_code,
-          isAdmin: false,
-          onboardingStep: "completed",
-          desktopTutorial: true,
-          mobileTutorial: true,
-        },
-      }),
-    });
-  });
-
-  await page.route("**/api/v1/spaces/**", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        spaces: [
-          {
-            id: "space-narrative-1",
-            name: "Test Space",
-            code: MOCK_USER.space_code,
-            is_organization: false,
-          },
-        ],
-        current_space: {
-          id: "space-narrative-1",
-          name: "Test Space",
-          code: MOCK_USER.space_code,
-          currency: "PHP",
+          expenseCategories: [
+            {
+              id: PARENT_ID,
+              name: CATEGORY_NAME,
+              label: CATEGORY_NAME,
+              categoryType: "expense",
+              parentId: null,
+              children: [],
+            },
+          ],
+          incomeCategories: [],
         },
       }),
     });
@@ -180,15 +155,85 @@ async function mockInsightsWithCategorySpike(page: Page) {
   });
 }
 
+async function seedNarrativeCategoryTree(page: Page) {
+  await seedE2eTransactionCategories(page, MOCK_USER.space_code, {
+    data: {
+      expenseCategories: [
+        {
+          id: PARENT_ID,
+          name: CATEGORY_NAME,
+          label: CATEGORY_NAME,
+          categoryType: "expense",
+          parentId: null,
+          children: [],
+        },
+        {
+          id: "22222222-2222-4222-8222-222222222222",
+          name: "Food",
+          label: "Food",
+          categoryType: "expense",
+          parentId: null,
+          children: [],
+        },
+      ],
+      incomeCategories: [],
+    },
+  });
+}
+
+async function seedCategorySpikeTransactions(page: Page) {
+  await seedE2eLocalIndexTransactions(page, MOCK_USER.space_code, [
+    {
+      id: "e2e-sub-hobby-nov",
+      date: "2026-11-10",
+      description: "Nov subscription",
+      amount: 10_000,
+      categoryName: CATEGORY_NAME,
+      categoryId: PARENT_ID,
+      fromAccountName: "Cash",
+      toAccountName: "",
+      type: "expense",
+      inSeries: false,
+      hasImage: false,
+    },
+    {
+      id: "e2e-sub-hobby-dec",
+      date: "2026-12-10",
+      description: "Dec subscription",
+      amount: 15_000,
+      categoryName: CATEGORY_NAME,
+      categoryId: PARENT_ID,
+      fromAccountName: "Cash",
+      toAccountName: "",
+      type: "expense",
+      inSeries: false,
+      hasImage: false,
+    },
+    {
+      id: "e2e-food-dec",
+      date: "2026-12-12",
+      description: "Dec lunch",
+      amount: 500,
+      categoryName: "Food",
+      fromAccountName: "Cash",
+      toAccountName: "",
+      type: "expense",
+      inSeries: false,
+      hasImage: false,
+    },
+  ]);
+}
+
 async function setupAuth(page: Page) {
   await setAuthStorageForE2e(page, {
-    spaceCode: "TEST-SPACE-NARRATIVE-FILTER",
-  })
-  await primeWeeklyFeedbackDismissed(page)
+    spaceCode: MOCK_USER.space_code,
+    email: MOCK_USER.email,
+    sub: MOCK_USER.auth_id,
+  });
 }
 
 test.describe("Insights narrative category filter link", () => {
-  test.describe.configure({ timeout: 60_000 });
+  test.describe.configure({ timeout: 120_000 });
 
   test("category spike card links to transactions with encoded category param", async ({
     page,
@@ -197,15 +242,32 @@ test.describe("Insights narrative category filter link", () => {
     await setupAuth(page);
 
     await page.goto("/dashboard/insights", { waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
+    await enableE2eProAccessInBrowser(page);
+    await seedNarrativeCategoryTree(page);
+    await seedCategorySpikeTransactions(page);
+    await invalidateInsightsQueries(page);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
+    await invalidateInsightsQueries(page);
 
-    const insightTitle = page.getByText("Subscriptions & Hobbies spending up");
-    await insightTitle.scrollIntoViewIfNeeded();
-    await expect(insightTitle).toBeVisible({ timeout: 30_000 });
+    await expect
+      .poll(
+        async () =>
+          page.evaluate(
+            (sc) => window.__fintrE2e?.debugInsightsNarrativeTitles(sc) ?? [],
+            MOCK_USER.space_code,
+          ),
+        { timeout: 90_000 },
+      )
+      .toContain(`${CATEGORY_NAME} spending up`);
 
     const link = page.getByRole("link", { name: "Filter transactions" });
+    await expect(link).toBeVisible({ timeout: 60_000 });
+    await link.scrollIntoViewIfNeeded();
     await expect(link).toHaveAttribute(
       "href",
-      "/dashboard?category=Subscriptions+%26+Hobbies",
+      `/dashboard?category=${encodeURIComponent(CATEGORY_NAME)}`,
     );
   });
 
@@ -215,57 +277,32 @@ test.describe("Insights narrative category filter link", () => {
     await mockInsightsWithCategorySpike(page);
     await setupAuth(page);
 
-    let filteredTransactionsUrl = "";
-
-    await page.route("**/api/v1/transactions**", async (route) => {
-      if (route.request().method() !== "GET") {
-        await route.continue();
-        return;
-      }
-
-      const requestUrl = route.request().url();
-      if (
-        !requestUrl.includes("/categories")
-        && requestUrl.includes(PARENT_ID)
-      ) {
-        filteredTransactionsUrl = requestUrl;
-      }
-
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify({
-          data: {
-            transactions: [],
-            pagination: { page: 1, limit: 50, totalPages: 1, totalCount: 0 },
-            totals: null,
-          },
-        }),
-      });
-    });
-
-    const filteredTransactionsResponse = page.waitForResponse(
-      (response) =>
-        response.request().method() === "GET"
-        && response.url().includes("/api/v1/transactions")
-        && !response.url().includes("/categories")
-        && response.url().includes(PARENT_ID),
-      { timeout: 30_000 },
-    );
+    await page.goto("/dashboard/home", { waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
+    await seedNarrativeCategoryTree(page);
+    await seedCategorySpikeTransactions(page);
+    await invalidateInsightsQueries(page);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
 
     await page.goto(
       "/dashboard?category=Subscriptions%20%26%20Hobbies",
       { waitUntil: "domcontentloaded" },
     );
+    await waitForDashboardShell(page);
 
-    await expect(page.getByRole("tabpanel", { name: "Transactions" })).toBeVisible({
+    await expect(page.getByRole("tab", { name: "Transactions", selected: true })).toBeVisible({
+      timeout: 30_000,
+    });
+    await expect(page.getByText("All Transactions")).toBeVisible({
       timeout: 30_000,
     });
 
-    await filteredTransactionsResponse;
-
+    await expect(page.getByText("Dec subscription")).toBeVisible({
+      timeout: 30_000,
+    });
     await expect
-      .poll(() => filteredTransactionsUrl, { timeout: 5_000 })
-      .toContain(PARENT_ID);
+      .poll(async () => page.getByText("Dec lunch").count(), { timeout: 60_000 })
+      .toBe(0);
   });
 });

@@ -78,13 +78,13 @@ module Transactions
 
           principal = loan.principal_amount
           signed = case loan.loan_type
-                   when "borrowed"
+          when "borrowed"
                      principal.amount
-                   when "lent"
+          when "lent"
                      -principal.amount
-                   else
+          else
                      0
-                   end
+          end
 
           convert_signed_amount(
             signed_amount: signed,
@@ -103,13 +103,13 @@ module Transactions
           loan = payment.loan
           total = payment.total_payment
           signed = case loan.loan_type
-                   when "borrowed"
+          when "borrowed"
                      -total.amount
-                   when "lent"
+          when "lent"
                      total.amount
-                   else
+          else
                      0
-                   end
+          end
 
           convert_signed_amount(
             signed_amount: signed,

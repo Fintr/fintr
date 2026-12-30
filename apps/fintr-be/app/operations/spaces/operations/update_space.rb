@@ -99,7 +99,7 @@ module Spaces
             {
               currency: space.currency.to_s.upcase,
               default_transaction_currency:
-                space.default_transaction_currency&.to_s&.upcase,
+                space.default_transaction_currency&.to_s&.upcase
             }
           end
 

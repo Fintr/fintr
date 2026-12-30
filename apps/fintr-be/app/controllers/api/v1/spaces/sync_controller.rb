@@ -24,7 +24,7 @@ module Api
         def changes
           pull_params = {
             space_id: current_space.id.to_s,
-            since: params[:since].to_i,
+            since: params[:since].to_i
           }
           pull_params[:limit] = params[:limit].to_i if params[:limit].present?
 
@@ -38,7 +38,7 @@ module Api
                 status: :gone,
                 details: {
                   bootstrap_required: true,
-                  oldest_available_seq: failure[:oldest_available_seq],
+                  oldest_available_seq: failure[:oldest_available_seq]
                 },
               )
             end
@@ -57,7 +57,7 @@ module Api
               latest_seq: value[:latest_seq],
               oldest_available_seq: value[:oldest_available_seq],
               has_more: value[:has_more],
-              changes: value[:changes].map { |entry| serialize_change_log_entry(entry) },
+              changes: value[:changes].map { |entry| serialize_change_log_entry(entry) }
             },
           )
         end
@@ -70,7 +70,7 @@ module Api
             op: entry.op,
             occurred_at: entry.created_at.iso8601(3),
             payload: entry.payload,
-            origin_client_mutation_id: entry.origin_client_mutation_id,
+            origin_client_mutation_id: entry.origin_client_mutation_id
           }.compact
         end
       end

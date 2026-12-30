@@ -16,7 +16,7 @@ RSpec.describe Entities::Operations::GenerateEntityPhoto do
       {
         bytes: image_bytes,
         content_type: "image/jpeg",
-        filename: "merchant-photo.jpg",
+        filename: "merchant-photo.jpg"
       },
     )
   end
@@ -94,7 +94,7 @@ RSpec.describe Entities::Operations::GenerateEntityPhoto do
         {
           bytes: image_bytes,
           content_type: "image/jpeg",
-          filename: "merchant-photo.jpg",
+          filename: "merchant-photo.jpg"
         },
       )
     end

@@ -212,7 +212,7 @@ module Transactions
           else
             {
               amount: transaction.try(:amount)&.amount,
-              currency: transaction.try(:amount_currency),
+              currency: transaction.try(:amount_currency)
             }
           end
 
@@ -261,7 +261,7 @@ module Transactions
           has_loan_payment: false,
           calculated: transaction_calculated_for_index?(transaction:),
           created_at: transaction.try(:created_at),
-          activitable_id: transaction.id.to_s,
+          activitable_id: transaction.id.to_s
         }
 
         case transaction
@@ -302,7 +302,7 @@ module Transactions
           user_id: fresh_user.id.to_s,
           auth_id: fresh_user.auth_id.to_s,
           full_name: fresh_user.full_name.presence || fresh_user.email.to_s,
-          photo_url: fresh_user.photo_url,
+          photo_url: fresh_user.photo_url
         }
       end
 

@@ -1,7 +1,8 @@
 import { test, expect, Page } from "@playwright/test";
-import { buildDashboardApiJson } from "./helpers/dashboard-api-mock";
-import { primeWeeklyFeedbackDismissed } from "./helpers/prime-weekly-feedback-dismissed";
+import { mockCommonDashboardApi } from "./helpers/mock-common-api";
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage";
+import { seedE2eLocalIndexTransactions } from "./helpers/seed-e2e-local-transactions";
+import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell";
 
 const MOCK_USER = {
   user_id: "e2e-expense-chart-user",
@@ -43,72 +44,28 @@ const mockExpenseBreakdown = [
   },
 ];
 
+async function seedExpenseBreakdownTransactions(page: Page) {
+  const rows = mockExpenseBreakdown.map((slice, index) => ({
+    id: `e2e-expense-slice-${index}`,
+    date: "2026-12-15",
+    description: slice.categoryName,
+    amount: Number.parseFloat(slice.amount),
+    categoryName: slice.categoryName,
+    fromAccountName: "Cash",
+    toAccountName: "",
+    type: "expense" as const,
+    inSeries: false,
+    hasImage: false,
+  }));
+
+  await seedE2eLocalIndexTransactions(page, MOCK_USER.space_code, rows);
+}
+
 async function mockInsightsWithExpenseBreakdown(page: Page) {
-  await page.route("**/api/v1/e2e/setup", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        user_id: MOCK_USER.user_id,
-        email: MOCK_USER.email,
-        auth_id: MOCK_USER.auth_id,
-        space_code: MOCK_USER.space_code,
-      }),
-    });
-  });
-
-  await page.route("**/api/v1/e2e/reset", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ message: "Test data reset" }),
-    });
-  });
-
-  await page.route("**/api/v1/auth/private", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        data: {
-          spaceCode: MOCK_USER.space_code,
-          isAdmin: false,
-          onboardingStep: "completed",
-          desktopTutorial: true,
-          mobileTutorial: true,
-        },
-      }),
-    });
-  });
-
-  await page.route("**/api/v1/spaces/**", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        spaces: [
-          {
-            id: "space-expense-chart-1",
-            name: "Test Space",
-            code: MOCK_USER.space_code,
-            is_organization: false,
-          },
-        ],
-        current_space: {
-          id: "space-expense-chart-1",
-          name: "Test Space",
-          code: MOCK_USER.space_code,
-        },
-      }),
-    });
-  });
-
-  await page.route("**/api/v1/dashboard*", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify(buildDashboardApiJson({ monthlyExpenses: 140_567.74 })),
-    });
+  await mockCommonDashboardApi(page, {
+    spaceCode: MOCK_USER.space_code,
+    monthlyExpenses: 140_567.74,
+    pro: true,
   });
 
   await page.route("**/api/v1/insights**", async (route) => {
@@ -177,30 +134,12 @@ async function mockInsightsWithExpenseBreakdown(page: Page) {
       body: JSON.stringify({ success: true, message: "Success", data }),
     });
   });
-
-  await page.route("**/api/v1/transactions**", async (route) => {
-    if (route.request().method() !== "GET") {
-      await route.continue();
-      return;
-    }
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        data: {
-          transactions: [],
-          pagination: { page: 1, limit: 50, totalPages: 1, totalCount: 0 },
-        },
-      }),
-    });
-  });
 }
 
 async function setupAuth(page: Page) {
   await setAuthStorageForE2e(page, {
     spaceCode: "TEST-SPACE-EXPENSE-CHART",
   })
-  await primeWeeklyFeedbackDismissed(page)
 }
 
 test.describe("Expense breakdown donut center label", () => {
@@ -211,10 +150,14 @@ test.describe("Expense breakdown donut center label", () => {
     await setupAuth(page);
 
     await page.goto("/dashboard/insights", { waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
+    await seedExpenseBreakdownTransactions(page);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForDashboardShell(page);
 
     const breakdownCard = page.getByTestId("expense-breakdown");
     await breakdownCard.scrollIntoViewIfNeeded();
-    await expect(breakdownCard.getByText("Expense Breakdown")).toBeVisible({
+    await expect(breakdownCard.getByText("Expense Breakdown", { exact: true })).toBeVisible({
       timeout: 30_000,
     });
 

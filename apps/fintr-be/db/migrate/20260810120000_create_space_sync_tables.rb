@@ -24,11 +24,11 @@ class CreateSpaceSyncTables < ActiveRecord::Migration[8.1]
     end
 
     add_index :space_change_log,
-              [ :space_id, :seq ],
+              [:space_id, :seq],
               unique: true,
               name: "index_space_change_log_on_space_id_and_seq"
     add_index :space_change_log,
-              [ :space_id, :created_at ],
+              [:space_id, :created_at],
               name: "index_space_change_log_on_space_id_and_created_at"
     add_index :space_change_log, :entity_id
     add_foreign_key :space_change_log, :spaces

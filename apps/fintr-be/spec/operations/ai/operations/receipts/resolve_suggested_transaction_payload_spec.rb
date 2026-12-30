@@ -142,6 +142,15 @@ RSpec.describe Ai::Operations::Receipts::ResolveSuggestedTransactionPayload, typ
       let!(:merchant_entity) do
         create(:entity, space:, entity_type: "transaction", full_name: "Dairy Queen")
       end
+      let(:valid_params) do
+        {
+          space_id: space.id,
+          suggested_transaction_payload: base_payload.merge(
+            description: "CORPORATION A",
+            receipt_merchant_detected: "CORPORATION A",
+          )
+        }
+      end
 
       before do
         create(
@@ -152,15 +161,6 @@ RSpec.describe Ai::Operations::Receipts::ResolveSuggestedTransactionPayload, typ
         )
       end
 
-      let(:valid_params) do
-        {
-          space_id: space.id,
-          suggested_transaction_payload: base_payload.merge(
-            description: "CORPORATION A",
-            receipt_merchant_detected: "CORPORATION A",
-          ),
-        }
-      end
 
       it "resolves entity_name from the saved alias" do
         result = operation.call(valid_params)

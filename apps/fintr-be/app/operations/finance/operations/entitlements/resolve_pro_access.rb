@@ -93,7 +93,7 @@ module Finance
 
           {
             pending: true,
-            expires_at: grant.expires_at.iso8601,
+            expires_at: grant.expires_at.iso8601
           }
         end
 

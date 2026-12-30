@@ -293,7 +293,7 @@ module Budgets
           has_explicit_parent_budget: false,
           total_spent: spent,
           parent_only_spent: 0,
-          subcategories: [],
+          subcategories: []
         }
       end
 

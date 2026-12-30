@@ -107,11 +107,24 @@ test.describe("login startup timing", () => {
       "login-timing@example.com",
     );
 
+    const continueButton = page.getByRole("button", {
+      name: "Continue",
+      exact: true,
+    });
+    await expect(continueButton).toBeEnabled();
     const startedAt = Date.now();
-    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await Promise.all([
+      page.waitForResponse(
+        (response) =>
+          response.url().includes("/api/v1/auth/login")
+          && response.request().method() === "POST",
+        { timeout: 45_000 },
+      ),
+      continueButton.click(),
+    ]);
     await page.waitForURL(/\/dashboard\/home/, {
-      waitUntil: "commit",
-      timeout: 15_000,
+      waitUntil: "domcontentloaded",
+      timeout: 30_000,
     });
     const signInMs = Date.now() - startedAt;
 

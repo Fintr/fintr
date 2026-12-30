@@ -25,7 +25,7 @@ module Api
               unlock_event: achievement.unlock_event,
               earned: row[:earned],
               earned_at: row[:earned_at],
-              space_id: row[:space_id],
+              space_id: row[:space_id]
             }
           end
 

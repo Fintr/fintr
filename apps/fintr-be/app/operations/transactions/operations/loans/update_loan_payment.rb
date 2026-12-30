@@ -166,7 +166,7 @@ module Transactions
               amount: payment_amount,
               original_currency: params[:original_currency],
               exchange_rate: params[:exchange_rate],
-              exchange_rate_source: params[:exchange_rate_source],
+              exchange_rate_source: params[:exchange_rate_source]
             },
             account:,
           )

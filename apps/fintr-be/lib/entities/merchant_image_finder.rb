@@ -13,7 +13,7 @@ module Entities
     SEARCH_QUERIES = [
       ->(name) { "#{name} logo" },
       ->(name) { "#{name} company" },
-      ->(name) { name.to_s },
+      ->(name) { name.to_s }
     ].freeze
 
     class << self
@@ -108,7 +108,7 @@ module Entities
         {
           thumbnail_url: thumbnail,
           title: page["title"].to_s,
-          source_url: page["fullurl"].presence || wikipedia_page_url(page["title"]),
+          source_url: page["fullurl"].presence || wikipedia_page_url(page["title"])
         }
       end
     rescue JSON::ParserError, StandardError => e
@@ -134,7 +134,7 @@ module Entities
       {
         bytes: response.body,
         content_type:,
-        filename: "merchant-photo.#{extension}",
+        filename: "merchant-photo.#{extension}"
       }
     rescue StandardError => e
       Rails.logger.warn("[MerchantImageFinder] Image download failed: #{e.message}")

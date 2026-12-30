@@ -19,13 +19,13 @@ module Api
             user_id: user.id,
             email: user.email,
             auth_id: user.auth_id,
-            space_code: space.code,
+            space_code: space.code
           }
         end
 
         def reset
           render json: {
-            message: "Personal workspace reset is disabled so Playwright does not wipe real data.",
+            message: "Personal workspace reset is disabled so Playwright does not wipe real data."
           }
         end
 

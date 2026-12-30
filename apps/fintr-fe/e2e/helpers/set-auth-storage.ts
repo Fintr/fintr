@@ -2,6 +2,7 @@ import type { Page } from "@playwright/test"
 
 import { buildTestJwt } from "./build-test-jwt"
 import { auth0LocalStorageKeySuffix } from "./auth0-storage-suffix"
+import { installE2eOverlayBlocker } from "./install-e2e-overlay-blocker"
 
 export async function setAuthStorageForE2e(
   page: Page,
@@ -12,6 +13,8 @@ export async function setAuthStorageForE2e(
     sub?: string
   },
 ): Promise<void> {
+  await installE2eOverlayBlocker(page)
+
   const domainSuffix = auth0LocalStorageKeySuffix()
   const email = options?.email ?? "test@example.com"
   const spaceCode = options?.spaceCode ?? "test-space"

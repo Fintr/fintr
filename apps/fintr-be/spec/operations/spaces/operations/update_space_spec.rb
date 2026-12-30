@@ -50,14 +50,18 @@ RSpec.describe Spaces::Operations::UpdateSpace, type: :operation do
           .with(space_id: space.id.to_s)
       end
 
-      it "broadcasts a space_currency_changed event to space members" do
+      it "broadcasts a sync_change space.settings.updated event to space members" do
         expect do
           expect(result).to be_success
         end.to have_broadcasted_to("spaces:#{space.id}").with(
           hash_including(
-            type: "space_currency_changed",
+            type: "sync_change",
+            op: "space.settings.updated",
             spaceId: space.id.to_s,
-            currency: "SSP",
+            payload: hash_including(
+              currency: "SSP",
+              spaceId: space.id.to_s,
+            ),
             actor: hash_including(
               userId: user.id.to_s,
               authId: user.auth_id.to_s,

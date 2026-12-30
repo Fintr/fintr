@@ -210,18 +210,22 @@ RSpec.describe Api::V1::Ai::RagController, type: :request do
         allow(Ai::AiChatJob).to receive(:perform_later)
       end
 
-      it "allows the chat request" do
+      it "returns forbidden" do
         post "/api/v1/ai/rag/query",
              params: valid_params,
              headers: auth_setup[:headers]
 
-        expect(response).to have_http_status(:ok)
+        expect(response).to have_http_status(:forbidden)
+        response_data = JSON.parse(response.body)
+        expect(response_data["error"]["message"]).to eq(
+          "Fintr Pro is required for AI chat.",
+        )
       end
     end
 
     context "when the monthly AI chat limit is reached" do
       before do
-        allow_pro_access(false)
+        allow_pro_access(true)
         create_list(
           :ai_usage,
           30,

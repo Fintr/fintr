@@ -13,7 +13,7 @@ namespace :playwright do
       user.auth_id,
       {
         password:,
-        connection:,
+        connection:
       }
     )
 

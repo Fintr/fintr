@@ -12,7 +12,7 @@ module Api
             grants = ::Finance::ProGrant.recent.includes(:user)
             render_success(
               data: {
-                grants: ::Admin::Serializers::ProGrantSerializer.render_as_hash(grants),
+                grants: ::Admin::Serializers::ProGrantSerializer.render_as_hash(grants)
               },
             )
           end
@@ -28,7 +28,7 @@ module Api
             grant = operation.value!
             render_success(
               data: {
-                grant: ::Admin::Serializers::ProGrantSerializer.render_as_hash(grant),
+                grant: ::Admin::Serializers::ProGrantSerializer.render_as_hash(grant)
               },
               status: :created,
               message: "Fintr Pro granted for 1 year",

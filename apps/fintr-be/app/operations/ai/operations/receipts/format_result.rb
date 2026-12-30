@@ -126,7 +126,7 @@ module Ai
             account_name: extract_account_value(extracted_data),
             description: build_description(extracted_data),
             schedule_type: "one_time",
-            receipt_merchant_detected: extract_merchant_value(extracted_data),
+            receipt_merchant_detected: extract_merchant_value(extracted_data)
           }
           entity_name = extract_entity_value(extracted_data)
           payload[:entity_name] = entity_name if entity_name.present?

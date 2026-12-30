@@ -74,7 +74,7 @@ module Finance
               app_user_id: user.id,
               pro_active: access[:active],
               pro_expires_at: access[:expires_at],
-              synced_at: Time.current,
+              synced_at: Time.current
             }.merge(subscription_attributes(subscription)),
           )
           record.save!
@@ -101,7 +101,7 @@ module Finance
             gives_access: subscription["gives_access"] == true,
             starts_at: expires_at_from(subscription["starts_at"]),
             current_period_ends_at: expires_at_from(subscription["current_period_ends_at"]),
-            management_url: subscription["management_url"],
+            management_url: subscription["management_url"]
           }
         end
 
@@ -115,7 +115,7 @@ module Finance
             gives_access: false,
             starts_at: nil,
             current_period_ends_at: nil,
-            management_url: nil,
+            management_url: nil
           }
         end
 
@@ -166,7 +166,7 @@ module Finance
 
           {
             active: true,
-            expires_at: expires_at_from(current["expires_at"]),
+            expires_at: expires_at_from(current["expires_at"])
           }
         end
 

@@ -16,7 +16,7 @@ RSpec.describe Utils::InstallmentPlan do
         [
           Date.new(2026, 1, 1),
           Date.new(2026, 2, 1),
-          Date.new(2026, 3, 1),
+          Date.new(2026, 3, 1)
         ],
       )
     end
@@ -33,7 +33,7 @@ RSpec.describe Utils::InstallmentPlan do
       expect(dates).to eq(
         [
           Date.new(2026, 2, 1),
-          Date.new(2026, 3, 1),
+          Date.new(2026, 3, 1)
         ],
       )
     end
@@ -110,7 +110,7 @@ RSpec.describe Utils::InstallmentPlan do
           Date.new(2026, 5, 1),
           Date.new(2026, 6, 1),
           Date.new(2026, 7, 1),
-          Date.new(2026, 8, 1),
+          Date.new(2026, 8, 1)
         ],
         prior_per_payment_cents: 10_000,
       )
@@ -161,7 +161,7 @@ RSpec.describe Utils::InstallmentPlan do
           Date.new(2026, 5, 1),
           Date.new(2026, 6, 1),
           Date.new(2026, 7, 1),
-          Date.new(2026, 8, 1),
+          Date.new(2026, 8, 1)
         ],
         prior_per_payment_cents: 10_000,
       )
@@ -182,7 +182,7 @@ RSpec.describe Utils::InstallmentPlan do
         paid_so_far_cents: 0,
         calculated_dates: [
           Date.new(2026, 1, 1),
-          Date.new(2026, 2, 1),
+          Date.new(2026, 2, 1)
         ],
         prior_per_payment_cents: 10_000,
       )
@@ -201,7 +201,7 @@ RSpec.describe Utils::InstallmentPlan do
         default_per_payment_cents: 1_000_000,
         occurrence_cents_by_date: {
           Date.new(2026, 7, 1) => 5_000_000,
-          Date.new(2027, 11, 1) => 2_000_000,
+          Date.new(2027, 11, 1) => 2_000_000
         },
       )
 

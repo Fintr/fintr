@@ -1,8 +1,8 @@
 import { test, expect, Page } from "@playwright/test"
 import { buildDashboardApiJson } from "./helpers/dashboard-api-mock"
 import { mockCommonDashboardApi } from "./helpers/mock-common-api"
-import { primeWeeklyFeedbackDismissed } from "./helpers/prime-weekly-feedback-dismissed"
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage"
+import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell"
 
 const MOCK_USER = {
   space_code: "TEST-SPACE-LOAN-TOAST",
@@ -87,7 +87,6 @@ async function mockLoanCreateFlow(page: Page) {
 
 async function setupAuth(page: Page) {
   await setAuthStorageForE2e(page, { spaceCode: MOCK_USER.space_code })
-  await primeWeeklyFeedbackDismissed(page)
 }
 
 async function openAddTransaction(page: Page) {
@@ -101,11 +100,18 @@ async function openAddTransaction(page: Page) {
 
 async function selectGridPickerValue(page: Page, triggerId: string, label: string) {
   await page.locator(`#${triggerId}`).click()
-  await page.getByRole("button", { name: label, exact: true }).click()
+  await expect(page.getByPlaceholder("Search accounts…")).toBeVisible({
+    timeout: 15_000,
+  })
+  await page
+    .getByRole("button", { name: new RegExp(`^${label}\\b`) })
+    .first()
+    .click()
 }
 
 async function selectEntity(page: Page, entityName: string) {
-  await page.getByRole("button", { name: "+ Add New Lender" }).click()
+  await page.getByRole("button", { name: "Select lender" }).click()
+  await page.getByRole("button", { name: "Add lender" }).first().click()
   await page.locator("#new-entity-name").fill(entityName)
   await page.getByRole("button", { name: "Save", exact: true }).click()
 }
@@ -118,6 +124,7 @@ test.describe("Loan creation toast", () => {
     await mockLoanCreateFlow(page)
     await setupAuth(page)
     await page.goto("/dashboard/", { waitUntil: "domcontentloaded" })
+    await waitForDashboardShell(page)
 
     await openAddTransaction(page)
     await page.locator('[data-tutorial-target="loan-tab"]').click()

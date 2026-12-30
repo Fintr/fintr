@@ -244,7 +244,7 @@ RSpec.describe 'Api::V1::Entities', type: :request do
                params: {
                  full_name: 'Alex Rivera',
                  entity_type: 'loan',
-                 space_code: space.code,
+                 space_code: space.code
                },
                headers: headers
         }.to change(Entities::Entity, :count).by(1)
@@ -264,7 +264,7 @@ RSpec.describe 'Api::V1::Entities', type: :request do
                full_name: 'Alex Rivera',
                entity_type: 'loan',
                space_code: space.code,
-               photo:,
+               photo:
              },
              headers: headers
 

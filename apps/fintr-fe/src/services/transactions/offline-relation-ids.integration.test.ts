@@ -18,9 +18,14 @@ vi.mock("@/services/transactions/mutation", () => ({
 vi.mock("@/services/transactions/accounts/mutation", () => ({
   createAccount: vi.fn(),
 }));
-vi.mock("@/services/entities/mutation", () => ({
-  createEntity: vi.fn(),
-}));
+vi.mock("@/services/entities/mutation", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@/services/entities/mutation")>();
+  return {
+    ...actual,
+    createEntity: vi.fn(),
+  };
+});
 vi.mock("@/services/transactions/categories/mutation", () => ({
   createTransactionCategory: vi.fn(),
 }));

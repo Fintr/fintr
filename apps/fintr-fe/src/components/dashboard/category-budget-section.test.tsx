@@ -1,7 +1,15 @@
-import { describe, expect, it, vi, beforeEach } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import * as dateUtils from "@/utils/dateUtils";
 import { CategoryBudgetSection } from "./category-budget-section";
+
+const mockAugust2026CurrentMonth = (): void => {
+  vi.spyOn(dateUtils, "getCurrentMonthDates").mockReturnValue({
+    firstDay: "2026-08-01",
+    lastDay: "2026-08-31",
+  });
+};
 
 vi.mock("@/hooks/async/useTransactionCategories", () => ({
   useTransactionCategories: () => ({
@@ -47,11 +55,9 @@ vi.mock("@/components/dashboard/tabs/budgets/edit-budget-form", () => ({
 }));
 
 describe("CategoryBudgetSection", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
   it("shows a compact spent versus budget row instead of the allocation form", () => {
+    mockAugust2026CurrentMonth();
+    vi.clearAllMocks();
     render(
       <CategoryBudgetSection
         categoryId="p1"
@@ -71,6 +77,9 @@ describe("CategoryBudgetSection", () => {
   });
 
   it("opens allocation in a dialog from the compact row", async () => {
+    mockAugust2026CurrentMonth();
+    vi.clearAllMocks();
+
     const user = userEvent.setup();
 
     render(

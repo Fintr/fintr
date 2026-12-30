@@ -38,7 +38,7 @@ module Achievements
             achievement:,
             earned: user_achievement.present?,
             earned_at: user_achievement&.earned_at,
-            space_id: user_achievement&.space_id,
+            space_id: user_achievement&.space_id
           }
         end
 

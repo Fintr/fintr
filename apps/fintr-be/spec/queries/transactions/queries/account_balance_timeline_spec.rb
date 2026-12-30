@@ -54,7 +54,7 @@ RSpec.describe Transactions::Queries::AccountBalanceTimeline, type: :query do
         params: {
           space_id: space.id,
           start_date: Date.new(2026, 1, 1),
-          end_date: Date.new(2026, 1, 31),
+          end_date: Date.new(2026, 1, 31)
         },
       )
 
@@ -67,7 +67,7 @@ RSpec.describe Transactions::Queries::AccountBalanceTimeline, type: :query do
           account_id: SecureRandom.uuid,
           space_id: space.id,
           start_date: Date.new(2026, 1, 1),
-          end_date: Date.new(2026, 1, 31),
+          end_date: Date.new(2026, 1, 31)
         },
       )
 
@@ -86,7 +86,7 @@ RSpec.describe Transactions::Queries::AccountBalanceTimeline, type: :query do
             account_id: account.id,
             space_id: space.id,
             start_date: Date.new(2005, 8, 3),
-            end_date: Date.new(2026, 8, 17),
+            end_date: Date.new(2026, 8, 17)
           },
         )
 
@@ -104,7 +104,7 @@ RSpec.describe Transactions::Queries::AccountBalanceTimeline, type: :query do
             account_id: account.id,
             space_id: space.id,
             start_date: Date.new(2025, 1, 1),
-            end_date: Date.new(2025, 1, 31),
+            end_date: Date.new(2025, 1, 31)
           },
         )
 

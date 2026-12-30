@@ -52,7 +52,7 @@ module Sync
         params = {
           space_id: @space_id.to_s,
           op: @op,
-          payload: @payload,
+          payload: @payload
         }
         params[:entity_id] = @entity_id.to_s if @entity_id.present?
         params[:actor_user_id] = @actor.id.to_s if @actor.present?
@@ -69,7 +69,7 @@ module Sync
           op: @op,
           space_id: @space_id.to_s,
           occurred_at: entry.created_at.iso8601(3),
-          payload: @payload,
+          payload: @payload
         }
 
         actor_payload = serialize_actor(user: @actor)
@@ -95,7 +95,7 @@ module Sync
           user_id: fresh_user.id.to_s,
           auth_id: fresh_user.auth_id.to_s,
           full_name: fresh_user.full_name.presence || fresh_user.email.to_s,
-          photo_url: fresh_user.photo_url,
+          photo_url: fresh_user.photo_url
         }
       end
 

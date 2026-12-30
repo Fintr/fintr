@@ -47,28 +47,141 @@
       "note": "Role is needed to be used as a param"
     },
     {
-      "warning_type": "File Access",
-      "warning_code": 16,
-      "fingerprint": "c960685a485af0aef1ea47b0f6573e8eb5e5d48905cf5c0a170422ab12cf820a",
-      "check_name": "FileAccess",
-      "message": "Parameter value used in file name",
-      "file": "app/controllers/api/v1/attachments_controller.rb",
-      "line": 35,
-      "link": "https://brakemanscanner.org/docs/warning_types/file_access/",
-      "code": "Net::HTTP.new(URI(params[:url].to_s.strip).host, URI(params[:url].to_s.strip).port)",
+      "warning_type": "Remote Code Execution",
+      "warning_code": 130,
+      "fingerprint": "b2ef9ca037e09c20a8a7b7aec14bd62b16fb830e3723adf3b6936529ed347bde",
+      "check_name": "Ruby2Shell",
+      "message": "Ruby 3.4.2 has a critical remote code execution vulnerability (CVE-2026-132825). Upgrade to Ruby 3.4.13 or later",
+      "file": ".ruby-version",
+      "line": 1,
+      "link": "https://www.ruby-lang.org/en/news/2026/11/18/multiple-vulnerabilities-in-regexp-and-string/",
+      "code": null,
+      "render_path": null,
+      "location": null,
+      "user_input": null,
+      "confidence": "High",
+      "cwe_id": [
+        122,
+        125,
+        787
+      ],
+      "note": "Ruby 3.4.2 is intentionally pinned for ubuntu-24.04 CI (#199); schedule upgrade to 3.4.13+ separately."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "adb4295c387d389e5ce46599f6965e3e43bc9da05554a5bdbc1c0db5093d39bd",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/concerns/repeatable.rb",
+      "line": 108,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "where(\"#{quoted_table_name}.id IN (#{\"WITH RECURSIVE series_tree AS (\\n  SELECT id, parent_id, effective_parent_id\\n  FROM #{quoted_table_name}\\n  WHERE id IN (#{[root_id, *Array(extra_ids)].compact.uniq.map do\n connection.quote(id)\n end.join(\", \")})\\n     OR parent_id IN (#{[root_id, *Array(extra_ids)].compact.uniq.map do\n connection.quote(id)\n end.join(\", \")})\\n     OR effective_parent_id IN (#{[root_id, *Array(extra_ids)].compact.uniq.map do\n connection.quote(id)\n end.join(\", \")})\\n  UNION\\n  SELECT child.id, child.parent_id, child.effective_parent_id\\n  FROM #{quoted_table_name} child\\n  INNER JOIN series_tree parent\\n    ON child.parent_id = parent.id\\n    OR child.effective_parent_id = parent.id\\n)\\nSELECT id FROM series_tree\\n\".squish})\")",
       "render_path": null,
       "location": {
         "type": "method",
-        "class": "Api::V1::AttachmentsController",
-        "method": "download"
+        "class": "Repeatable",
+        "method": "records_in_series_tree"
       },
-      "user_input": "params[:url].to_s.strip",
+      "user_input": "[root_id, *Array(extra_ids)].compact.uniq.map do\n connection.quote(id)\n end.join(\", \")",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "Recursive CTE quotes internal record IDs via connection.quote; table name comes from the model only."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "8d1ff6cc1c503610ef844c4a1c514dc434e2050412e550490b83a307f6d72403",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/queries/transactions/queries/filtered_account_activities.rb",
+      "line": 108,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "relation.where(\"account_activities.description ILIKE :query OR account_activities.category_name ILIKE :query OR account_activities.entity_name ILIKE :query OR account_activities.to_account_name ILIKE :query OR account_activities.from_account_name ILIKE :query OR #{Transactions::Queries::PaymentReferenceSearch.account_activities_sql}\", :query => (\"%#{params[:search_query]}%\"))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Transactions::Queries::FilteredAccountActivities",
+        "method": "by_search_query"
+      },
+      "user_input": "Transactions::Queries::PaymentReferenceSearch.account_activities_sql",
       "confidence": "Weak",
       "cwe_id": [
-        22
+        89
       ],
-      "note": "Allowed"
+      "note": "Interpolated fragment is static SQL from PaymentReferenceSearch; search text is bound as :query."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "2dab7a1a464396b1fbd0639e0c6ae7b5ca72c13d7274f33170538ff03bc2abc8",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/queries/transactions/queries/filtered_combined.rb",
+      "line": 90,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "relation.where(\"combined_transactions.description ILIKE :query OR combined_transactions.category_name ILIKE :query OR combined_transactions.to_account_name ILIKE :query OR combined_transactions.from_account_name ILIKE :query OR #{Transactions::Queries::PaymentReferenceSearch.combined_sql}\", :query => (\"%#{params[:search_query]}%\"))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Transactions::Queries::FilteredCombined",
+        "method": "by_search_query"
+      },
+      "user_input": "Transactions::Queries::PaymentReferenceSearch.combined_sql",
+      "confidence": "Weak",
+      "cwe_id": [
+        89
+      ],
+      "note": "Interpolated fragment is static SQL from PaymentReferenceSearch; search text is bound as :query."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "6040808942cb96d6dfa41ba33629d752b0a45729b2359866e8c6dc5d1cba2714",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/queries/transactions/queries/filtered_transactions.rb",
+      "line": 173,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "relation.where(\"transactions.description ILIKE :query OR transactions_categories.name ILIKE :query OR accounts.name ILIKE :query OR #{Transactions::Queries::PaymentReferenceSearch.transactions_sql}\", :query => (\"%#{params[:search_query]}%\"))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Transactions::Queries::FilteredTransactions",
+        "method": "by_search_query"
+      },
+      "user_input": "Transactions::Queries::PaymentReferenceSearch.transactions_sql",
+      "confidence": "Weak",
+      "cwe_id": [
+        89
+      ],
+      "note": "Interpolated fragment is static SQL from PaymentReferenceSearch; search text is bound as :query."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "5e730c2d026e92c4fecea954f64da2f53e718c9abfdebb5a3689efd4a8ea9d25",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/queries/transactions/queries/totals_by_type.rb",
+      "line": 82,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "relation.where(\"combined_transactions.description ILIKE :query OR combined_transactions.category_name ILIKE :query OR combined_transactions.to_account_name ILIKE :query OR combined_transactions.from_account_name ILIKE :query OR #{Transactions::Queries::PaymentReferenceSearch.combined_sql}\", :query => (\"%#{params[:search_query]}%\"))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Transactions::Queries::TotalsByType",
+        "method": "by_search_query"
+      },
+      "user_input": "Transactions::Queries::PaymentReferenceSearch.combined_sql",
+      "confidence": "Weak",
+      "cwe_id": [
+        89
+      ],
+      "note": "Interpolated fragment is static SQL from PaymentReferenceSearch; search text is bound as :query."
     }
   ],
-  "brakeman_version": "8.0.4"
+  "brakeman_version": "8.1.1"
 }

@@ -1,8 +1,8 @@
 import { test, expect, Page } from "@playwright/test"
 import { buildDashboardApiJson } from "./helpers/dashboard-api-mock"
 import { mockCommonDashboardApi } from "./helpers/mock-common-api"
-import { primeWeeklyFeedbackDismissed } from "./helpers/prime-weekly-feedback-dismissed"
 import { setAuthStorageForE2e } from "./helpers/set-auth-storage"
+import { waitForDashboardShell } from "./helpers/wait-for-dashboard-shell"
 
 async function mockMerchantFlow(page: Page) {
   const dashboard = buildDashboardApiJson({ monthlyExpenses: 0 })
@@ -63,10 +63,10 @@ async function mockMerchantFlow(page: Page) {
 
 async function openExpenseForm(page: Page) {
   await setAuthStorageForE2e(page)
-  await primeWeeklyFeedbackDismissed(page)
   await mockMerchantFlow(page)
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/dashboard/", { waitUntil: "domcontentloaded", timeout: 60000 })
+  await waitForDashboardShell(page)
 
   const addButton = page.locator('[data-tutorial-target="add-transaction-button"]')
   await expect(addButton).toBeVisible({ timeout: 15000 })
@@ -74,6 +74,16 @@ async function openExpenseForm(page: Page) {
 
   await expect(page.getByRole("heading", { name: "Add Transaction" })).toBeVisible({
     timeout: 10000,
+  })
+
+  await page.locator('[data-tutorial-target="expense-tab"]').click()
+}
+
+async function openMerchantPicker(page: Page) {
+  await openExpenseForm(page)
+  await page.getByRole("button", { name: "Select merchant" }).click()
+  await expect(page.getByPlaceholder("Search merchants…")).toBeVisible({
+    timeout: 15_000,
   })
 }
 
@@ -83,7 +93,7 @@ test.describe("Expense merchant field", () => {
   test("shows Merchant label and helpful empty state instead of bare no results", async ({
     page,
   }) => {
-    await openExpenseForm(page)
+    await openMerchantPicker(page)
 
     await expect(page.getByText("Merchant", { exact: true })).toBeVisible()
     await expect(page.getByText("Payee")).toHaveCount(0)
@@ -97,17 +107,17 @@ test.describe("Expense merchant field", () => {
   })
 
   test("can add a merchant from the inline panel", async ({ page }) => {
-    await openExpenseForm(page)
+    await openMerchantPicker(page)
 
     await page.getByRole("button", { name: "Add merchant" }).first().click()
     await page.locator("#new-entity-name").fill("Jollibee")
     await page.getByRole("button", { name: "Save", exact: true }).click()
 
-    await expect(page.getByPlaceholder("Search merchants…")).toHaveValue("Jollibee")
+    await expect(page.getByRole("button", { name: /Jollibee/ })).toBeVisible()
   })
 
   test("offers quick create when search has no match", async ({ page }) => {
-    await openExpenseForm(page)
+    await openMerchantPicker(page)
 
     const merchantInput = page.getByPlaceholder("Search merchants…")
     await merchantInput.fill("Shopee")
