@@ -17,12 +17,18 @@ on:
 jobs:
   frontend:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    # Serial Playwright on one runner was exceeding ~60m and losing the hosted agent.
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2]
     defaults:
       run:
         working-directory: apps/fintr-fe
     env:
       CI: true
+      NODE_OPTIONS: --max-old-space-size=4096
 
     steps:
       - name: Checkout code
@@ -46,10 +52,14 @@ jobs:
           pnpm --dir ../../packages/fintr-domain install --frozen-lockfile --prod
 
       - name: Run Vitest
+        if: matrix.shard == 1
         run: pnpm test:ci
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Run Playwright (Chromium)
-        run: pnpm exec playwright test --project=chromium
+      - name: Run Playwright (Chromium shard ${{ matrix.shard }}/2)
+        run:
+          pnpm exec playwright test --project=chromium --shard=${{
+            matrix.shard
+          }}/2 --reporter=line

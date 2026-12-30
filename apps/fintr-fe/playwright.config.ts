@@ -16,6 +16,9 @@ const webServerHealthUrl = new URL(
 export default defineConfig({
   testDir: "./e2e",
 
+  /* Fail the whole shard before the Actions runner drops offline (~60m wall clock). */
+  globalTimeout: process.env.CI ? 50 * 60 * 1000 : undefined,
+
   /* Run tests in files in parallel */
   fullyParallel: true,
 
